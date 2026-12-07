@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Planner | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;--panel:#101d32;--panel2:#192a43;
+  --blue:#2878ff;--purple:#8658ef;--text:#f4f7ff;
+  --muted:#9baac1;--border:#263955;--green:#19b98b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{
+  padding:16px 22px;background:#0b172a;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+  padding:28px;border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);margin-bottom:20px
+}
+.hero p{color:#d1dcf2;line-height:1.7}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:18px;margin-bottom:18px
+}
+h2{font-size:19px;margin-top:0}
+label{display:block;color:#c6d5ed;font-size:13px;margin:12px 0 7px}
+input,select,textarea{
+  width:100%;padding:11px;border-radius:8px;border:1px solid var(--border);
+  background:#0b172a;color:white;font:inherit
+}
+textarea{resize:vertical}
+button{
+  padding:10px 14px;border:0;border-radius:8px;
+  background:var(--blue);color:white;cursor:pointer
+}
+button.secondary{background:var(--panel2);border:1px solid var(--border)}
+button.danger{background:#8f303d}
+button.success{background:#087d60}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{
+  background:#0b172a;border:1px solid var(--border);
+  border-radius:10px;padding:15px
+}
+.stat strong{font-size:23px;display:block;margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.task{
+  background:#0b172a;border:1px solid var(--border);
+  border-radius:10px;padding:13px;margin-bottom:10px
+}
+.task-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.task small{color:var(--muted)}
+.tag{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  background:#243d63;color:#c8ddff;font-size:11px
+}
+.progress{
+  height:9px;background:#263955;border-radius:20px;overflow:hidden;margin-top:12px
+}
+.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0%}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.empty{
+  padding:20px;border:1px dashed var(--border);
+  border-radius:10px;text-align:center;color:var(--muted)
+}
+.notice{
+  background:#302a18;border:1px solid #806b35;
+  color:#ffe6a6;padding:13px;border-radius:9px;font-size:13px;line-height:1.6
+}
+footer{
+  padding:24px;text-align:center;color:var(--muted);
+  border-top:1px solid var(--border);font-size:12px
+}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){
+  .container{padding:13px}.grid{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Creative Project Planner</h1>
+  <p>Organise your video, animation, storytelling and design projects.
+  Track tasks, deadlines, scenes and estimated credit requirements.</p>
+</section>
+
+<section class="panel">
+  <h2>Project overview</h2>
+  <div class="stats">
+    <div class="stat"><strong id="totalTasks">0</strong><span>Total tasks</span></div>
+    <div class="stat"><strong id="completedTasks">0</strong><span>Completed</span></div>
+    <div class="stat"><strong id="pendingTasks">0</strong><span>Pending</span></div>
+    <div class="stat"><strong id="completionRate">0%</strong><span>Completion</span></div>
+  </div>
+  <div class="progress"><div id="overallProgress"></div></div>
+</section>
+
+<section class="panel">
+  <h2>Create project</h2>
+  <div class="grid">
+    <div>
+      <label for="projectName">Project name</label>
+      <input id="projectName" placeholder="e.g. My first animation">
+    </div>
+    <div>
+      <label for="projectType">Project type</label>
+      <select id="projectType">
+        <option>AI Video</option>
+        <option>Animation</option>
+        <option>Storytelling</option>
+        <option>Advertisement</option>
+        <option>Educational Video</option>
+        <option>Social Media Content</option>
+        <option>Photo Editing</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="projectDeadline">Target completion date</label>
+      <input id="projectDeadline" type="date">
+    </div>
+    <div>
+      <label for="projectBudget">Estimated credit budget</label>
+      <input id="projectBudget" type="number" min="0" placeholder="e.g. 500">
+    </div>
+  </div>
+  <label for="projectDescription">Project description</label>
+  <textarea id="projectDescription" rows="3" placeholder="Describe what you want to create..."></textarea>
+  <div class="toolbar">
+    <button onclick="createProject()">Create project</button>
+    <button class="secondary" onclick="clearProjectForm()">Clear form</button>
+  </div>
+  <p id="projectMessage" class="muted"></p>
+</section>
+
+<section class="panel">
+  <h2>My projects</h2>
+  <div id="projectList" class="empty">No projects created yet.</div>
+</section>
+
+<section class="panel">
+  <h2>Add project task</h2>
+  <label for="taskProject">Choose project</label>
+  <select id="taskProject"></select>
+
+  <div class="grid">
+    <div>
+      <label for="taskName">Task name</label>
+      <input id="taskName" placeholder="e.g. Write video script">
+    </div>
+    <div>
+      <label for="taskDeadline">Task deadline</label>
+      <input id="taskDeadline" type="date">
+    </div>
+    <div>
+      <label for="taskCategory">Task category</label>
+      <select id="taskCategory">
+        <option>Planning</option>
+        <option>Script Writing</option>
+        <option>Character Design</option>
+        <option>Scene Creation</option>
+        <option>Audio</option>
+        <option>Editing</option>
+        <option>Review</option>
+        <option>Export</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="taskPriority">Priority</label>
+      <select id="taskPriority">
+        <option>Normal</option>
+        <option>High</option>
+        <option>Urgent</option>
+      </select>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button onclick="addTask()">Add task</button>
+  </div>
+  <p id="taskMessage" class="muted"></p>
+</section>
+
+<section class="panel">
+  <h2>Project task board</h2>
+  <div class="grid">
+    <div>
+      <h3>To do</h3>
+      <div id="todoList"></div>
+    </div>
+    <div>
+      <h3>Completed</h3>
+      <div id="doneList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Credit budget calculator</h2>
+  <p class="muted">Estimate the cost of a planned creative project using the current listed service rates.</p>
+
+  <div class="grid">
+    <div>
+      <label for="serviceType">Service</label>
+      <select id="serviceType" onchange="calculateBudget()">
+        <option value="video">Standard AI Video</option>
+        <option value="multi">Multi-character Video</option>
+        <option value="story">Story Animation</option>
+        <option value="photo">AI Photo Editing</option>
+        <option value="image">AI Image Generation</option>
+        <option value="talking">Talking Photos</option>
+        <option value="voice">Voice Narration</option>
+        <option value="storyboard">Storyboard</option>
+      </select>
+    </div>
+    <div>
+      <label for="quantity">Quantity</label>
+      <input id="quantity" type="number" min="1" value="1" oninput="calculateBudget()">
+    </div>
+    <div>
+      <label for="duration">Video duration</label>
+      <select id="duration" onchange="calculateBudget()">
+        <option value="15">15 seconds</option>
+        <option value="25">25 seconds</option>
+        <option value="30">30 seconds</option>
+      </select>
+    </div>
+    <div>
+      <label for="quality">Video quality</label>
+      <select id="quality" onchange="calculateBudget()">
+        <option value="1">480p</option>
+        <option value="1.2">720p (+20%)</option>
+        <option value="1.4">1080p (+40%)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="stat" style="margin-top:15px">
+    <span>Estimated project cost</span>
+    <strong id="budgetResult">50 credits</strong>
+    <span id="budgetExplanation">Estimate only. Actual checkout prices may differ.</span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Export project plan</h2>
+  <p class="muted">Download your project details and task list as a JSON file for your records.</p>
+  <div class="toolbar">
+    <button onclick="exportPlan()">Export project plan</button>
+    <button class="secondary" onclick="window.print()">Print plan</button>
+  </div>
+  <p id="exportMessage" class="muted"></p>
+</section>
+
+<div class="notice">
+  This version stores project information in this browser only.
+  It does not yet synchronise projects across devices or save them
+  permanently to a MotionCraft AI cloud account.
+</div>
+
+</main>
+
+<footer>
+  MotionCraft AI · Plan your work. Create with purpose.
+</footer>
+
+<script>
+let projects=[];
+let tasks=[];
+let activeProjectId=null;
+
+function uid(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function createProject(){
+  const name=document.getElementById("projectName").value.trim();
+  if(!name){
+    document.getElementById("projectMessage").textContent="Enter a project name.";
+    return;
+  }
+
+  const project={
+    id:uid(),
+    name,
+    type:document.getElementById("projectType").value,
+    deadline:document.getElementById("projectDeadline").value,
+    budget:Number(document.getElementById("projectBudget").value)||0,
+    description:document.getElementById("projectDescription").value.trim(),
+    created:new Date().toISOString()
+  };
+
+  projects.push(project);
+  activeProjectId=project.id;
+  document.getElementById("projectMessage").textContent="Project added to this session.";
+  clearProjectForm();
+  renderAll();
+}
+
+function clearProjectForm(){
+  ["projectName","projectDeadline","projectBudget","projectDescription"]
+    .forEach(id=>document.getElementById(id).value="");
+}
+
+function addTask(){
+  const projectId=document.getElementById("taskProject").value;
+  const name=document.getElementById("taskName").value.trim();
+
+  if(!projectId){
+    document.getElementById("taskMessage").textContent="Create a project first.";
+    return;
+  }
+  if(!name){
+    document.getElementById("taskMessage").textContent="Enter a task name.";
+    return;
+  }
+
+  tasks.push({
+    id:uid(),
+    projectId,
+    name,
+    deadline:document.getElementById("taskDeadline").value,
+    category:document.getElementById("taskCategory").value,
+    priority:document.getElementById("taskPriority").value,
+    done:false
+  });
+
+  document.getElementById("taskName").value="";
+  document.getElementById("taskDeadline").value="";
+  document.getElementById("taskMessage").textContent="Task added.";
+  renderAll();
+}
+
+function toggleTask(id){
+  const task=tasks.find(item=>item.id===id);
+  if(task)task.done=!task.done;
+  renderAll();
+}
+
+function deleteTask(id){
+  tasks=tasks.filter(item=>item.id!==id);
+  renderAll();
+}
+
+function deleteProject(id){
+  if(!confirm("Delete this project and all its tasks?"))return;
+  projects=projects.filter(item=>item.id!==id);
+  tasks=tasks.filter(item=>item.projectId!==id);
+  renderAll();
+}
+
+function renderAll(){
+  renderProjects();
+  renderTaskOptions();
+  renderTasks();
+  renderStats();
+}
+
+function renderProjects(){
+  const container=document.getElementById("projectList");
+
+  if(!projects.length){
+    container.innerHTML='<div class="empty">No projects created yet.</div>';
+    return;
+  }
+
+  container.innerHTML=projects.map(project=>{
+    const projectTasks=tasks.filter(task=>task.projectId===project.id);
+    const completed=projectTasks.filter(task=>task.done).length;
+    const percent=projectTasks.length?Math.round(completed/projectTasks.length*100):0;
+
+    return `
+      <div class="task">
+        <div class="task-top">
+          <strong>${escapeHTML(project.name)}</strong>
+          <span class="tag">${escapeHTML(project.type)}</span>
+        </div>
+        <p class="muted">${escapeHTML(project.description||"No description provided.")}</p>
+        <p class="muted">Deadline: ${escapeHTML(project.deadline||"Not set")}</p>
+        <p class="muted">Budget: ${project.budget.toLocaleString()} credits</p>
+        <p class="muted">${completed} of ${projectTasks.length} tasks completed</p>
+        <div class="progress"><div style="width:${percent}%"></div></div>
+        <div class="toolbar">
+          <button class="secondary" onclick="selectProject('${project.id}')">Add tasks</button>
+          <button class="danger" onclick="deleteProject('${project.id}')">Delete project</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderTaskOptions(){
+  const select=document.getElementById("taskProject");
+  const previous=select.value||activeProjectId;
+
+  if(!projects.length){
+    select.innerHTML='<option value="">No projects available</option>';
+    return;
+  }
+
+  select.innerHTML=projects.map(project=>
+    `<option value="${project.id}">${escapeHTML(project.name)}</option>`
+  ).join("");
+
+  if(projects.some(project=>project.id===previous)){
+    select.value=previous;
+  }
+}
+
+function selectProject(id){
+  activeProjectId=id;
+  document.getElementById("taskProject").value=id;
+  document.getElementById("taskName").focus();
+  document.getElementById("taskMessage").textContent="Selected project. Add your next task.";
+}
+
+function taskCard(task){
+  return `
+    <div class="task">
+      <strong>${escapeHTML(task.name)}</strong>
+      <p class="muted">${escapeHTML(task.category)} · ${escapeHTML(task.priority)}</p>
+      <small>Deadline: ${escapeHTML(task.deadline||"Not set")}</small>
+      <div class="toolbar">
+        <button class="${task.done?"secondary":"success"}" onclick="toggleTask('${task.id}')">
+          ${task.done?"Reopen":"Complete"}
+        </button>
+        <button class="danger" onclick="deleteTask('${task.id}')">Delete</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderTasks(){
+  const selected=document.getElementById("taskProject").value;
+  const visible=tasks.filter(task=>!selected||task.projectId===selected);
+
+  const todo=visible.filter(task=>!task.done);
+  const done=visible.filter(task=>task.done);
+
+  document.getElementById("todoList").innerHTML=
+    todo.length?todo.map(taskCard).join(""):'<div class="empty">No pending tasks.</div>';
+
+  document.getElementById("doneList").innerHTML=
+    done.length?done.map(taskCard).join(""):'<div class="empty">No completed tasks.</div>';
+}
+
+function renderStats(){
+  const completed=tasks.filter(task=>task.done).length;
+  const pending=tasks.length-completed;
+  const rate=tasks.length?Math.round(completed/tasks.length*100):0;
+
+  document.getElementById("totalTasks").textContent=tasks.length;
+  document.getElementById("completedTasks").textContent=completed;
+  document.getElementById("pendingTasks").textContent=pending;
+  document.getElementById("completionRate").textContent=rate+"%";
+  document.getElementById("overallProgress").style.width=rate+"%";
+}
+
+function calculateBudget(){
+  const service=document.getElementById("serviceType").value;
+  const quantity=Math.max(1,Number(document.getElementById("quantity").value)||1);
+  const duration=Number(document.getElementById("duration").value);
+  const quality=Number(document.getElementById("quality").value);
+
+  const standard={15:50,25:70,30:100};
+  const multi={15:70,25:100,30:120};
+
+  let unit=0;
+  let explanation="Estimate based on the listed service rates.";
+
+  if(service==="video")unit=standard[duration]*quality;
+  if(service==="multi")unit=multi[duration]*quality;
+  if(service==="story")unit=60;
+  if(service==="photo")unit=15;
+  if(service==="image")unit=20;
+  if(service==="talking")unit=40;
+  if(service==="voice")unit=20;
+  if(service==="storyboard")unit=30;
+
+  const total=Math.round(unit*quantity);
+
+  if(service==="story")explanation="Per scene, up to 20 seconds.";
+  if(service==="talking")explanation="Per 30 seconds.";
+  if(service==="voice")explanation="Per minute.";
+  if(service==="storyboard")explanation="Per project.";
+  if(service==="photo"||service==="image")explanation="Per image.";
+  if(service==="video"||service==="multi")explanation="Duration and quality included. Multi-character extra-character charges are not included.";
+
+  document.getElementById("budgetResult").textContent=total.toLocaleString()+" credits";
+  document.getElementById("budgetExplanation").textContent=explanation;
+}
+
+function exportPlan(){
+  const plan={
+    platform:"MotionCraft AI",
+    exportedAt:new Date().toISOString(),
+    projects,
+    tasks
+  };
+
+  if(!projects.length){
+    document.getElementById("exportMessage").textContent="Create a project before exporting.";
+    return;
+  }
+
+  const blob=new Blob([JSON.stringify(plan,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="motioncraft-project-plan.json";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  document.getElementById("exportMessage").textContent="Project plan exported.";
+}
+
+document.getElementById("taskProject").addEventListener("change",renderTasks);
+
+calculateBudget();
+renderAll();
+</script>
+</body>
+        </html>
+        
