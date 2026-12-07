@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Community Gallery | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#192543;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--blue)}
+header a{
+    color:#dce5ff;
+    text-decoration:none;
+    font-size:14px;
+}
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:30px 17px 60px;
+}
+.hero{
+    padding:30px 25px;
+    border-radius:17px;
+    background:linear-gradient(120deg,#142b55,#38235e);
+    margin-bottom:25px;
+}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero p{color:#d1d9f1;line-height:1.6}
+.btn{
+    display:inline-block;
+    padding:12px 18px;
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    border:0;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    text-decoration:none;
+}
+.controls{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+input,select{
+    background:#101a32;
+    border:1px solid var(--border);
+    border-radius:8px;
+    color:white;
+    padding:12px;
+    min-width:150px;
+}
+input{flex:1}
+.tabs{
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    margin:20px 0;
+}
+.tabs button{
+    background:var(--panel);
+    color:#dce5ff;
+    border:1px solid var(--border);
+    padding:10px 15px;
+    border-radius:20px;
+    white-space:nowrap;
+    cursor:pointer;
+}
+.tabs button.active{
+    background:#24477f;
+    border-color:var(--blue);
+}
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+}
+.preview{
+    height:190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#172d51,#34245c);
+    font-size:48px;
+    position:relative;
+}
+.preview small{
+    position:absolute;
+    bottom:12px;
+    right:12px;
+    font-size:11px;
+    background:#080d20c9;
+    padding:6px 9px;
+    border-radius:5px;
+}
+.details{padding:15px}
+.details h3{margin:0 0 7px;font-size:16px}
+.creator{font-size:12px;color:var(--muted)}
+.description{
+    font-size:13px;
+    color:#c1cce4;
+    line-height:1.5;
+    min-height:40px;
+}
+.actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--border);
+    padding-top:12px;
+    margin-top:12px;
+}
+.actions button{
+    background:transparent;
+    border:0;
+    color:#cbd7f1;
+    cursor:pointer;
+    padding:6px;
+}
+.actions button:hover{color:white}
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:40px 15px;
+    border:1px dashed var(--border);
+    border-radius:12px;
+    color:var(--muted);
+}
+.notice{
+    background:#151b36;
+    border-left:3px solid var(--purple);
+    border-radius:5px;
+    padding:13px;
+    color:#d2dcf5;
+    font-size:13px;
+    line-height:1.6;
+    margin:20px 0;
+}
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000b;
+    z-index:10;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+.modal-content{
+    width:100%;
+    max-width:480px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+}
+.modal-content textarea{
+    width:100%;
+    min-height:100px;
+    padding:12px;
+    border-radius:8px;
+    background:#0b142a;
+    border:1px solid var(--border);
+    color:white;
+    margin:12px 0;
+}
+.close{
+    float:right;
+    background:transparent;
+    color:white;
+    border:0;
+    font-size:23px;
+    cursor:pointer;
+}
+footer{
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+@media(max-width:850px){
+    .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+    header{padding:15px}
+    .gallery{grid-template-columns:1fr}
+    .hero h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>MotionCraft Community</h1>
+        <p>
+            Discover creative work, explore visual stories and get inspired
+            by other creators. Share your own creations when you're ready.
+        </p>
+        <a href="my-videos.html" class="btn">My Creations</a>
+    </section>
+
+    <div class="notice">
+        <strong>Community privacy:</strong>
+        Projects are private by default. Creators must explicitly publish
+        their work before it appears in this gallery. Viewing, liking and
+        commenting will require a registered and logged-in account.
+        This gallery is currently a frontend demonstration.
+    </div>
+
+    <h2>Explore Creations</h2>
+
+    <div class="controls">
+        <input type="search" id="search"
+        placeholder="Search creations or creators..."
+        oninput="renderGallery()">
+
+        <select id="sort" onchange="renderGallery()">
+            <option value="recent">Recently added</option>
+            <option value="popular">Most liked</option>
+            <option value="title">Title A–Z</option>
+        </select>
+    </div>
+
+    <div class="tabs">
+        <button class="active" onclick="filterCategory('all',this)">All</button>
+        <button onclick="filterCategory('video',this)">Videos</button>
+        <button onclick="filterCategory('image',this)">Images</button>
+        <button onclick="filterCategory('animation',this)">Animations</button>
+        <button onclick="filterCategory('story',this)">Stories</button>
+        <button onclick="filterCategory('talking',this)">Talking Photos</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+
+    <section style="margin-top:35px">
+        <h2>Publish Your Creation</h2>
+        <p>
+            Choose which of your projects you want to share with the
+            MotionCraft community.
+        </p>
+
+        <div class="notice">
+            Publishing controls will be connected to your account and
+            project library. You will be able to change visibility or
+            remove a published creation later.
+        </div>
+
+        <a href="my-projects.html" class="btn">Open My Projects</a>
+    </section>
+
+</main>
+
+<!-- CREATION DETAILS -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('detailsModal')">×</button>
+        <h2 id="detailTitle">Creation</h2>
+        <p id="detailCreator" class="creator"></p>
+        <p id="detailDescription"></p>
+        <div class="notice">
+            Actual media playback and account-based access will be
+            enabled after backend integration.
+        </div>
+        <button class="btn" onclick="requireLogin()">
+            Sign In to View
+        </button>
+    </div>
+</div>
+
+<!-- COMMENTS -->
+<div class="modal" id="commentModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('commentModal')">×</button>
+        <h2>Comments</h2>
+        <p>Join the discussion about this creation.</p>
+        <textarea id="commentText"
+        placeholder="Write your comment..."></textarea>
+        <button class="btn" onclick="submitComment()">
+            Post Comment
+        </button>
+        <p class="creator" style="margin-top:12px">
+            You must sign in before commenting.
+        </p>
+    </div>
+</div>
+
+<footer>
+    MotionCraft AI Community · Create · Share · Inspire
+</footer>
+
+<script>
+/*
+ DEMONSTRATION DATA ONLY.
+
+ Real gallery items will come from the backend.
+ No fake likes, comments or public uploads are saved.
+*/
+
+const creations = [
+    {
+        id:1,
+        title:"Cinematic Future City",
+        creator:"MotionCraft Creator",
+        description:"A futuristic city concept with dramatic lighting.",
+        category:"image",
+        icon:"🌆",
+        likes:0
+    },
+    {
+        id:2,
+        title:"Animated Story Adventure",
+        creator:"MotionCraft Creator",
+        description:"A visual storytelling concept with animated characters.",
+        category:"animation",
+        icon:"🎬",
+        likes:0
+    },
+    {
+        id:3,
+        title:"Nature Documentary Concept",
+        creator:"MotionCraft Creator",
+        description:"A cinematic nature-inspired creative concept.",
+        category:"video",
+        icon:"🌿",
+        likes:0
+    },
+    {
+        id:4,
+        title:"Talking Photo Concept",
+        creator:"MotionCraft Creator",
+        description:"A demonstration concept for virtual presenters.",
+        category:"talking",
+        icon:"🎤",
+        likes:0
+    },
+    {
+        id:5,
+        title:"Fantasy Storyboard",
+        creator:"MotionCraft Creator",
+        description:"A fantasy storytelling and scene design concept.",
+        category:"story",
+        icon:"📖",
+        likes:0
+    },
+    {
+        id:6,
+        title:"Digital Art Inspiration",
+        creator:"MotionCraft Creator",
+        description:"A creative digital art concept.",
+        category:"image",
+        icon:"🎨",
+        likes:0
+    }
+];
+
+let currentCategory = "all";
+let selectedCreation = null;
+
+function filterCategory(category,button){
+    currentCategory = category;
+
+    document.querySelectorAll(".tabs button").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderGallery();
+}
+
+function renderGallery(){
+    const gallery = document.getElementById("gallery");
+    const search = document.getElementById("search").value.toLowerCase();
+    const sort = document.getElementById("sort").value;
+
+    let items = creations.filter(item=>{
+        const matchesCategory =
+            currentCategory === "all" ||
+            item.category === currentCategory;
+
+        const matchesSearch =
+            item.title.toLowerCase().includes(search) ||
+            item.creator.toLowerCase().includes(search) ||
+            item.description.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    if(sort === "popular"){
+        items.sort((a,b)=>b.likes-a.likes);
+    }
+
+    if(sort === "title"){
+        items.sort((a,b)=>a.title.localeCompare(b.title));
+    }
+
+    gallery.innerHTML = "";
+
+    if(items.length === 0){
+        gallery.innerHTML =
+            '<div class="empty">No matching creations found.</div>';
+        return;
+    }
+
+    items.forEach(item=>{
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const preview = document.createElement("div");
+        preview.className = "preview";
+        preview.textContent = item.icon;
+
+        const label = document.createElement("small");
+        label.textContent = item.category.toUpperCase();
+        preview.appendChild(label);
+
+        const details = document.createElement("div");
+        details.className = "details";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const creator = document.createElement("div");
+        creator.className = "creator";
+        creator.textContent = "By " + item.creator;
+
+        const description = document.createElement("p");
+        description.className = "description";
+        description.textContent = item.description;
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const view = document.createElement("button");
+        view.textContent = "View";
+        view.onclick = ()=>openDetails(item.id);
+
+        const like = document.createElement("button");
+        like.textContent = "♡ Like";
+        like.onclick = requireLogin;
+
+        const comment = document.createElement("button");
+        comment.textContent = "Comment";
+        comment.onclick = ()=>openComments(item.id);
+
+        actions.append(view,like,comment);
+        details.append(title,creator,description,actions);
+        card.append(preview,details);
+        gallery.appendChild(card);
+    });
+}
+
+function openDetails(id){
+    selectedCreation = creations.find(item=>item.id===id);
+
+    if(!selectedCreation)return;
+
+    document.getElementById("detailTitle").textContent =
+        selectedCreation.title;
+
+    document.getElementById("detailCreator").textContent =
+        "By " + selectedCreation.creator;
+
+    document.getElementById("detailDescription").textContent =
+        selectedCreation.description;
+
+    document.getElementById("detailsModal").style.display = "flex";
+}
+
+function openComments(id){
+    selectedCreation = creations.find(item=>item.id===id);
+    document.getElementById("commentText").value = "";
+    document.getElementById("commentModal").style.display = "flex";
+}
+
+function closeModal(id){
+    document.getElementById(id).style.display = "none";
+}
+
+function requireLogin(){
+    alert(
+        "Please sign in or create a MotionCraft AI account.\n\n" +
+        "Authentication will be connected to the secure backend."
+    );
+}
+
+function submitComment(){
+    const comment = document.getElementById("commentText").value.trim();
+
+    if(!comment){
+        alert("Write a comment first.");
+        return;
+    }
+
+    requireLogin();
+}
+
+renderGallery();
+</script>
+
+</body>
+  </html>
+  
