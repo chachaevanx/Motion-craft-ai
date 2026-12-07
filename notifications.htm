@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d24">
+<title>Notifications | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d24;
+    --panel:#111a38;
+    --blue:#3978ff;
+    --violet:#9257ff;
+    --text:#f4f6ff;
+    --muted:#aab4d0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+header{
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    border-bottom:1px solid #26345e;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#927cff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{
+    color:#cbd7ff;
+    text-decoration:none;
+    font-size:14px;
+}
+nav a:hover{color:white}
+.hero{
+    text-align:center;
+    padding:45px 20px;
+    background:radial-gradient(circle at top,#263c80,#080d24 72%);
+}
+.hero h1{font-size:clamp(30px,5vw,45px);margin:0}
+.hero p{color:#d0d8f4}
+.container{width:min(900px,92%);margin:auto;padding:35px 0}
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+button,select{
+    border:1px solid #40517e;
+    background:#172449;
+    color:white;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{background:#263d76}
+.filters{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+.filters button.active{
+    background:linear-gradient(110deg,var(--blue),var(--violet));
+    border-color:transparent;
+}
+.notification{
+    display:flex;
+    gap:15px;
+    padding:18px;
+    margin-bottom:12px;
+    background:var(--panel);
+    border:1px solid #2a3967;
+    border-radius:13px;
+}
+.notification.unread{
+    border-left:4px solid var(--blue);
+}
+.symbol{
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    background:#202f5a;
+    border-radius:12px;
+    font-size:20px;
+}
+.details{flex:1;min-width:0}
+.details h3{margin:0 0 5px;font-size:16px}
+.details p{margin:0;color:var(--muted);font-size:14px}
+.time{font-size:12px;color:#8190b5;margin-top:7px}
+.status{font-size:11px;color:#8eafff}
+.empty{
+    text-align:center;
+    padding:45px 20px;
+    background:var(--panel);
+    border:1px dashed #40517e;
+    border-radius:13px;
+    color:var(--muted);
+}
+footer{
+    text-align:center;
+    padding:25px;
+    border-top:1px solid #26345e;
+    color:#8795b9;
+    font-size:13px;
+}
+footer a{color:#a9baff;text-decoration:none}
+@media(max-width:600px){
+    header{align-items:flex-start}
+    nav{gap:10px}
+    .notification{padding:14px}
+    .toolbar{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="my-projects.html">Projects</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="account-settings.html">Account</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Notifications Centre</h1>
+    <p>Keep track of important activity on your account.</p>
+</section>
+
+<main class="container">
+
+    <div class="toolbar">
+        <div>
+            <strong id="count">0 unread</strong>
+            <div style="color:#aab4d0;font-size:13px">
+                Account alerts and updates
+            </div>
+        </div>
+
+        <button onclick="markAllRead()">Mark all as read</button>
+    </div>
+
+    <div class="filters">
+        <button class="active" onclick="setFilter('all',this)">All</button>
+        <button onclick="setFilter('unread',this)">Unread</button>
+        <button onclick="setFilter('payment',this)">Payments</button>
+        <button onclick="setFilter('project',this)">Projects</button>
+        <button onclick="setFilter('account',this)">Account</button>
+    </div>
+
+    <div id="notificationList" style="margin-top:20px"></div>
+
+    <div class="empty" id="empty" style="display:none">
+        <h3>No notifications</h3>
+        <p>New account updates will appear here.</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 MotionCraft AI. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="help-centre.html">Help Centre</a> |
+        <a href="legal.html">Terms and Privacy</a>
+    </p>
+    <p>Notification delivery requires backend integration.</p>
+</footer>
+
+<script>
+/*
+    Frontend demonstration only.
+    Live notifications will come from the secure backend.
+*/
+
+const notifications = [];
+let currentFilter = "all";
+
+function setFilter(filter,button){
+    currentFilter = filter;
+
+    document.querySelectorAll(".filters button").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderNotifications();
+}
+
+function renderNotifications(){
+    const list = document.getElementById("notificationList");
+    const empty = document.getElementById("empty");
+
+    list.innerHTML = "";
+
+    const unread = notifications.filter(n=>!n.read).length;
+    document.getElementById("count").textContent =
+        unread + " unread";
+
+    const visible = notifications.filter(n=>{
+        if(currentFilter==="unread") return !n.read;
+        if(currentFilter==="payment") return n.category==="payment";
+        if(currentFilter==="project") return n.category==="project";
+        if(currentFilter==="account") return n.category==="account";
+        return true;
+    });
+
+    if(visible.length===0){
+        empty.style.display="block";
+        return;
+    }
+
+    empty.style.display="none";
+
+    visible.forEach(notification=>{
+        const item = document.createElement("div");
+        item.className = "notification" +
+            (notification.read ? "" : " unread");
+
+        const symbol = document.createElement("div");
+        symbol.className = "symbol";
+        symbol.textContent = notification.icon;
+
+        const details = document.createElement("div");
+        details.className = "details";
+
+        const title = document.createElement("h3");
+        title.textContent = notification.title;
+
+        const message = document.createElement("p");
+        message.textContent = notification.message;
+
+        const time = document.createElement("div");
+        time.className = "time";
+        time.textContent = notification.time;
+
+        details.append(title,message,time);
+
+        if(!notification.read){
+            const status = document.createElement("div");
+            status.className = "status";
+            status.textContent = "UNREAD";
+            details.append(status);
+        }
+
+        item.append(symbol,details);
+
+        item.addEventListener("click",()=>{
+            notification.read = true;
+            renderNotifications();
+        });
+
+        list.append(item);
+    });
+}
+
+function markAllRead(){
+    notifications.forEach(notification=>{
+        notification.read = true;
+    });
+    renderNotifications();
+}
+
+renderNotifications();
+</script>
+
+</body>
+</html>
