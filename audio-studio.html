@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Audio & Voice Studio | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.brand{font-size:19px;font-weight:bold}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1100px;margin:auto;padding:30px 20px}
+h1{font-size:28px;margin-bottom:9px}
+.subtitle{font-size:13px;color:#9ba9c4;line-height:1.7;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:15px;padding:21px}
+h2{font-size:16px;margin-bottom:17px}
+.field{margin-bottom:17px}
+label{display:block;font-size:12px;color:#c6d2e9;margin-bottom:8px}
+input,textarea,select{width:100%;padding:12px;background:#091225;color:white;border:1px solid #30405e;border-radius:9px;font:13px Arial}
+textarea{min-height:100px;resize:vertical}
+button{cursor:pointer}
+.upload{background:#0b1427;border:1px dashed #5574a8;border-radius:12px;padding:22px;text-align:center;margin-bottom:15px}
+.upload input{margin-top:12px;border:0;background:transparent}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.track{padding:14px;background:#0b1427;border:1px solid #30405e;border-radius:11px;margin-bottom:12px}
+.track-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.track-head strong{font-size:13px}
+.track small{font-size:10px;color:#9ba9c4}
+.track audio{width:100%;margin-top:10px;height:35px}
+.track button{background:#40212c;color:#ffb6c2;border:0;padding:7px 10px;border-radius:7px;font-size:11px}
+.primary{width:100%;padding:14px;border:0;border-radius:9px;background:linear-gradient(120deg,#3985ff,#9465ff);color:white;font-weight:bold}
+.secondary{width:100%;padding:12px;border:1px solid #405174;border-radius:9px;background:#182b4d;color:#bcd0ff}
+.price-box{background:linear-gradient(135deg,rgba(57,133,255,.14),rgba(148,101,255,.12));border:1px solid #34466c;padding:19px;border-radius:12px;margin:17px 0}
+.price{font-size:32px;font-weight:bold;margin:8px 0}
+.price small{font-size:12px;color:#aab9d5;font-weight:normal}
+.note{font-size:11px;color:#9ba9c4;line-height:1.8}
+.status{font-size:11px;color:#9ba9c4;line-height:1.8;margin-top:13px}
+.empty{padding:22px;text-align:center;border:1px dashed #405174;border-radius:10px;color:#9ba9c4;font-size:12px}
+footer{text-align:center;color:#687895;font-size:11px;padding:35px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}}
+@media(max-width:420px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+<h1>Audio & Voice Studio</h1>
+<p class="subtitle">Prepare the sounds behind your creations. Upload narration, dialogue, music and sound effects for your videos and animations.</p>
+
+<div class="layout">
+
+<section class="panel">
+ <h2>01. Add audio to your studio</h2>
+
+ <div class="field">
+  <label>Audio category</label>
+  <select id="category">
+   <option value="Narration">Voice narration</option>
+   <option value="Dialogue">Character dialogue</option>
+   <option value="Music">Background music</option>
+   <option value="Sound effects">Sound effects</option>
+   <option value="Other audio">Other audio</option>
+  </select>
+ </div>
+
+ <div class="upload">
+  <div style="font-size:34px">🎧</div>
+  <strong style="font-size:13px">Upload an audio file</strong>
+  <p class="note">MP3, WAV, M4A, AAC and other browser-supported audio formats.</p>
+  <input type="file" id="audioFile" accept="audio/*">
+ </div>
+
+ <div class="field">
+  <label>Audio title</label>
+  <input id="audioTitle" placeholder="Example: Opening narration">
+ </div>
+
+ <div class="field">
+  <label>Notes (optional)</label>
+  <textarea id="audioNotes" placeholder="Describe where this audio should be used..."></textarea>
+ </div>
+
+ <button class="primary" onclick="addAudio()">+ Add to Audio Library</button>
+
+ <h2 style="margin-top:28px">02. Voice narration settings</h2>
+
+ <div class="field">
+  <label>Text for narration</label>
+  <textarea id="narrationText" placeholder="Write the words you want a virtual voice to speak..."></textarea>
+ </div>
+
+ <div class="options">
+  <div class="field">
+   <label>Language</label>
+   <select id="language">
+    <option>English</option>
+    <option>Kiswahili</option>
+    <option>Sheng</option>
+    <option>French</option>
+    <option>Other supported language</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Voice type</label>
+   <select id="voice">
+    <option>Female voice</option>
+    <option>Male voice</option>
+    <option>Natural voice</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Speaking style</label>
+   <select id="style">
+    <option>Natural</option>
+    <option>Professional</option>
+    <option>Friendly</option>
+    <option>Emotional</option>
+    <option>Storytelling</option>
+    <option>Energetic</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Speaking speed</label>
+   <select id="speed">
+    <option>Normal</option>
+    <option>Slow</option>
+    <option>Fast</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="price-box">
+  <div class="note">AI VOICE NARRATION STARTING PRICE</div>
+  <div class="price">20 <small>credits / minute</small></div>
+  <p class="note">Final cost will depend on the generated audio duration.</p>
+ </div>
+
+ <button class="secondary" onclick="prepareNarration()">Prepare AI Voice Narration</button>
+ <p class="status" id="narrationStatus">AI voice generation will be connected during backend integration.</p>
+</section>
+
+<section class="panel">
+ <h2>03. My audio library</h2>
+ <p class="note" style="margin-bottom:15px">Audio files added during this session appear below. They are temporary browser previews, not cloud-saved files.</p>
+
+ <div id="audioLibrary">
+  <div class="empty">Your audio library is empty.</div>
+ </div>
+
+ <h2 style="margin-top:27px">04. Audio project settings</h2>
+
+ <div class="field">
+  <label>Choose a project type</label>
+  <select id="projectType">
+   <option>AI video project</option>
+   <option>Story animation</option>
+   <option>Talking photo</option>
+   <option>Multi-character conversation</option>
+   <option>Standalone audio project</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Background music preference</label>
+  <select id="music">
+   <option>No background music</option>
+   <option>Soft instrumental</option>
+   <option>Cinematic soundtrack</option>
+   <option>Energetic music</option>
+   <option>Emotional music</option>
+   <option>Use my uploaded music</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Audio mixing preference</label>
+  <select id="mix">
+   <option>Balanced audio</option>
+   <option>Voice louder than music</option>
+   <option>Music louder than voice</option>
+   <option>Separate audio tracks</option>
+  </select>
+ </div>
+
+ <button class="primary" onclick="prepareProject()">Prepare Audio Project</button>
+
+ <div style="margin-top:23px">
+  <h2>Studio capabilities</h2>
+  <p class="note">• Upload your own recordings.</p>
+  <p class="note">• Organize dialogue and narration.</p>
+  <p class="note">• Prepare AI-generated voiceovers.</p>
+  <p class="note">• Add background music and sound effects.</p>
+  <p class="note">• Mix and balance multiple audio tracks.</p>
+  <p class="note">• Reuse audio in your video projects.</p>
+ </div>
+
+ <p class="status">This page currently supports local audio previews only. AI voices, advanced mixing, cloud storage and exports will be connected later.</p>
+</section>
+
+</div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Your sound. Your story.</footer>
+
+<script>
+let audioItems=[];
+let nextId=1;
+
+function addAudio(){
+ const file=document.getElementById("audioFile").files[0];
+ const title=document.getElementById("audioTitle").value.trim();
+ const category=document.getElementById("category").value;
+
+ if(!file){
+  alert("Please select an audio file.");
+  return;
+ }
+
+ if(file.size>30*1024*1024){
+  alert("Please select an audio file smaller than 30 MB.");
+  return;
+ }
+
+ audioItems.push({
+  id:nextId++,
+  title:title||file.name,
+  category:category,
+  file:file,
+  url:URL.createObjectURL(file)
+ });
+
+ document.getElementById("audioFile").value="";
+ document.getElementById("audioTitle").value="";
+ document.getElementById("audioNotes").value="";
+
+ renderLibrary();
+}
+
+function renderLibrary(){
+ const library=document.getElementById("audioLibrary");
+ library.innerHTML="";
+
+ if(!audioItems.length){
+  library.innerHTML='<div class="empty">Your audio library is empty.</div>';
+  return;
+ }
+
+ audioItems.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="track";
+
+  const head=document.createElement("div");
+  head.className="track-head";
+
+  const details=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent=item.title;
+
+  const category=document.createElement("div");
+  category.innerHTML="";
+  const small=document.createElement("small");
+  small.textContent=item.category+" · "+(item.file.size/1024/1024).toFixed(2)+" MB";
+
+  details.appendChild(title);
+  details.appendChild(document.createElement("br"));
+  details.appendChild(small);
+
+  const remove=document.createElement("button");
+  remove.textContent="Remove";
+  remove.onclick=()=>removeAudio(item.id);
+
+  head.appendChild(details);
+  head.appendChild(remove);
+
+  const player=document.createElement("audio");
+  player.controls=true;
+  player.src=item.url;
+
+  card.appendChild(head);
+  card.appendChild(player);
+  library.appendChild(card);
+ });
+}
+
+function removeAudio(id){
+ const item=audioItems.find(a=>a.id===id);
+ if(item)URL.revokeObjectURL(item.url);
+
+ audioItems=audioItems.filter(a=>a.id!==id);
+ renderLibrary();
+}
+
+function prepareNarration(){
+ const text=document.getElementById("narrationText").value.trim();
+
+ if(!text){
+  alert("Please enter your narration text.");
+  return;
+ }
+
+ document.getElementById("narrationStatus").textContent=
+  "Narration request prepared. Actual AI voice generation will be connected later.";
+
+ alert("Your narration settings are ready for backend integration.");
+}
+
+function prepareProject(){
+ document.getElementById("narrationStatus").textContent=
+  "Audio project prepared: "+document.getElementById("projectType").value+
+  ". Actual project processing will be connected later.";
+
+ alert("Your audio project settings have been prepared.");
+}
+</script>
+</body>
+</html>
