@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d24">
+<title>Generation Queue | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d24;
+    --panel:#111a38;
+    --blue:#3978ff;
+    --violet:#9257ff;
+    --text:#f4f6ff;
+    --muted:#aab4d0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+header{
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    border-bottom:1px solid #26345e;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#927cff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{
+    color:#cbd7ff;
+    text-decoration:none;
+    font-size:14px;
+}
+nav a:hover{color:white}
+.hero{
+    text-align:center;
+    padding:50px 20px;
+    background:radial-gradient(circle at top,#263c80,#080d24 72%);
+}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 8px}
+.hero p{color:#d0d8f4}
+.container{width:min(1000px,92%);margin:auto;padding:35px 0}
+.summary{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:13px;
+    margin-bottom:25px;
+}
+.summary-card{
+    background:var(--panel);
+    border:1px solid #2a3967;
+    border-radius:12px;
+    padding:18px;
+}
+.summary-card strong{
+    display:block;
+    font-size:27px;
+    color:#9aafff;
+}
+.summary-card span{font-size:13px;color:var(--muted)}
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:18px;
+}
+select,button{
+    padding:10px 14px;
+    background:#172449;
+    border:1px solid #40517e;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+}
+button:hover{background:#263d76}
+.job{
+    padding:20px;
+    background:var(--panel);
+    border:1px solid #2a3967;
+    border-radius:13px;
+    margin-bottom:13px;
+}
+.job-top{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.job h3{margin:0}
+.meta{font-size:13px;color:var(--muted);margin:5px 0 15px}
+.status{
+    padding:5px 10px;
+    border-radius:20px;
+    background:#26365f;
+    font-size:12px;
+    height:fit-content;
+}
+.progress{
+    height:8px;
+    background:#273354;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+.progress span{
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--blue),var(--violet));
+}
+.job-actions{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-top:14px;
+}
+.job-actions button{font-size:13px}
+.empty{
+    padding:45px 20px;
+    text-align:center;
+    background:var(--panel);
+    border:1px dashed #40517e;
+    border-radius:13px;
+    color:var(--muted);
+}
+.notice{
+    margin-top:22px;
+    padding:17px;
+    background:#172449;
+    border-left:4px solid var(--blue);
+    border-radius:8px;
+    color:#d4defb;
+}
+footer{
+    text-align:center;
+    padding:25px;
+    border-top:1px solid #26345e;
+    color:#8795b9;
+    font-size:13px;
+}
+footer a{color:#a9baff;text-decoration:none}
+@media(max-width:600px){
+    header{align-items:flex-start}
+    nav{gap:10px}
+    .job{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="my-projects.html">Projects</a>
+        <a href="my-videos.html">My Videos</a>
+        <a href="wallet.html">Wallet</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Generation Queue</h1>
+    <p>Track your creative jobs and generation progress.</p>
+</section>
+
+<main class="container">
+
+    <section class="summary">
+        <div class="summary-card">
+            <strong id="totalCount">0</strong>
+            <span>Total jobs</span>
+        </div>
+        <div class="summary-card">
+            <strong id="pendingCount">0</strong>
+            <span>Pending</span>
+        </div>
+        <div class="summary-card">
+            <strong id="processingCount">0</strong>
+            <span>Processing</span>
+        </div>
+        <div class="summary-card">
+            <strong id="completedCount">0</strong>
+            <span>Completed</span>
+        </div>
+        <div class="summary-card">
+            <strong id="failedCount">0</strong>
+            <span>Failed</span>
+        </div>
+    </section>
+
+    <div class="toolbar">
+        <div>
+            <strong>My Generation Jobs</strong>
+            <div style="color:#aab4d0;font-size:13px">
+                Filter and review your jobs
+            </div>
+        </div>
+
+        <select id="filter" onchange="renderJobs()">
+            <option value="all">All jobs</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+    </div>
+
+    <div id="jobs"></div>
+
+    <div class="empty" id="empty">
+        <h3>No generation jobs yet</h3>
+        <p>
+            When you submit an eligible creation request,
+            its progress will appear here.
+        </p>
+        <a href="index.html" style="color:#a9baff">Explore creative tools</a>
+    </div>
+
+    <div class="notice">
+        <strong>Generation and credit policy</strong>
+        <p>
+            Credits should only be deducted when a generation job
+            successfully starts. Failed jobs receive the applicable
+            credit refund. Cancellation before generation starts
+            qualifies for a full credit refund.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 MotionCraft AI. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="notifications.html">Notifications</a> |
+        <a href="help-centre.html">Help Centre</a> |
+        <a href="legal.html">Terms and Privacy</a>
+    </p>
+    <p>Live job tracking requires backend integration.</p>
+</footer>
+
+<script>
+/*
+  Frontend demonstration only.
+  Production jobs must be loaded from the authenticated backend.
+*/
+
+const jobs = [];
+
+function updateSummary(){
+    document.getElementById("totalCount").textContent=jobs.length;
+    document.getElementById("pendingCount").textContent=
+        jobs.filter(j=>j.status==="pending").length;
+    document.getElementById("processingCount").textContent=
+        jobs.filter(j=>j.status==="processing").length;
+    document.getElementById("completedCount").textContent=
+        jobs.filter(j=>j.status==="completed").length;
+    document.getElementById("failedCount").textContent=
+        jobs.filter(j=>j.status==="failed").length;
+}
+
+function renderJobs(){
+    const container=document.getElementById("jobs");
+    const empty=document.getElementById("empty");
+    const filter=document.getElementById("filter").value;
+
+    container.innerHTML="";
+
+    const visible=jobs.filter(job=>
+        filter==="all" || job.status===filter
+    );
+
+    empty.style.display=visible.length?"none":"block";
+
+    visible.forEach(job=>{
+        const card=document.createElement("article");
+        card.className="job";
+
+        const top=document.createElement("div");
+        top.className="job-top";
+
+        const title=document.createElement("h3");
+        title.textContent=job.title;
+
+        const status=document.createElement("span");
+        status.className="status";
+        status.textContent=job.status.toUpperCase();
+
+        top.append(title,status);
+
+        const meta=document.createElement("div");
+        meta.className="meta";
+        meta.textContent=
+            job.type+" • "+job.id+" • "+job.created;
+
+        const progress=document.createElement("div");
+        progress.className="progress";
+
+        const bar=document.createElement("span");
+        bar.style.width=job.progress+"%";
+        progress.append(bar);
+
+        const progressText=document.createElement("div");
+        progressText.className="meta";
+        progressText.textContent=
+            "Progress: "+job.progress+"%";
+
+        card.append(top,meta,progress,progressText);
+
+        if(job.status==="pending" || job.status==="processing"){
+            const actions=document.createElement("div");
+            actions.className="job-actions";
+
+            const cancel=document.createElement("button");
+            cancel.textContent="Request cancellation";
+
+            cancel.addEventListener("click",()=>{
+                alert(
+                    "Cancellation requires the connected backend. "+
+                    "No job has been cancelled."
+                );
+            });
+
+            actions.append(cancel);
+            card.append(actions);
+        }
+
+        if(job.status==="failed"){
+            const message=document.createElement("div");
+            message.className="meta";
+            message.textContent=
+                "Check the job record and credit refund status.";
+            card.append(message);
+        }
+
+        container.append(card);
+    });
+
+    updateSummary();
+}
+
+renderJobs();
+</script>
+
+</body>
+</html>
