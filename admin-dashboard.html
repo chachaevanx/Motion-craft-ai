@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07101f;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:17px 22px;background:#0b172a;border-bottom:1px solid #263955;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a{color:#a9c5ff;text-decoration:none}.container{max-width:1200px;margin:auto;padding:22px}
+.hero{padding:24px;border-radius:14px;background:linear-gradient(120deg,#142b50,#30205b)}
+.panel{background:#101d32;border:1px solid #263955;border-radius:12px;padding:18px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#0b172a;border:1px solid #263955;padding:16px;border-radius:10px}
+.stat strong{display:block;font-size:25px;margin-bottom:7px}.stat span{font-size:12px;color:#9baac1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;margin:12px 0 7px;color:#c6d5ed;font-size:13px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #263955;background:#0b172a;color:white}
+button{padding:10px 14px;border:0;border-radius:8px;background:#2878ff;color:white;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #263955}
+th{color:#a9c5ff}
+.muted{color:#9baac1;font-size:13px;line-height:1.6}
+.notice{padding:14px;background:#302a18;border:1px solid #806b35;border-radius:9px;color:#ffe6a6;line-height:1.6;font-size:13px}
+.tag{padding:5px 8px;background:#243d63;border-radius:20px;font-size:11px}
+footer{text-align:center;padding:24px;color:#9baac1;font-size:12px}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.panel{overflow-x:auto}.container{padding:13px}}
+</style>
+</head>
+<body>
+<header><strong>MotionCraft AI · Administration</strong><a href="index.html">← Main website</a></header>
+<main class="container">
+<section class="hero">
+<h1>Platform Administration</h1>
+<p>Administration interface concept for platform operations, financial monitoring, customer support and content moderation.</p>
+</section>
+
+<div class="notice">
+<strong>Security warning:</strong> This is a frontend demonstration, not a secure administrator portal. It has no authentication or database connection. Never expose real customer information or payment records here. A backend-enforced administrator role and access controls must be implemented before deployment.
+</div>
+
+<section class="panel">
+<h2>Platform overview</h2>
+<div class="stats">
+<div class="stat"><strong id="users">—</strong><span>Registered users</span></div>
+<div class="stat"><strong id="projects">—</strong><span>Creative projects</span></div>
+<div class="stat"><strong id="payments">—</strong><span>Confirmed payments</span></div>
+<div class="stat"><strong id="jobs">—</strong><span>Generation jobs</span></div>
+</div>
+<p class="muted">Live statistics will appear after secure backend integration.</p>
+</section>
+
+<section class="panel">
+<h2>Management sections</h2>
+<div class="grid">
+<div>
+<h3>User management</h3>
+<p class="muted">Review accounts, verification status, roles, restrictions and account deletion requests.</p>
+<span class="tag">Backend required</span>
+</div>
+<div>
+<h3>Payment management</h3>
+<p class="muted">Review verified M-Pesa transactions, payment references, credit allocations and refunds.</p>
+<span class="tag">Backend required</span>
+</div>
+<div>
+<h3>Generation monitoring</h3>
+<p class="muted">Monitor pending, processing, completed and failed generation jobs.</p>
+<span class="tag">Backend required</span>
+</div>
+<div>
+<h3>Content moderation</h3>
+<p class="muted">Review reported gallery content, consent concerns, copyright complaints and prohibited material.</p>
+<span class="tag">Backend required</span>
+</div>
+<div>
+<h3>Credit and pricing controls</h3>
+<p class="muted">Manage packages, bonus rates, generation prices and credit adjustments with audit records.</p>
+<span class="tag">Backend required</span>
+</div>
+<div>
+<h3>Support management</h3>
+<p class="muted">Review customer complaints, assign support staff and track resolution.</p>
+<span class="tag">Backend required</span>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Platform settings interface</h2>
+<div class="grid">
+<div>
+<label>Signup bonus credits</label><input type="number" id="signupBonus" value="10" min="0">
+<label>Referral reward for referrer</label><input type="number" id="referrerBonus" value="10" min="0">
+<label>Referral reward for new user</label><input type="number" id="newUserBonus" value="5" min="0">
+</div>
+<div>
+<label>Minimum qualifying purchase for bonus (KSh)</label><input type="number" id="minimumBonus" value="200" min="0">
+<label>Purchase bonus percentage</label><input type="number" id="bonusRate" value="10" min="0" max="100">
+<label>Platform announcement</label><input id="announcement" placeholder="Enter an announcement">
+</div>
+</div>
+<button onclick="previewSettings()">Preview settings</button>
+<p id="settingsPreview" class="muted">No settings preview prepared.</p>
+</section>
+
+<section class="panel">
+<h2>Administration audit requirements</h2>
+<ul class="muted">
+<li>Record every administrator login and important action.</li>
+<li>Require strong authentication and role-based permissions.</li>
+<li>Verify payment callbacks on the backend.</li>
+<li>Keep an immutable record of credit deductions and refunds.</li>
+<li>Require reasons for manual credit adjustments.</li>
+<li>Protect personal information and restrict access to authorised staff.</li>
+<li>Maintain backups and monitor failed background jobs.</li>
+</ul>
+</section>
+</main>
+<footer>MotionCraft AI Administration · Secure access must be enforced by the backend.</footer>
+<script>
+function previewSettings(){
+const settings={
+signupBonus:Number(document.getElementById("signupBonus").value),
+referrerBonus:Number(document.getElementById("referrerBonus").value),
+newUserBonus:Number(document.getElementById("newUserBonus").value),
+minimumBonus:Number(document.getElementById("minimumBonus").value),
+bonusRate:Number(document.getElementById("bonusRate").value),
+announcement:document.getElementById("announcement").value
+};
+document.getElementById("settingsPreview").textContent=
+"Preview only: "+JSON.stringify(settings);
+}
+</script>
+</body>
+</html>
