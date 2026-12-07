@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>My Media Library | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#192543;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+    --green:#35d6a0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--blue)}
+header a{
+    color:#dce5ff;
+    text-decoration:none;
+    font-size:14px;
+}
+main{
+    max-width:1150px;
+    margin:auto;
+    padding:30px 17px 60px;
+}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:19px}
+p{color:var(--muted);line-height:1.6}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+.btn{
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:22px;
+}
+.storage-top{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.storage-top strong{color:var(--green)}
+.progress{
+    height:11px;
+    background:#263452;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0 10px;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+}
+.storage-details{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    color:var(--muted);
+    font-size:13px;
+}
+.notice{
+    background:#151b36;
+    border-left:3px solid var(--purple);
+    padding:13px;
+    border-radius:5px;
+    font-size:13px;
+    color:#d2dcf5;
+    margin-bottom:22px;
+}
+.upload-box{
+    border:1px dashed #52658b;
+    background:#0c162d;
+    border-radius:12px;
+    padding:25px 15px;
+    text-align:center;
+}
+.upload-icon{font-size:38px}
+.upload-box input{margin:15px auto;max-width:100%}
+input,select{
+    background:#0b142a;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px;
+    outline:none;
+}
+.search-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+.search-row input{flex:1;min-width:180px}
+.search-row select{min-width:145px}
+.filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+.filter-btn{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:#dce5ff;
+    padding:9px 14px;
+    border-radius:20px;
+    cursor:pointer;
+}
+.filter-btn.active{
+    background:#244b91;
+    border-color:var(--blue);
+}
+.media-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:15px;
+}
+.media-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+}
+.media-preview{
+    height:145px;
+    background:linear-gradient(135deg,#182b54,#39275f);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:45px;
+}
+.media-preview img,
+.media-preview video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.media-preview audio{
+    width:90%;
+}
+.media-info{padding:13px}
+.media-name{
+    font-size:14px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+    margin-bottom:7px;
+}
+.media-meta{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.7;
+}
+.media-actions{
+    display:flex;
+    gap:7px;
+    margin-top:12px;
+}
+.small-btn{
+    flex:1;
+    background:var(--panel2);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:8px 5px;
+    cursor:pointer;
+    font-size:12px;
+}
+.delete{color:#ffaaaa}
+.empty{
+    text-align:center;
+    padding:40px 15px;
+    border:1px dashed #405174;
+    border-radius:12px;
+    background:#0d162c;
+}
+.empty-icon{font-size:42px}
+.hidden{display:none}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+@media(max-width:600px){
+    header{padding:15px}
+    main{padding:24px 13px}
+    h1{font-size:24px}
+    .top .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <div class="top">
+        <div>
+            <h1>My Media Library</h1>
+            <p>Keep your creative photos, videos and audio organized.</p>
+        </div>
+        <button class="btn" onclick="document.getElementById('mediaFiles').click()">
+            + Upload Media
+        </button>
+    </div>
+
+    <section class="card">
+        <div class="storage-top">
+            <h2>Cloud Storage Allowance</h2>
+            <strong>500 MB Free</strong>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="storageBar"></div>
+        </div>
+
+        <div class="storage-details">
+            <span id="usedStorage">0 MB used</span>
+            <span id="remainingStorage">500 MB remaining</span>
+        </div>
+
+        <p style="font-size:13px">
+            Your planned free account storage allowance is 500 MB.
+            Actual cloud storage will be activated after backend integration.
+        </p>
+    </section>
+
+    <div class="notice">
+        <strong>Media privacy:</strong>
+        Your uploaded media is intended to be private by default.
+        You will control which content is used in projects or published.
+    </div>
+
+    <section class="card">
+        <h2>Upload Your Media</h2>
+        <p>
+            Select photos, videos or audio files from your device.
+            You can select multiple files at once.
+        </p>
+
+        <div class="upload-box">
+            <div class="upload-icon">📁</div>
+            <h3>Select Your Creative Files</h3>
+            <p>Images, videos and audio files</p>
+
+            <input type="file" id="mediaFiles"
+            accept="image/*,video/*,audio/*" multiple>
+
+            <p style="font-size:12px">
+                Local preview only. Uploading to permanent cloud storage
+                will be enabled later.
+            </p>
+        </div>
+    </section>
+
+    <div class="top">
+        <div>
+            <h2>My Media Collection</h2>
+            <p id="mediaCount">0 files</p>
+        </div>
+    </div>
+
+    <div class="search-row">
+        <input type="search" id="searchMedia"
+        placeholder="Search media files..."
+        oninput="renderMedia()">
+
+        <select id="sortMedia" onchange="renderMedia()">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A-Z</option>
+            <option value="largest">Largest first</option>
+        </select>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active"
+        onclick="setFilter('all',this)">All Files</button>
+
+        <button class="filter-btn"
+        onclick="setFilter('image',this)">Photos</button>
+
+        <button class="filter-btn"
+        onclick="setFilter('video',this)">Videos</button>
+
+        <button class="filter-btn"
+        onclick="setFilter('audio',this)">Audio</button>
+    </div>
+
+    <div class="media-grid" id="mediaGrid"></div>
+
+    <div class="empty" id="emptyState">
+        <div class="empty-icon">🖼️</div>
+        <h3>Your media library is empty</h3>
+        <p>
+            Upload your first photo, video or audio file.
+            Your selected files will appear here for preview.
+        </p>
+        <button class="btn"
+        onclick="document.getElementById('mediaFiles').click()">
+            Upload Your First File
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    MotionCraft AI · Your media. Your creativity. Your control.
+</footer>
+
+<script>
+/*
+ FRONTEND DEMO ONLY.
+
+ Files are held temporarily in browser memory.
+ They are not uploaded to a server or permanently saved.
+ Backend cloud storage and account ownership will be
+ connected later.
+*/
+
+const mediaFiles = [];
+let activeFilter = "all";
+
+const fileInput = document.getElementById("mediaFiles");
+
+fileInput.addEventListener("change",function(){
+    const selected = Array.from(this.files);
+
+    selected.forEach(file=>{
+        const type = getMediaType(file);
+
+        if(!type){
+            alert("Unsupported file: " + file.name);
+            return;
+        }
+
+        const url = URL.createObjectURL(file);
+
+        mediaFiles.push({
+            id:Date.now() + Math.random(),
+            name:file.name,
+            size:file.size,
+            type:type,
+            url:url,
+            date:new Date()
+        });
+    });
+
+    this.value = "";
+    renderMedia();
+});
+
+function getMediaType(file){
+    if(file.type.startsWith("image/"))return "image";
+    if(file.type.startsWith("video/"))return "video";
+    if(file.type.startsWith("audio/"))return "audio";
+    return null;
+}
+
+function formatSize(bytes){
+    if(bytes < 1024 * 1024){
+        return (bytes / 1024).toFixed(1) + " KB";
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function setFilter(type,button){
+    activeFilter = type;
+
+    document.querySelectorAll(".filter-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderMedia();
+}
+
+function updateStorage(){
+    const totalBytes = mediaFiles.reduce(
+        (sum,file)=>sum + file.size,0
+    );
+
+    const allowance = 500 * 1024 * 1024;
+    const percentage = Math.min(100,(totalBytes / allowance) * 100);
+    const remaining = Math.max(0,allowance - totalBytes);
+
+    document.getElementById("storageBar").style.width =
+        percentage + "%";
+
+    document.getElementById("usedStorage").textContent =
+        formatSize(totalBytes) + " used (local preview)";
+
+    document.getElementById("remainingStorage").textContent =
+        formatSize(remaining) + " of 500 MB allowance remaining";
+}
+
+function renderMedia(){
+    const grid = document.getElementById("mediaGrid");
+    const empty = document.getElementById("emptyState");
+
+    const search = document.getElementById("searchMedia")
+        .value.toLowerCase();
+
+    const sort = document.getElementById("sortMedia").value;
+
+    let filtered = mediaFiles.filter(file=>{
+        const matchesName = file.name.toLowerCase().includes(search);
+        const matchesType = activeFilter === "all" ||
+            file.type === activeFilter;
+
+        return matchesName && matchesType;
+    });
+
+    if(sort === "newest"){
+        filtered.sort((a,b)=>b.date-a.date);
+    }else if(sort === "oldest"){
+        filtered.sort((a,b)=>a.date-b.date);
+    }else if(sort === "name"){
+        filtered.sort((a,b)=>a.name.localeCompare(b.name));
+    }else if(sort === "largest"){
+        filtered.sort((a,b)=>b.size-a.size);
+    }
+
+    grid.innerHTML = "";
+
+    document.getElementById("mediaCount").textContent =
+        mediaFiles.length + (mediaFiles.length === 1
+        ? " file in this session" : " files in this session");
+
+    empty.style.display = filtered.length === 0 ? "block" : "none";
+
+    filtered.forEach(file=>{
+        const card = document.createElement("div");
+        card.className = "media-card";
+
+        const preview = document.createElement("div");
+        preview.className = "media-preview";
+
+        let mediaElement;
+
+        if(file.type === "image"){
+            mediaElement = document.createElement("img");
+            mediaElement.src = file.url;
+            mediaElement.alt = file.name;
+        }
+
+        if(file.type === "video"){
+            mediaElement = document.createElement("video");
+            mediaElement.src = file.url;
+            mediaElement.controls = true;
+            mediaElement.preload = "metadata";
+        }
+
+        if(file.type === "audio"){
+            mediaElement = document.createElement("audio");
+            mediaElement.src = file.url;
+            mediaElement.controls = true;
+        }
+
+        preview.appendChild(mediaElement);
+
+        const info = document.createElement("div");
+        info.className = "media-info";
+
+        const name = document.createElement("div");
+        name.className = "media-name";
+        name.textContent = file.name;
+
+        const meta = document.createElement("div");
+        meta.className = "media-meta";
+        meta.textContent =
+            file.type.toUpperCase() + " · " + formatSize(file.size);
+
+        const actions = document.createElement("div");
+        actions.className = "media-actions";
+
+        const open = document.createElement("button");
+        open.className = "small-btn";
+        open.textContent = "Open";
+        open.onclick = ()=>window.open(file.url,"_blank");
+
+        const remove = document.createElement("button");
+        remove.className = "small-btn delete";
+        remove.textContent = "Remove";
+        remove.onclick = ()=>removeMedia(file.id);
+
+        actions.append(open,remove);
+        info.append(name,meta,actions);
+        card.append(preview,info);
+        grid.appendChild(card);
+    });
+
+    updateStorage();
+}
+
+function removeMedia(id){
+    const index = mediaFiles.findIndex(file=>file.id === id);
+
+    if(index === -1)return;
+
+    const confirmed = confirm(
+        "Remove this file from the current preview?"
+    );
+
+    if(!confirmed)return;
+
+    URL.revokeObjectURL(mediaFiles[index].url);
+    mediaFiles.splice(index,1);
+
+    renderMedia();
+}
+
+renderMedia();
+</script>
+
+</body>
+</html>
