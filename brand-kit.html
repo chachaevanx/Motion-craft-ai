@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Kit Studio | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:16px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{
+  padding:26px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  padding:11px 15px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8f303d}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:15px;
+}
+.toolbar button{flex:1}
+.status{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.color-row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.color-card{
+  background:#0b172a;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:10px;
+}
+input[type=color]{
+  height:55px;
+  padding:3px;
+  cursor:pointer;
+}
+.preview{
+  border-radius:14px;
+  overflow:hidden;
+  background:#f1f5f9;
+  color:#172033;
+  padding:24px;
+  min-height:230px;
+}
+.preview-logo{
+  width:65px;
+  height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+.preview-logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.preview h3{font-size:27px;margin:8px 0}
+.swatches{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+.swatch{
+  width:65px;
+  height:55px;
+  border-radius:8px;
+  border:1px solid #ffffff44;
+}
+.logo-preview{
+  max-width:180px;
+  max-height:100px;
+  object-fit:contain;
+  display:none;
+  margin-top:10px;
+  background:white;
+  padding:8px;
+  border-radius:8px;
+}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .row{grid-template-columns:1fr}
+  .color-row{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Brand Kit Studio</h1>
+  <p>
+    Build a consistent visual identity for your creative projects.
+    Save your brand colours, logo, typography and brand guidelines.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>1. Brand information</h2>
+
+  <label for="brandName">Brand or business name</label>
+  <input id="brandName" placeholder="Enter your brand name">
+
+  <label for="tagline">Brand tagline</label>
+  <input id="tagline" placeholder="Your brand message">
+
+  <div class="row">
+    <div>
+      <label for="industry">Industry</label>
+      <select id="industry">
+        <option>Creative media</option>
+        <option>Education</option>
+        <option>Technology</option>
+        <option>Entertainment</option>
+        <option>Fashion and beauty</option>
+        <option>Business</option>
+        <option>Food and hospitality</option>
+        <option>Personal brand</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="brandStyle">Brand personality</label>
+      <select id="brandStyle">
+        <option>Modern</option>
+        <option>Professional</option>
+        <option>Luxury</option>
+        <option>Creative</option>
+        <option>Minimalist</option>
+        <option>Playful</option>
+        <option>Bold</option>
+        <option>Elegant</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="brandDescription">Describe your brand</label>
+  <textarea id="brandDescription" placeholder="What does your brand do? What should people feel when they see it?"></textarea>
+</section>
+
+<section class="panel">
+  <h2>2. Brand logo</h2>
+
+  <label for="logoFile">Upload your existing logo</label>
+  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+
+  <img id="logoPreview" class="logo-preview" alt="Uploaded brand logo preview">
+
+  <p class="status">
+    Supported formats: PNG, JPG, WebP and SVG. Use a logo you own or
+    have permission to use.
+  </p>
+
+  <button class="secondary" onclick="removeLogo()">Remove uploaded logo</button>
+</section>
+
+<section class="panel">
+  <h2>3. Brand colour palette</h2>
+
+  <div class="color-row">
+    <div class="color-card">
+      <label for="primary">Primary colour</label>
+      <input type="color" id="primary" value="#2878ff">
+      <p id="primaryCode" class="status">#2878FF</p>
+    </div>
+
+    <div class="color-card">
+      <label for="secondary">Secondary colour</label>
+      <input type="color" id="secondary" value="#8b5cf6">
+      <p id="secondaryCode" class="status">#8B5CF6</p>
+    </div>
+
+    <div class="color-card">
+      <label for="accent">Accent colour</label>
+      <input type="color" id="accent" value="#0b9b72">
+      <p id="accentCode" class="status">#0B9B72</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="secondary" onclick="applyPreset('modern')">Modern palette</button>
+    <button class="secondary" onclick="applyPreset('warm')">Warm palette</button>
+    <button class="secondary" onclick="applyPreset('luxury')">Luxury palette</button>
+    <button class="secondary" onclick="applyPreset('nature')">Nature palette</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>4. Brand typography</h2>
+
+  <div class="row">
+    <div>
+      <label for="headingFont">Heading font</label>
+      <select id="headingFont">
+        <option>Arial</option>
+        <option>Georgia</option>
+        <option>Verdana</option>
+        <option>Trebuchet MS</option>
+        <option>Times New Roman</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="bodyFont">Body font</label>
+      <select id="bodyFont">
+        <option>Arial</option>
+        <option>Georgia</option>
+        <option>Verdana</option>
+        <option>Trebuchet MS</option>
+        <option>Times New Roman</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>5. Live brand preview</h2>
+
+  <div class="preview" id="brandPreview">
+    <div class="preview-logo" id="previewLogo">B</div>
+    <h3 id="previewName">Your Brand Name</h3>
+    <p id="previewTagline">Your brand tagline appears here.</p>
+    <p id="previewDescription">Your brand description will appear here.</p>
+    <div class="swatches">
+      <div class="swatch" id="swatchPrimary"></div>
+      <div class="swatch" id="swatchSecondary"></div>
+      <div class="swatch" id="swatchAccent"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button onclick="updatePreview()">Refresh preview</button>
+    <button class="secondary" onclick="downloadBrandPreview()">Download preview</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>6. Brand guidelines</h2>
+
+  <label for="logoRules">Logo usage rules</label>
+  <textarea id="logoRules" placeholder="Describe how your logo should be used..."></textarea>
+
+  <label for="colourRules">Colour usage rules</label>
+  <textarea id="colourRules" placeholder="Describe which colours should be used for backgrounds, text and highlights..."></textarea>
+
+  <label for="brandVoice">Brand communication style</label>
+  <textarea id="brandVoice" placeholder="Describe how your brand should communicate with customers..."></textarea>
+</section>
+
+<section class="panel">
+  <h2>7. Save and export brand kit</h2>
+
+  <p class="status">
+    Export your brand identity as a JSON file so it can be reused in
+    your other creative projects.
+  </p>
+
+  <div class="toolbar">
+    <button onclick="downloadBrandKit()">Download brand kit</button>
+    <button class="secondary" onclick="resetBrand()">Reset form</button>
+  </div>
+
+  <p class="status" id="saveStatus">Your brand kit has not been exported.</p>
+</section>
+
+<div class="notice">
+  This is currently a browser-based brand identity editor. Uploaded
+  logos and settings are not permanently saved to a cloud account.
+  AI logo generation, cloud brand libraries and automatic application
+  of brand kits to videos will be added during backend development.
+</div>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="poster-designer.html">Poster Designer</a>
+    <a href="thumbnail-designer.html">Thumbnail Designer</a>
+    <a href="image-generator.html">Image Generator</a>
+    <a href="video-editor.html">Video Editor</a>
+    <a href="my-projects.html">My Projects</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · One identity. Consistent creativity.
+</footer>
+
+<script>
+let logoData="";
+
+const fields=[
+  "brandName","tagline","industry","brandStyle",
+  "brandDescription","primary","secondary","accent",
+  "headingFont","bodyFont","logoRules","colourRules","brandVoice"
+];
+
+function value(id){
+  return document.getElementById(id).value.trim();
+}
+
+function updatePreview(){
+  const name=value("brandName")||"Your Brand Name";
+  const tagline=value("tagline")||"Your brand tagline appears here.";
+  const description=value("brandDescription")||"Your brand description will appear here.";
+
+  const primary=value("primary");
+  const secondary=value("secondary");
+  const accent=value("accent");
+
+  document.getElementById("previewName").textContent=name;
+  document.getElementById("previewTagline").textContent=tagline;
+  document.getElementById("previewDescription").textContent=description;
+
+  const logo=document.getElementById("previewLogo");
+
+  if(logoData){
+    logo.innerHTML="";
+    const image=document.createElement("img");
+    image.src=logoData;
+    image.alt="Brand logo";
+    logo.appendChild(image);
+  }else{
+    logo.textContent=name.charAt(0).toUpperCase();
+    logo.style.background=primary;
+  }
+
+  document.getElementById("brandPreview").style.fontFamily=value("bodyFont");
+  document.getElementById("previewName").style.fontFamily=value("headingFont");
+  document.getElementById("previewName").style.color=primary;
+  document.getElementById("previewTagline").style.color=secondary;
+
+  document.getElementById("swatchPrimary").style.background=primary;
+  document.getElementById("swatchSecondary").style.background=secondary;
+  document.getElementById("swatchAccent").style.background=accent;
+
+  document.getElementById("primaryCode").textContent=primary.toUpperCase();
+  document.getElementById("secondaryCode").textContent=secondary.toUpperCase();
+  document.getElementById("accentCode").textContent=accent.toUpperCase();
+}
+
+fields.forEach(id=>{
+  document.getElementById(id).addEventListener("input",updatePreview);
+  document.getElementById(id).addEventListener("change",updatePreview);
+});
+
+document.getElementById("logoFile").addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select a valid image file.");
+    this.value="";
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    alert("Logo must be 5 MB or smaller.");
+    this.value="";
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=function(event){
+    logoData=event.target.result;
+    const preview=document.getElementById("logoPreview");
+    preview.src=logoData;
+    preview.style.display="block";
+    updatePreview();
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function removeLogo(){
+  logoData="";
+  document.getElementById("logoFile").value="";
+  document.getElementById("logoPreview").style.display="none";
+  updatePreview();
+}
+
+function applyPreset(type){
+  const palettes={
+    modern:["#2878ff","#8b5cf6","#0b9b72"],
+    warm:["#c65d35","#e8a44a","#59382c"],
+    luxury:["#151515","#c6a15b","#eee4cf"],
+    nature:["#285943","#9abf72","#e6bd72"]
+  };
+
+  const selected=palettes[type];
+  if(!selected)return;
+
+  document.getElementById("primary").value=selected[0];
+  document.getElementById("secondary").value=selected[1];
+  document.getElementById("accent").value=selected[2];
+
+  updatePreview();
+}
+
+function getBrandData(){
+  return {
+    brandName:value("brandName"),
+    tagline:value("tagline"),
+    industry:value("industry"),
+    personality:value("brandStyle"),
+    description:value("brandDescription"),
+    logo:logoData,
+    colours:{
+      primary:value("primary"),
+      secondary:value("secondary"),
+      accent:value("accent")
+    },
+    typography:{
+      heading:value("headingFont"),
+      body:value("bodyFont")
+    },
+    guidelines:{
+      logoUsage:value("logoRules"),
+      colourUsage:value("colourRules"),
+      communicationStyle:value("brandVoice")
+    },
+    exportedAt:new Date().toISOString()
+  };
+}
+
+function downloadBrandKit(){
+  if(!value("brandName")){
+    alert("Enter your brand name first.");
+    return;
+  }
+
+  const data=getBrandData();
+  const blob=new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="motioncraft-brand-kit.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  document.getElementById("saveStatus").textContent=
+    "Brand kit exported successfully.";
+}
+
+function downloadBrandPreview(){
+  const preview=document.getElementById("brandPreview");
+
+  if(!value("brandName")){
+    alert("Enter your brand name first.");
+    return;
+  }
+
+  const canvas=document.createElement("canvas");
+  canvas.width=1200;
+  canvas.height=700;
+
+  const ctx=canvas.getContext("2d");
+  const primary=value("primary");
+  const secondary=value("secondary");
+  const accent=value("accent");
+
+  ctx.fillStyle="#f1f5f9";
+  ctx.fillRect(0,0,1200,700);
+
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,0,1200,18);
+
+  ctx.fillStyle=primary;
+  ctx.font="bold 65px Arial";
+  ctx.fillText(value("brandName"),75,180,1050);
+
+  ctx.fillStyle=secondary;
+  ctx.font="32px Arial";
+  ctx.fillText(value("tagline")||"Brand tagline",75,245,1050);
+
+  ctx.fillStyle="#334155";
+  ctx.font="25px Arial";
+
+  const description=value("brandDescription")||"Brand description";
+  wrapText(ctx,description,75,320,1050,42);
+
+  [primary,secondary,accent].forEach((colour,index)=>{
+    ctx.fillStyle=colour;
+    ctx.fillRect(75+index*180,540,140,80);
+  });
+
+  if(logoData){
+    const image=new Image();
+    image.onload=function(){
+      ctx.drawImage(image,75,40,100,100);
+      saveCanvas(canvas);
+    };
+    image.onerror=function(){
+      saveCanvas(canvas);
+    };
+    image.src=logoData;
+  }else{
+    ctx.fillStyle=primary;
+    ctx.fillRect(75,40,100,100);
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 55px Arial";
+    ctx.fillText(value("brandName").charAt(0).toUpperCase(),105,110);
+    saveCanvas(canvas);
+  }
+}
+
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+  const words=text.split(/\s+/);
+  let line="";
+  let currentY=y;
+
+  words.forEach(word=>{
+    const test=line?line+" "+word:word;
+
+    if(ctx.measureText(test).width>maxWidth&&line){
+      ctx.fillText(line,x,currentY);
+      line=word;
+      currentY+=lineHeight;
+    }else{
+      line=test;
+    }
+  });
+
+  if(line)ctx.fillText(line,x,currentY);
+}
+
+function saveCanvas(canvas){
+  const link=document.createElement("a");
+  link.download="motioncraft-brand-preview.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+}
+
+function resetBrand(){
+  if(!confirm("Clear all brand information?"))return;
+
+  fields.forEach(id=>{
+    const element=document.getElementById(id);
+
+    if(element.type==="color"){
+      const defaults={
+        primary:"#2878ff",
+        secondary:"#8b5cf6",
+        accent:"#0b9b72"
+      };
+      element.value=defaults[id];
+    }else if(element.tagName==="SELECT"){
+      element.selectedIndex=0;
+    }else{
+      element.value="";
+    }
+  });
+
+  removeLogo();
+  document.getElementById("saveStatus").textContent=
+    "Brand information reset.";
+
+  updatePreview();
+}
+
+updatePreview();
+</script>
+
+</body>
+  </html>
+  
