@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music & Sound Effects Studio | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:17px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{
+  padding:26px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  padding:10px 14px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8f303d}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.track{
+  background:#0b172a;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  margin-bottom:12px;
+}
+.track-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.track-actions{display:flex;gap:7px;flex-wrap:wrap}
+.track-actions button{font-size:12px;padding:7px 10px}
+audio{width:100%;margin-top:10px}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:14px;
+}
+.toolbar button{flex:1}
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.stat{
+  padding:14px;
+  background:var(--panel2);
+  border-radius:10px;
+}
+.stat strong{display:block;font-size:21px;margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+.status{
+  color:#b6c9e8;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .row{grid-template-columns:1fr}
+  .summary{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Music & Sound Effects Studio</h1>
+  <p>
+    Organise music, narration, dialogue and sound effects for your
+    animations, films, presentations and social-media videos.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>1. Audio project settings</h2>
+
+  <label for="projectName">Project name</label>
+  <input id="projectName" placeholder="Enter your audio project name">
+
+  <div class="row">
+    <div>
+      <label for="projectType">Project type</label>
+      <select id="projectType">
+        <option>Animation</option>
+        <option>Short film</option>
+        <option>Conversation video</option>
+        <option>Documentary</option>
+        <option>Advertisement</option>
+        <option>Social media video</option>
+        <option>Presentation</option>
+      </select>
+    </div>
+    <div>
+      <label for="audioQuality">Output sample rate</label>
+      <select id="audioQuality">
+        <option value="44100">44.1 kHz</option>
+        <option value="48000">48 kHz</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>2. Upload audio tracks</h2>
+
+  <label for="audioFiles">Select audio files</label>
+  <input type="file" id="audioFiles" accept="audio/*" multiple>
+
+  <div class="row">
+    <div>
+      <label for="trackCategory">Track category</label>
+      <select id="trackCategory">
+        <option>Background music</option>
+        <option>Sound effects</option>
+        <option>Voice narration</option>
+        <option>Character dialogue</option>
+        <option>Ambient sound</option>
+        <option>Other audio</option>
+      </select>
+    </div>
+    <div>
+      <label for="trackVolume">Default volume</label>
+      <input type="range" id="trackVolume" min="0" max="100" value="80">
+    </div>
+  </div>
+
+  <p class="status" id="uploadStatus">No audio tracks uploaded.</p>
+</section>
+
+<section class="panel">
+  <h2>3. Audio track library</h2>
+  <div id="trackList">
+    <p class="status">Your uploaded tracks will appear here.</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="secondary" onclick="clearTracks()">Clear all tracks</button>
+    <button onclick="exportProject()">Export project details</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>4. Sound design instructions</h2>
+
+  <label for="musicMood">Music mood</label>
+  <select id="musicMood">
+    <option>Inspiring</option>
+    <option>Emotional</option>
+    <option>Suspenseful</option>
+    <option>Romantic</option>
+    <option>Energetic</option>
+    <option>Peaceful</option>
+    <option>Dark cinematic</option>
+    <option>Comedy</option>
+    <option>Professional corporate</option>
+  </select>
+
+  <label for="soundInstructions">Describe your sound design</label>
+  <textarea id="soundInstructions" placeholder="Describe the music, instruments, sound effects, atmosphere and audio transitions you want..."></textarea>
+
+  <label for="duration">Target audio duration in seconds</label>
+  <input type="number" id="duration" min="1" max="3600" value="60">
+
+  <div class="toolbar">
+    <button onclick="prepareSoundPlan()">Prepare sound plan</button>
+  </div>
+
+  <p class="status" id="planStatus">No sound plan prepared.</p>
+</section>
+
+<section class="panel">
+  <h2>5. Audio production features</h2>
+  <ul style="color:var(--muted);line-height:1.9">
+    <li>AI background music generation</li>
+    <li>Custom sound effects generation</li>
+    <li>Scene-based music recommendations</li>
+    <li>Voice and music mixing</li>
+    <li>Audio fade-in and fade-out</li>
+    <li>Noise reduction and audio cleanup</li>
+    <li>Soundtrack synchronisation with video scenes</li>
+    <li>Commercial-use licensing information</li>
+  </ul>
+</section>
+
+<div class="notice">
+  This page currently supports local audio uploads, playback and project
+  planning. AI music generation, licensed music libraries, cloud storage
+  and advanced multitrack mixing are not connected yet. Only use audio
+  you own or have permission to use.
+</div>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="audio-studio.html">Audio Studio</a>
+    <a href="voice-changer.html">Voice Changer</a>
+    <a href="video-editor.html">Video Editor</a>
+    <a href="story-creator.html">Story Creator</a>
+    <a href="my-media.html">My Media</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Sound brings every scene to life.
+</footer>
+
+<script>
+let tracks=[];
+let nextTrackId=1;
+
+const fileInput=document.getElementById("audioFiles");
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+fileInput.addEventListener("change",function(){
+  const files=Array.from(this.files||[]);
+  const valid=files.filter(file=>file.type.startsWith("audio/"));
+
+  if(!valid.length){
+    document.getElementById("uploadStatus").textContent=
+      "Please select supported audio files.";
+    return;
+  }
+
+  valid.forEach(file=>{
+    const url=URL.createObjectURL(file);
+
+    tracks.push({
+      id:nextTrackId++,
+      name:file.name,
+      size:file.size,
+      category:document.getElementById("trackCategory").value,
+      volume:Number(document.getElementById("trackVolume").value),
+      file:file,
+      url:url
+    });
+  });
+
+  this.value="";
+  renderTracks();
+
+  document.getElementById("uploadStatus").textContent=
+    valid.length+" audio file(s) added.";
+});
+
+function updateTrack(id,field,value){
+  const track=tracks.find(item=>item.id===id);
+  if(!track)return;
+  track[field]=value;
+}
+
+function removeTrack(id){
+  const track=tracks.find(item=>item.id===id);
+  if(track)URL.revokeObjectURL(track.url);
+
+  tracks=tracks.filter(item=>item.id!==id);
+  renderTracks();
+}
+
+function renderTracks(){
+  const container=document.getElementById("trackList");
+
+  if(!tracks.length){
+    container.innerHTML="<p class='status'>No audio tracks uploaded yet.</p>";
+    return;
+  }
+
+  container.innerHTML=tracks.map(track=>`
+    <div class="track">
+      <div class="track-head">
+        <strong>${escapeHTML(track.name)}</strong>
+        <div class="track-actions">
+          <button class="danger" onclick="removeTrack(${track.id})">Remove</button>
+        </div>
+      </div>
+
+      <p class="status">
+        ${(track.size/1024/1024).toFixed(2)} MB
+      </p>
+
+      <audio controls preload="metadata" src="${track.url}"></audio>
+
+      <div class="row">
+        <div>
+          <label>Track category</label>
+          <select onchange="updateTrack(${track.id},'category',this.value)">
+            ${["Background music","Sound effects","Voice narration","Character dialogue","Ambient sound","Other audio"].map(category=>
+              `<option ${track.category===category?"selected":""}>${category}</option>`
+            ).join("")}
+          </select>
+        </div>
+
+        <div>
+          <label>Volume: ${track.volume}%</label>
+          <input type="range" min="0" max="100" value="${track.volume}"
+            oninput="updateTrack(${track.id},'volume',Number(this.value));this.previousElementSibling.textContent='Volume: '+this.value+'%'">
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function clearTracks(){
+  if(!tracks.length)return;
+  if(!confirm("Remove all uploaded tracks?"))return;
+
+  tracks.forEach(track=>URL.revokeObjectURL(track.url));
+  tracks=[];
+  renderTracks();
+
+  document.getElementById("uploadStatus").textContent="All tracks removed.";
+}
+
+function prepareSoundPlan(){
+  const project=document.getElementById("projectName").value.trim();
+  const instructions=document.getElementById("soundInstructions").value.trim();
+
+  if(!project){
+    alert("Enter a project name first.");
+    return;
+  }
+
+  const plan={
+    projectName:project,
+    projectType:document.getElementById("projectType").value,
+    sampleRate:Number(document.getElementById("audioQuality").value),
+    mood:document.getElementById("musicMood").value,
+    targetDuration:Number(document.getElementById("duration").value),
+    instructions:instructions,
+    tracks:tracks.map(track=>({
+      name:track.name,
+      category:track.category,
+      volume:track.volume
+    }))
+  };
+
+  document.getElementById("planStatus").textContent=
+    "Sound plan prepared with "+tracks.length+" uploaded track(s).";
+
+  window.currentSoundPlan=plan;
+}
+
+function exportProject(){
+  if(!tracks.length&&!document.getElementById("projectName").value.trim()){
+    alert("Enter project details or upload an audio track first.");
+    return;
+  }
+
+  prepareSoundPlan();
+
+  if(!window.currentSoundPlan)return;
+
+  const blob=new Blob(
+    [JSON.stringify(window.currentSoundPlan,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="motioncraft-audio-project.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+renderTracks();
+</script>
+
+</body>
+        </html>
+        
