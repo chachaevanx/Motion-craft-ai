@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Casting Studio | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#172741;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+  --green:#21c997;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+  padding:27px;
+  border-radius:17px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:22px;
+}
+.hero h1{margin-top:0}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  margin-bottom:20px;
+}
+.panel h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  background:#0b172a;
+  border:1px solid var(--border);
+  color:white;
+  font:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8d3044}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.character-list{display:grid;gap:15px}
+.character{
+  background:#0c192d;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:16px;
+}
+.character-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.character-head h3{margin:0;font-size:16px}
+.avatar{
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:#253858;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  overflow:hidden;
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.character-top{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:12px 0;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0;
+}
+.toolbar button{flex:1}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+}
+.empty{
+  text-align:center;
+  padding:28px;
+  color:var(--muted);
+  border:1px dashed #435574;
+  border-radius:12px;
+}
+.summary{
+  padding:15px;
+  border-radius:11px;
+  background:#14243c;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+footer{
+  padding:25px;
+  text-align:center;
+  color:#8292aa;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .hero{padding:20px}
+  .row{grid-template-columns:1fr}
+  header{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Character & Voice Casting Studio</h1>
+  <p>
+    Build your cast, define each character's personality and appearance,
+    assign voices and prepare distinct dialogue for your scenes.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Project information</h2>
+  <label for="projectName">Project name</label>
+  <input id="projectName" placeholder="Enter your video or story name">
+
+  <div class="row">
+    <div>
+      <label for="projectType">Project type</label>
+      <select id="projectType">
+        <option>Multi-character conversation</option>
+        <option>Animated story</option>
+        <option>Film or short drama</option>
+        <option>Educational presentation</option>
+        <option>Advertisement</option>
+      </select>
+    </div>
+    <div>
+      <label for="language">Main dialogue language</label>
+      <select id="language">
+        <option>English</option>
+        <option>Kiswahili</option>
+        <option>French</option>
+        <option>Arabic</option>
+        <option>Spanish</option>
+        <option>German</option>
+        <option>Other supported language</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Build your cast</h2>
+  <p style="color:var(--muted);font-size:13px">
+    Give every character a distinct identity. You can add multiple
+    characters and reuse their profiles across scenes.
+  </p>
+
+  <div class="toolbar">
+    <button onclick="addCharacter()">＋ Add character</button>
+  </div>
+
+  <div id="characterList" class="character-list">
+    <div class="empty">No characters added yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Dialogue casting</h2>
+  <label for="sceneName">Scene or conversation title</label>
+  <input id="sceneName" placeholder="e.g. The classroom debate">
+
+  <label for="speaker">Choose speaker</label>
+  <select id="speaker">
+    <option value="">Add characters first</option>
+  </select>
+
+  <label for="dialogue">Dialogue or narration</label>
+  <textarea id="dialogue" placeholder="Write what this character should say..."></textarea>
+
+  <div class="toolbar">
+    <button onclick="addDialogue()">＋ Add dialogue line</button>
+    <button class="secondary" onclick="clearDialogueInput()">Clear input</button>
+  </div>
+
+  <div id="dialogueList" class="character-list">
+    <div class="empty">No dialogue lines added yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Cast overview</h2>
+  <div id="summary" class="summary">
+    Add characters to see your cast summary.
+  </div>
+  <div class="toolbar">
+    <button onclick="updateSummary()">Refresh summary</button>
+    <button class="secondary" onclick="printCast()">Print cast sheet</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Voice generation and consent</h2>
+  <div class="notice">
+    Voice options on this page are planning settings only. Actual
+    voice generation requires a connected provider. Do not clone or
+    imitate another person's identifiable voice without appropriate
+    permission and consent. Uploaded recordings must also be used
+    lawfully.
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="my-characters.html">My Characters</a>
+    <a href="conversation-generator.html">Conversation Generator</a>
+    <a href="story-creator.html">Story Creator</a>
+    <a href="talking-photos.html">Talking Photos</a>
+    <a href="audio-studio.html">Audio Studio</a>
+    <a href="storyboard.html">Storyboard Studio</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Every character has a voice.
+</footer>
+
+<script>
+let characters=[];
+let dialogueLines=[];
+let nextCharacterId=1;
+let nextDialogueId=1;
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function addCharacter(){
+  const character={
+    id:nextCharacterId++,
+    name:"Character "+characters.length+1,
+    role:"",
+    ageDescription:"",
+    appearance:"",
+    clothing:"",
+    personality:"",
+    voice:"",
+    accent:"",
+    language:"English",
+    gender:"",
+    reference:""
+  };
+  characters.push(character);
+  renderCharacters();
+  updateSummary();
+}
+
+function renderCharacters(){
+  const list=document.getElementById("characterList");
+
+  if(characters.length===0){
+    list.innerHTML='<div class="empty">No characters added yet.</div>';
+    updateSpeakerOptions();
+    return;
+  }
+
+  list.innerHTML=characters.map((c,index)=>`
+    <article class="character">
+      <div class="character-head">
+        <h3>Character ${index+1}</h3>
+        <button class="danger" onclick="removeCharacter(${c.id})">Remove</button>
+      </div>
+
+      <div class="character-top">
+        <div class="avatar" id="avatar-${c.id}">👤</div>
+        <div style="flex:1">
+          <label>Character reference photo</label>
+          <input type="file" accept="image/jpeg,image/png,image/webp"
+            onchange="previewCharacterPhoto(${c.id},this)">
+        </div>
+      </div>
+
+      <label>Character name</label>
+      <input value="${escapeHTML(c.name)}"
+        onchange="updateCharacter(${c.id},'name',this.value)">
+
+      <div class="row">
+        <div>
+          <label>Role in the story</label>
+          <input value="${escapeHTML(c.role)}"
+            placeholder="e.g. Main speaker"
+            onchange="updateCharacter(${c.id},'role',this.value)">
+        </div>
+        <div>
+          <label>Age description</label>
+          <input value="${escapeHTML(c.ageDescription)}"
+            placeholder="e.g. Adult"
+            onchange="updateCharacter(${c.id},'ageDescription',this.value)">
+        </div>
+      </div>
+
+      <label>Physical appearance</label>
+      <textarea placeholder="Describe appearance and identifying visual details..."
+        onchange="updateCharacter(${c.id},'appearance',this.value)">${escapeHTML(c.appearance)}</textarea>
+
+      <label>Clothing and accessories</label>
+      <textarea placeholder="Describe clothing and accessories..."
+        onchange="updateCharacter(${c.id},'clothing',this.value)">${escapeHTML(c.clothing)}</textarea>
+
+      <label>Personality and speaking style</label>
+      <textarea placeholder="e.g. Calm, confident and thoughtful..."
+        onchange="updateCharacter(${c.id},'personality',this.value)">${escapeHTML(c.personality)}</textarea>
+
+      <div class="row">
+        <div>
+          <label>Voice preference</label>
+          <select onchange="updateCharacter(${c.id},'voice',this.value)">
+            ${["Natural","Deep","Soft","Energetic","Mature","Youthful","Professional","Custom"].map(v=>
+              `<option ${c.voice===v?"selected":""}>${v}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div>
+          <label>Accent preference</label>
+          <select onchange="updateCharacter(${c.id},'accent',this.value)">
+            ${["Neutral","Kenyan English","East African English","British English","American English","Australian English","Other"].map(v=>
+              `<option ${c.accent===v?"selected":""}>${v}</option>`
+            ).join("")}
+          </select>
+        </div>
+      </div>
+
+      <label>Character language</label>
+      <select onchange="updateCharacter(${c.id},'language',this.value)">
+        ${["English","Kiswahili","French","Arabic","Spanish","German","Other supported language"].map(v=>
+          `<option ${c.language===v?"selected":""}>${v}</option>`
+        ).join("")}
+      </select>
+    </article>
+  `).join("");
+
+  updateSpeakerOptions();
+}
+
+function updateCharacter(id,key,value){
+  const character=characters.find(c=>c.id===id);
+  if(!character)return;
+  character[key]=value;
+  updateSpeakerOptions();
+  updateSummary();
+}
+
+function previewCharacterPhoto(id,input){
+  const file=input.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("image/"))return;
+
+  const reader=new FileReader();
+  reader.onload=function(){
+    const avatar=document.getElementById("avatar-"+id);
+    if(avatar){
+      avatar.innerHTML="";
+      const img=document.createElement("img");
+      img.src=reader.result;
+      img.alt="Character reference";
+      avatar.appendChild(img);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeCharacter(id){
+  characters=characters.filter(c=>c.id!==id);
+  dialogueLines=dialogueLines.filter(line=>line.characterId!==id);
+  renderCharacters();
+  renderDialogue();
+  updateSummary();
+}
+
+function updateSpeakerOptions(){
+  const select=document.getElementById("speaker");
+  const previous=select.value;
+
+  if(characters.length===0){
+    select.innerHTML='<option value="">Add characters first</option>';
+    return;
+  }
+
+  select.innerHTML='<option value="">Choose a speaker</option>'+
+    characters.map(c=>`
+      <option value="${c.id}">${escapeHTML(c.name)}</option>
+    `).join("");
+
+  if(characters.some(c=>String(c.id)===previous)){
+    select.value=previous;
+  }
+}
+
+function addDialogue(){
+  const characterId=Number(document.getElementById("speaker").value);
+  const text=document.getElementById("dialogue").value.trim();
+
+  if(!characterId){
+    alert("Choose a speaker first.");
+    return;
+  }
+  if(!text){
+    alert("Enter dialogue first.");
+    return;
+  }
+
+  dialogueLines.push({
+    id:nextDialogueId++,
+    characterId,
+    text
+  });
+
+  document.getElementById("dialogue").value="";
+  renderDialogue();
+  updateSummary();
+}
+
+function renderDialogue(){
+  const list=document.getElementById("dialogueList");
+
+  if(dialogueLines.length===0){
+    list.innerHTML='<div class="empty">No dialogue lines added yet.</div>';
+    return;
+  }
+
+  list.innerHTML=dialogueLines.map((line,index)=>{
+    const character=characters.find(c=>c.id===line.characterId);
+    return `
+      <div class="character">
+        <strong>Line ${index+1} · ${escapeHTML(character?.name||"Unknown speaker")}</strong>
+        <p style="color:var(--muted);line-height:1.6">${escapeHTML(line.text)}</p>
+        <button class="danger" onclick="removeDialogue(${line.id})">Remove line</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function removeDialogue(id){
+  dialogueLines=dialogueLines.filter(line=>line.id!==id);
+  renderDialogue();
+  updateSummary();
+}
+
+function clearDialogueInput(){
+  document.getElementById("dialogue").value="";
+}
+
+function updateSummary(){
+  const summary=document.getElementById("summary");
+  const project=document.getElementById("projectName").value||"Untitled project";
+
+  summary.innerHTML=`
+    <strong>Project:</strong> ${escapeHTML(project)}<br>
+    <strong>Project type:</strong> ${escapeHTML(document.getElementById("projectType").value)}<br>
+    <strong>Characters:</strong> ${characters.length}<br>
+    <strong>Dialogue lines:</strong> ${dialogueLines.length}<br>
+    <strong>Main language:</strong> ${escapeHTML(document.getElementById("language").value)}
+  `;
+}
+
+function printCast(){
+  if(characters.length===0){
+    alert("Add at least one character first.");
+    return;
+  }
+  window.print();
+}
+
+document.getElementById("projectName").addEventListener("input",updateSummary);
+document.getElementById("projectType").addEventListener("change",updateSummary);
+document.getElementById("language").addEventListener("change",updateSummary);
+
+renderCharacters();
+renderDialogue();
+updateSummary();
+</script>
+
+</body>
+</html>
