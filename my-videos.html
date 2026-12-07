@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>My Videos & Downloads | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#192543;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+    --green:#35d6a0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--blue)}
+header a{
+    color:#dce5ff;
+    text-decoration:none;
+    font-size:14px;
+}
+main{
+    max-width:1150px;
+    margin:auto;
+    padding:30px 17px 60px;
+}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:20px}
+p{color:var(--muted);line-height:1.6}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:22px;
+}
+.btn{
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.notice{
+    background:#151b36;
+    border-left:3px solid var(--purple);
+    padding:13px;
+    border-radius:5px;
+    font-size:13px;
+    color:#d2dcf5;
+    margin-bottom:22px;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin-bottom:25px;
+}
+.stat{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+}
+.stat strong{
+    display:block;
+    font-size:24px;
+    margin-bottom:6px;
+}
+.stat span{font-size:12px;color:var(--muted)}
+.search-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+input,select{
+    background:#0b142a;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px;
+    outline:none;
+}
+.search-row input{flex:1;min-width:180px}
+.filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+.filter-btn{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:#dce5ff;
+    padding:9px 14px;
+    border-radius:20px;
+    cursor:pointer;
+}
+.filter-btn.active{
+    background:#244b91;
+    border-color:var(--blue);
+}
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+    gap:16px;
+}
+.video-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+}
+.preview{
+    height:145px;
+    background:linear-gradient(135deg,#182b54,#39275f);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:45px;
+}
+.preview video,.preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.video-info{padding:14px}
+.video-info h3{
+    font-size:15px;
+    margin:0 0 9px;
+    overflow-wrap:anywhere;
+}
+.meta{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+}
+.actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:13px;
+}
+.small-btn{
+    flex:1;
+    background:var(--panel2);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:9px 5px;
+    cursor:pointer;
+    font-size:12px;
+}
+.empty{
+    text-align:center;
+    padding:40px 15px;
+    border:1px dashed #405174;
+    border-radius:12px;
+    background:#0d162c;
+}
+.empty-icon{font-size:42px}
+.history{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+.history th,.history td{
+    padding:12px 9px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+}
+.history th{color:#dce5ff}
+.history td{color:var(--muted)}
+.history-wrap{overflow-x:auto}
+.badge{
+    display:inline-block;
+    padding:5px 8px;
+    border-radius:20px;
+    background:#263b34;
+    color:#8ce5bb;
+    font-size:11px;
+}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+@media(max-width:600px){
+    header{padding:15px}
+    main{padding:24px 13px}
+    h1{font-size:24px}
+    .top .btn{width:100%}
+    .history{min-width:500px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <div class="top">
+        <div>
+            <h1>My Videos & Downloads</h1>
+            <p>Manage your completed creations and exported files.</p>
+        </div>
+        <a href="index.html" class="btn" style="text-decoration:none">
+            + Create New
+        </a>
+    </div>
+
+    <div class="notice">
+        <strong>Your creative library:</strong>
+        Completed creations are intended to remain in your private
+        account library. Download availability depends on the file,
+        generation provider and your storage allowance.
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="videoCount">0</strong>
+            <span>Completed Videos</span>
+        </div>
+        <div class="stat">
+            <strong id="imageCount">0</strong>
+            <span>Images & Posters</span>
+        </div>
+        <div class="stat">
+            <strong id="audioCount">0</strong>
+            <span>Audio Files</span>
+        </div>
+        <div class="stat">
+            <strong id="downloadCount">0</strong>
+            <span>Download Records</span>
+        </div>
+    </div>
+
+    <div class="top">
+        <div>
+            <h2>My Completed Creations</h2>
+            <p>Your generated and uploaded export files.</p>
+        </div>
+    </div>
+
+    <div class="search-row">
+        <input type="search" id="searchInput"
+        placeholder="Search your files..."
+        oninput="renderLibrary()">
+
+        <select id="sortSelect" onchange="renderLibrary()">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A-Z</option>
+        </select>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active"
+        onclick="setFilter('all',this)">All</button>
+
+        <button class="filter-btn"
+        onclick="setFilter('video',this)">Videos</button>
+
+        <button class="filter-btn"
+        onclick="setFilter('image',this)">Images & Posters</button>
+
+        <button class="filter-btn"
+        onclick="setFilter('audio',this)">Audio</button>
+
+        <button class="filter-btn"
+        onclick="setFilter('subtitle',this)">Subtitles</button>
+    </div>
+
+    <div class="video-grid" id="libraryGrid"></div>
+
+    <div class="empty" id="emptyState">
+        <div class="empty-icon">🎥</div>
+        <h3>Your completed library is empty</h3>
+        <p>
+            Your completed creations will appear here after they
+            have been generated and saved to your account.
+        </p>
+        <a href="index.html" class="btn" style="text-decoration:none">
+            Start Creating
+        </a>
+    </div>
+
+    <div class="top" style="margin-top:35px">
+        <div>
+            <h2>Download History</h2>
+            <p>Review files downloaded during this browser session.</p>
+        </div>
+    </div>
+
+    <section class="card">
+        <div class="history-wrap">
+            <table class="history">
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Format</th>
+                        <th>Action</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="4">No downloads in this session.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="top">
+        <div>
+            <h2>Export Information</h2>
+        </div>
+    </div>
+
+    <section class="card">
+        <p><strong>Video formats:</strong> MP4 where supported by the generation service.</p>
+        <p><strong>Video quality:</strong> 480p, 720p and 1080p depending on the selected provider and generation plan.</p>
+        <p><strong>Images and posters:</strong> JPG and PNG where supported.</p>
+        <p><strong>Subtitles:</strong> SRT and other supported subtitle formats.</p>
+        <p><strong>Audio:</strong> Supported audio formats depending on the source and export service.</p>
+        <p><strong>Privacy:</strong> Your completed creations remain private unless you choose to publish or share them.</p>
+    </section>
+
+</main>
+
+<footer>
+    MotionCraft AI · Your creations belong in your library.
+</footer>
+
+<script>
+/*
+ FRONTEND DEMO ONLY.
+
+ No generated files are currently stored on a server.
+ The real library, download history, permanent file storage
+ and account access will be connected through the backend.
+*/
+
+let library = [];
+let downloadHistory = [];
+let activeFilter = "all";
+
+function setFilter(type,button){
+    activeFilter = type;
+
+    document.querySelectorAll(".filter-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderLibrary();
+}
+
+function renderLibrary(){
+    const grid = document.getElementById("libraryGrid");
+    const empty = document.getElementById("emptyState");
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const sort = document.getElementById("sortSelect").value;
+
+    let filtered = library.filter(file=>{
+        const matchesName = file.name.toLowerCase().includes(search);
+        const matchesType = activeFilter === "all" ||
+            file.type === activeFilter;
+
+        return matchesName && matchesType;
+    });
+
+    if(sort === "newest"){
+        filtered.sort((a,b)=>b.date-a.date);
+    }else if(sort === "oldest"){
+        filtered.sort((a,b)=>a.date-b.date);
+    }else{
+        filtered.sort((a,b)=>a.name.localeCompare(b.name));
+    }
+
+    grid.innerHTML = "";
+
+    empty.style.display = filtered.length === 0 ? "block" : "none";
+
+    filtered.forEach(file=>{
+        const card = document.createElement("div");
+        card.className = "video-card";
+
+        const preview = document.createElement("div");
+        preview.className = "preview";
+
+        let media;
+
+        if(file.type === "video"){
+            media = document.createElement("video");
+            media.src = file.url;
+            media.controls = true;
+            media.preload = "metadata";
+        }else if(file.type === "image"){
+            media = document.createElement("img");
+            media.src = file.url;
+            media.alt = file.name;
+        }else if(file.type === "audio"){
+            media = document.createElement("audio");
+            media.src = file.url;
+            media.controls = true;
+        }else{
+            media = document.createElement("div");
+            media.textContent = "📄";
+        }
+
+        if(file.type === "audio"){
+            preview.appendChild(media);
+        }else{
+            preview.appendChild(media);
+        }
+
+        const info = document.createElement("div");
+        info.className = "video-info";
+
+        const title = document.createElement("h3");
+        title.textContent = file.name;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent =
+            file.type.toUpperCase() + " · " + file.format;
+
+        const date = document.createElement("div");
+        date.className = "meta";
+        date.textContent = file.date.toLocaleDateString();
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const download = document.createElement("button");
+        download.className = "small-btn";
+        download.textContent = "Download";
+        download.onclick = ()=>downloadFile(file);
+
+        const remove = document.createElement("button");
+        remove.className = "small-btn";
+        remove.textContent = "Remove";
+        remove.onclick = ()=>removeFile(file.id);
+
+        actions.append(download,remove);
+        info.append(title,meta,date,actions);
+        card.append(preview,info);
+        grid.appendChild(card);
+    });
+
+    updateStats();
+}
+
+function updateStats(){
+    document.getElementById("videoCount").textContent =
+        library.filter(f=>f.type==="video").length;
+
+    document.getElementById("imageCount").textContent =
+        library.filter(f=>f.type==="image").length;
+
+    document.getElementById("audioCount").textContent =
+        library.filter(f=>f.type==="audio").length;
+
+    document.getElementById("downloadCount").textContent =
+        downloadHistory.length;
+}
+
+function downloadFile(file){
+    const link = document.createElement("a");
+    link.href = file.url;
+    link.download = file.name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    downloadHistory.push({
+        name:file.name,
+        format:file.format,
+        date:new Date()
+    });
+
+    renderHistory();
+    updateStats();
+}
+
+function renderHistory(){
+    const body = document.getElementById("historyBody");
+    body.innerHTML = "";
+
+    if(downloadHistory.length === 0){
+        const row = body.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 4;
+        cell.textContent = "No downloads in this session.";
+        return;
+    }
+
+    [...downloadHistory].reverse().forEach(item=>{
+        const row = body.insertRow();
+
+        row.insertCell().textContent = item.name;
+        row.insertCell().textContent = item.format;
+        row.insertCell().textContent = "Downloaded";
+        row.insertCell().textContent =
+            item.date.toLocaleString();
+    });
+}
+
+function removeFile(id){
+    const index = library.findIndex(file=>file.id===id);
+    if(index === -1)return;
+
+    if(!confirm("Remove this file from the current library preview?")){
+        return;
+    }
+
+    URL.revokeObjectURL(library[index].url);
+    library.splice(index,1);
+    renderLibrary();
+}
+
+/* Temporary browser session uploads for testing */
+function addLocalFile(file){
+    let type = "";
+
+    if(file.type.startsWith("video/"))type="video";
+    else if(file.type.startsWith("image/"))type="image";
+    else if(file.type.startsWith("audio/"))type="audio";
+    else return;
+
+    library.push({
+        id:Date.now()+Math.random(),
+        name:file.name,
+        type:type,
+        format:file.name.split(".").pop().toUpperCase(),
+        url:URL.createObjectURL(file),
+        date:new Date()
+    });
+}
+
+/* Empty initial library: no fake completed creations */
+renderLibrary();
+renderHistory();
+</script>
+
+</body>
+</html>
