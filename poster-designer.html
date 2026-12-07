@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>AI Thumbnail & Poster Designer | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.brand{font-size:19px;font-weight:bold}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1150px;margin:auto;padding:28px 18px}
+h1{font-size:27px;margin-bottom:9px}
+.subtitle{font-size:13px;color:#9ba9c4;line-height:1.7;margin-bottom:23px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:14px;padding:19px}
+h2{font-size:15px;margin-bottom:16px}
+.field{margin-bottom:15px}
+label{display:block;font-size:11px;color:#c6d2e9;margin-bottom:7px}
+input,textarea,select{width:100%;padding:11px;background:#091225;color:white;border:1px solid #30405e;border-radius:8px;font:12px Arial}
+textarea{min-height:75px;resize:vertical}
+button{cursor:pointer}
+.primary{background:linear-gradient(120deg,#3985ff,#9465ff);color:white;border:0;padding:12px 15px;border-radius:8px;font-size:12px;font-weight:bold}
+.secondary{background:#202c43;color:white;border:1px solid #405174;padding:10px 12px;border-radius:8px;font-size:11px}
+.danger{background:#40212c;color:#ffb6c2;border:0;padding:8px;border-radius:7px;font-size:10px}
+.upload{border:1px dashed #5574a8;background:#0b1427;padding:17px;border-radius:10px;margin-bottom:15px}
+.upload input{border:0;background:transparent;margin-top:9px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.canvas-wrap{background:#050914;border:1px solid #30405e;border-radius:12px;padding:12px}
+.poster{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#173c78,#58348c,#11182b);overflow:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center}
+.poster img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,.05))}
+.poster-content{position:relative;z-index:2;padding:18px;width:100%;text-shadow:0 2px 8px #000}
+.poster-title{font-size:clamp(20px,4vw,36px);font-weight:900;line-height:1.1;overflow-wrap:anywhere}
+.poster-subtitle{font-size:clamp(10px,2vw,16px);margin-top:10px}
+.poster-brand{font-size:10px;letter-spacing:2px;margin-top:16px;color:#d6e3ff}
+.poster-badge{position:absolute;top:12px;right:12px;z-index:3;background:#e8b842;color:#19130a;border-radius:5px;padding:6px 9px;font-size:9px;font-weight:bold}
+.poster.square{aspect-ratio:1/1}
+.poster.portrait{aspect-ratio:9/16}
+.poster.landscape{aspect-ratio:16/9}
+.poster.wide{aspect-ratio:3/2}
+.preview-note,.status{font-size:11px;color:#9ba9c4;line-height:1.8;margin-top:12px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:27px;height:27px;border:2px solid #aab9d5;border-radius:50%;padding:0}
+footer{text-align:center;color:#687895;font-size:11px;padding:30px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+@media(max-width:420px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+<h1>AI Thumbnail & Poster Designer</h1>
+<p class="subtitle">Design eye-catching thumbnails, video covers, promotional posters and social-media artwork.</p>
+
+<div class="layout">
+
+<section class="panel">
+ <h2>01. Design your artwork</h2>
+
+ <div class="field">
+  <label>Design type</label>
+  <select id="designType">
+   <option>YouTube Thumbnail</option>
+   <option>Video Cover</option>
+   <option>Promotional Poster</option>
+   <option>Instagram Post</option>
+   <option>Facebook Post</option>
+   <option>TikTok Cover</option>
+   <option>Event Poster</option>
+   <option>Business Advertisement</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Main headline</label>
+  <input id="headline" placeholder="Example: CREATE WITHOUT LIMITS">
+ </div>
+
+ <div class="field">
+  <label>Supporting text</label>
+  <textarea id="subheading" placeholder="Add a short description or message..."></textarea>
+ </div>
+
+ <div class="field">
+  <label>Brand / creator name</label>
+  <input id="brandName" placeholder="Your name or brand">
+ </div>
+
+ <div class="upload">
+  <strong style="font-size:12px">🖼️ Upload your own background or photograph</strong>
+  <p class="preview-note">Use an image you own or have permission to use.</p>
+  <input type="file" id="backgroundImage" accept="image/png,image/jpeg,image/webp">
+ </div>
+
+ <div class="field">
+  <label>Artwork style</label>
+  <select id="style">
+   <option value="modern">Modern professional</option>
+   <option value="cinematic">Cinematic</option>
+   <option value="neon">Neon futuristic</option>
+   <option value="minimal">Minimalist</option>
+   <option value="luxury">Luxury</option>
+   <option value="bold">Bold social media</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Artwork dimensions</label>
+  <select id="ratio">
+   <option value="landscape">16:9 — YouTube / Video</option>
+   <option value="square">1:1 — Instagram</option>
+   <option value="portrait">9:16 — TikTok / Stories</option>
+   <option value="wide">3:2 — Poster</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Text alignment</label>
+  <select id="alignment">
+   <option value="center">Center</option>
+   <option value="left">Left</option>
+   <option value="right">Right</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Design colour</label>
+  <div class="swatches">
+   <button class="swatch" style="background:#1769df" onclick="setColor('#1769df')"></button>
+   <button class="swatch" style="background:#743bda" onclick="setColor('#743bda')"></button>
+   <button class="swatch" style="background:#0b9b72" onclick="setColor('#0b9b72')"></button>
+   <button class="swatch" style="background:#d34c69" onclick="setColor('#d34c69')"></button>
+   <button class="swatch" style="background:#c28a25" onclick="setColor('#c28a25')"></button>
+  </div>
+  <input id="customColor" type="color" value="#1769df" style="margin-top:10px;height:40px">
+ </div>
+
+ <div class="field">
+  <label>Watermark</label>
+  <select id="watermark">
+   <option value="show">Show MotionCraft AI watermark</option>
+   <option value="hide">Hide watermark</option>
+  </select>
+ </div>
+
+ <button class="primary" onclick="updatePoster()">Update Design Preview</button>
+</section>
+
+<section class="panel">
+ <h2>02. Live artwork preview</h2>
+
+ <div class="canvas-wrap">
+  <div class="poster landscape" id="poster">
+   <img id="posterImage" alt="" style="display:none">
+   <div class="poster-badge" id="badge">YOUR DESIGN</div>
+   <div class="poster-content" id="posterContent">
+    <div class="poster-title" id="posterTitle">YOUR HEADLINE</div>
+    <div class="poster-subtitle" id="posterSubtitle">Your supporting message goes here</div>
+    <div class="poster-brand" id="posterBrand">YOUR BRAND</div>
+   </div>
+  </div>
+ </div>
+
+ <p class="preview-note">This is an editable browser preview. It is not yet an AI-generated artwork.</p>
+
+ <div class="field" style="margin-top:20px">
+  <label>Headline font size</label>
+  <input type="range" id="fontSize" min="16" max="60" value="36">
+ </div>
+
+ <div class="field">
+  <label>Text colour</label>
+  <select id="textColor">
+   <option value="#ffffff">White</option>
+   <option value="#fff000">Yellow</option>
+   <option value="#111111">Black</option>
+   <option value="#8feaff">Light blue</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Preview background</label>
+  <select id="presetBackground">
+   <option value="linear-gradient(135deg,#173c78,#58348c,#11182b)">Blue and violet</option>
+   <option value="linear-gradient(135deg,#111111,#444444)">Dark cinematic</option>
+   <option value="linear-gradient(135deg,#0b664b,#102d2b)">Green professional</option>
+   <option value="linear-gradient(135deg,#a82e42,#421329)">Red dramatic</option>
+   <option value="linear-gradient(135deg,#b47a22,#33200a)">Gold luxury</option>
+  </select>
+ </div>
+
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px">
+  <button class="secondary" onclick="updatePoster()">Refresh Preview</button>
+  <button class="primary" onclick="downloadPoster()">Download Preview</button>
+ </div>
+
+ <p class="status" id="status">Your design is ready to customize.</p>
+
+ <div style="margin-top:23px">
+  <h2>AI design features planned</h2>
+  <p class="preview-note">• AI-generated backgrounds and illustrations.</p>
+  <p class="preview-note">• Automatic layout and typography suggestions.</p>
+  <p class="preview-note">• Professional thumbnail templates.</p>
+  <p class="preview-note">• Object removal and background replacement.</p>
+  <p class="preview-note">• Brand logos and consistent visual identity.</p>
+  <p class="preview-note">• Export as PNG and JPG.</p>
+ </div>
+</section>
+
+</div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Your imagination. Your creation.</footer>
+
+<script>
+let uploadedImageUrl=null;
+let selectedColor="#1769df";
+
+function setColor(color){
+ selectedColor=color;
+ document.getElementById("customColor").value=color;
+ updatePoster();
+}
+
+document.getElementById("backgroundImage").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(file.size>10*1024*1024){
+  alert("Please choose an image smaller than 10 MB.");
+  this.value="";
+  return;
+ }
+
+ if(uploadedImageUrl)URL.revokeObjectURL(uploadedImageUrl);
+ uploadedImageUrl=URL.createObjectURL(file);
+
+ const image=document.getElementById("posterImage");
+ image.src=uploadedImageUrl;
+ image.style.display="block";
+ updatePoster();
+});
+
+document.getElementById("customColor").addEventListener("input",function(){
+ selectedColor=this.value;
+ updatePoster();
+});
+
+function updatePoster(){
+ const poster=document.getElementById("poster");
+ const title=document.getElementById("headline").value.trim();
+ const subtitle=document.getElementById("subheading").value.trim();
+ const brand=document.getElementById("brandName").value.trim();
+ const ratio=document.getElementById("ratio").value;
+ const alignment=document.getElementById("alignment").value;
+ const style=document.getElementById("style").value;
+
+ document.getElementById("posterTitle").textContent=title||"YOUR HEADLINE";
+ document.getElementById("posterSubtitle").textContent=subtitle||"Your supporting message goes here";
+ document.getElementById("posterBrand").textContent=brand||"YOUR BRAND";
+
+ poster.className="poster "+ratio;
+ poster.style.textAlign=alignment;
+ poster.style.background="linear-gradient(135deg,"+selectedColor+",#11182b)";
+
+ document.getElementById("posterTitle").style.fontSize=
+  document.getElementById("fontSize").value+"px";
+
+ document.getElementById("posterTitle").style.color=
+  document.getElementById("textColor").value;
+
+ document.getElementById("posterSubtitle").style.color=
+  document.getElementById("textColor").value;
+
+ if(!uploadedImageUrl){
+  poster.style.background=document.getElementById("presetBackground").value;
+ }
+
+ document.getElementById("posterContent").style.fontFamily=
+  style==="luxury"?"Georgia,serif":"Arial,sans-serif";
+
+ document.getElementById("badge").style.display=
+  document.getElementById("watermark").value==="show"?"block":"none";
+
+ document.getElementById("status").textContent=
+  "Preview updated · "+document.getElementById("designType").value;
+}
+
+function downloadPoster(){
+ const poster=document.getElementById("poster");
+ const title=document.getElementById("headline").value.trim();
+
+ if(!title){
+  alert("Please enter a headline before downloading.");
+  return;
+ }
+
+ const canvas=document.createElement("canvas");
+ const ratio=document.getElementById("ratio").value;
+ const dimensions={
+  landscape:[1280,720],
+  square:[1080,1080],
+  portrait:[720,1280],
+  wide:[1200,800]
+ };
+
+ canvas.width=dimensions[ratio][0];
+ canvas.height=dimensions[ratio][1];
+
+ const ctx=canvas.getContext("2d");
+ const width=canvas.width;
+ const height=canvas.height;
+
+ function draw(){
+  const background=document.getElementById("presetBackground").value;
+  const gradient=ctx.createLinearGradient(0,0,width,height);
+  gradient.addColorStop(0,selectedColor);
+  gradient.addColorStop(1,"#11182b");
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,width,height);
+
+  function drawText(){
+   ctx.fillStyle="rgba(0,0,0,.40)";
+   ctx.fillRect(0,0,width,height);
+
+   const align=document.getElementById("alignment").value;
+   ctx.textAlign=align;
+   ctx.textBaseline="middle";
+
+   let x=width/2;
+   if(align==="left")x=width*.09;
+   if(align==="right")x=width*.91;
+
+   const color=document.getElementById("textColor").value;
+   const headline=document.getElementById("headline").value.trim();
+   const subtitle=document.getElementById("subheading").value.trim();
+   const brand=document.getElementById("brandName").value.trim();
+
+   ctx.fillStyle=color;
+   ctx.font="bold "+Math.round(width*.055)+"px Arial";
+
+   const words=headline.split(/\s+/);
+   const lines=[];
+   let line="";
+
+   words.forEach(word=>{
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>width*.82&&line){
+     lines.push(line);
+     line=word;
+    }else{
+     line=test;
+    }
+   });
+   if(line)lines.push(line);
+
+   const lineHeight=width*.065;
+   const startY=height*.46-(lines.length-1)*lineHeight/2;
+
+   lines.forEach((text,index)=>{
+    ctx.fillText(text,x,startY+index*lineHeight);
+   });
+
+   ctx.font="normal "+Math.round(width*.025)+"px Arial";
+   if(subtitle)ctx.fillText(subtitle,x,startY+lines.length*lineHeight+height*.06);
+
+   ctx.font="bold "+Math.round(width*.018)+"px Arial";
+   if(brand)ctx.fillText(brand.toUpperCase(),x,height*.88);
+
+   if(document.getElementById("watermark").value==="show"){
+    ctx.textAlign="right";
+    ctx.font="bold "+Math.round(width*.012)+"px Arial";
+    ctx.fillStyle="rgba(255,255,255,.75)";
+    ctx.fillText("MotionCraft AI",width*.97,height*.97);
+   }
+
+   canvas.toBlob(blob=>{
+    if(!blob){
+     alert("Could not export this preview.");
+     return;
+    }
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="motioncraft-poster.png";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    document.getElementById("status").textContent="PNG preview downloaded.";
+   },"image/png");
+  }
+
+  if(uploadedImageUrl){
+   const image=new Image();
+   image.onload=function(){
+    const scale=Math.max(width/image.width,height/image.height);
+    const w=image.width*scale;
+    const h=image.height*scale;
+    ctx.drawImage(image,(width-w)/2,(height-h)/2,w,h);
+    drawText();
+   };
+   image.onerror=drawText;
+   image.src=uploadedImageUrl;
+  }else{
+   drawText();
+  }
+ }
+
+ draw();
+}
+
+document.querySelectorAll("input,select,textarea").forEach(element=>{
+ element.addEventListener("input",()=>{
+  if(element.id!=="backgroundImage")updatePoster();
+ });
+ element.addEventListener("change",updatePoster);
+});
+
+updatePoster();
+</script>
+</body>
+  </html>
+  
