@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Creative Assistant | MotionCraft AI</title>
+<style>
+:root{
+--bg:#07101f;--panel:#101d32;--panel2:#192a43;
+--blue:#2878ff;--purple:#8658ef;--text:#f4f7ff;
+--muted:#9baac1;--border:#263955;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{
+padding:16px 20px;background:#0b172a;border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+.logo{font-size:20px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.layout{max-width:1200px;margin:auto;padding:18px;display:grid;grid-template-columns:260px 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px}
+h2{font-size:17px;margin-top:0}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+button{
+border:0;border-radius:8px;padding:10px 13px;
+background:var(--blue);color:white;cursor:pointer;font-size:13px
+}
+button.secondary{background:var(--panel2);border:1px solid var(--border)}
+button.danger{background:#8f303d}
+.tools button{display:block;width:100%;text-align:left;margin:8px 0;background:#172943}
+.tools button:hover{background:#243d63}
+.chat{
+height:calc(100vh - 190px);min-height:450px;
+display:flex;flex-direction:column;overflow:hidden
+}
+.chat-header{padding:4px 0 14px;border-bottom:1px solid var(--border)}
+.chat-header strong{font-size:17px}
+.messages{
+flex:1;overflow-y:auto;padding:16px 3px;
+display:flex;flex-direction:column;gap:14px
+}
+.message{max-width:85%;padding:12px 14px;border-radius:12px;line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#192a43;border:1px solid var(--border)}
+.user{align-self:flex-end;background:#174a9c}
+.message small{display:block;color:#a9c5ff;font-size:10px;margin-bottom:5px}
+.composer{border-top:1px solid var(--border);padding-top:13px}
+.composer textarea{
+width:100%;resize:none;min-height:55px;max-height:130px;
+padding:12px;background:#0b172a;color:white;
+border:1px solid var(--border);border-radius:9px;font:inherit
+}
+.composer-row{display:flex;justify-content:space-between;gap:10px;margin-top:9px;align-items:center}
+.composer-row button{padding:12px 20px}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.quick button{font-size:11px;background:#243955}
+.status{font-size:12px;color:var(--muted)}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr;padding:10px}
+.chat{height:65vh;min-height:420px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MotionCraft <span>AI</span> · Creative Assistant</div>
+<a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="layout">
+
+<aside class="panel">
+<h2>Creative assistant</h2>
+<p class="muted">Your assistant for ideas, scripts, characters, scenes and creative planning.</p>
+
+<div class="tools">
+<h3>Creative tools</h3>
+<button onclick="suggest('Help me develop a creative video idea.')">Video ideas</button>
+<button onclick="suggest('Help me write a professional video script.')">Script writing</button>
+<button onclick="suggest('Help me create an animated story.')">Story creation</button>
+<button onclick="suggest('Help me design consistent characters.')">Character design</button>
+<button onclick="suggest('Help me plan a cinematic storyboard.')">Storyboard planning</button>
+<button onclick="suggest('Help me write a text-to-video prompt.')">Video prompts</button>
+<button onclick="suggest('Help me create dialogue for two characters.')">Character dialogue</button>
+<button onclick="suggest('Help me plan a social media video.')">Social media ideas</button>
+</div>
+
+<hr style="border-color:#263955;margin:18px 0">
+<h3>Conversation</h3>
+<button class="secondary" style="width:100%" onclick="newChat()">＋ New conversation</button>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="exportChat()">Export conversation</button>
+<button class="danger" style="width:100%;margin-top:8px" onclick="clearChat()">Clear messages</button>
+<p class="muted">Conversation is temporary in this browser session.</p>
+</aside>
+
+<section class="panel chat">
+<div class="chat-header">
+<strong>MotionCraft Creative Assistant</strong>
+<p class="status" id="connection">Demo assistant · Backend AI not connected</p>
+</div>
+
+<div class="messages" id="messages">
+<div class="message bot">
+<small>MotionCraft Assistant</small>
+Hello! I'm your MotionCraft creative assistant.
+
+I can help you develop video ideas, write scripts, create character descriptions, plan scenes, prepare AI prompts and understand creative tools.
+
+What would you like to create today?
+</div>
+</div>
+
+<div class="quick">
+<button onclick="suggest('Give me five unique animation ideas.')">Animation ideas</button>
+<button onclick="suggest('Write a short motivational video script.')">Write a script</button>
+<button onclick="suggest('Create a cinematic AI video prompt.')">Video prompt</button>
+<button onclick="suggest('Help me plan a multi-character conversation.')">Conversation video</button>
+</div>
+
+<div class="composer">
+<textarea id="userInput" placeholder="Ask your creative assistant anything..." rows="2"></textarea>
+<div class="composer-row">
+<span class="status">Press Enter to send · Shift + Enter for a new line</span>
+<button id="sendButton" onclick="sendMessage()">Send ↑</button>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>MotionCraft AI · Your imagination. Your characters. Your scenes. Your creation.</footer>
+
+<script>
+let conversation=[];
+
+function escapeHTML(value){
+return String(value||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function addMessage(role,text){
+conversation.push({role,text,time:new Date().toISOString()});
+const messages=document.getElementById("messages");
+const div=document.createElement("div");
+div.className="message "+(role==="user"?"user":"bot");
+const label=document.createElement("small");
+label.textContent=role==="user"?"You":"MotionCraft Assistant";
+const content=document.createElement("div");
+content.textContent=text;
+div.appendChild(label);
+div.appendChild(content);
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
+}
+
+function sendMessage(){
+const input=document.getElementById("userInput");
+const text=input.value.trim();
+if(!text)return;
+addMessage("user",text);
+input.value="";
+const reply=getDemoResponse(text);
+setTimeout(()=>addMessage("bot",reply),350);
+}
+
+function suggest(text){
+document.getElementById("userInput").value=text;
+sendMessage();
+}
+
+function getDemoResponse(text){
+const q=text.toLowerCase();
+
+if(q.includes("script")){
+return "Let's build your script.\n\nA useful structure is:\n\n1. Opening hook – capture attention.\n2. Introduction – establish the subject.\n3. Main scenes – communicate the story or message.\n4. Climax – deliver the strongest moment.\n5. Ending – provide a conclusion or call to action.\n\nTell me the topic, target audience and desired duration so we can prepare a detailed script.";
+}
+
+if(q.includes("character")||q.includes("dialogue")){
+return "For strong character design, define:\n\n1. Character name and role.\n2. Physical appearance and clothing.\n3. Personality and motivation.\n4. Voice, accent and language.\n5. Dialogue style.\n6. Relationships with other characters.\n\nKeep these details consistent across every scene. How many characters do you want?";
+}
+
+if(q.includes("story")||q.includes("animation")){
+return "A good animated story needs a clear beginning, conflict and resolution.\n\nTry this structure:\n\n1. Introduce the main character.\n2. Establish the setting.\n3. Introduce a challenge.\n4. Show the character responding to the challenge.\n5. Build toward a climax.\n6. Resolve the story.\n\nWe can develop this into individual scenes, each with dialogue, camera direction, sound and visual descriptions.";
+}
+
+if(q.includes("prompt")||q.includes("video")){
+return "A detailed AI video prompt can include:\n\n• Main subject and appearance.\n• Location and environment.\n• Action and movement.\n• Camera angle and movement.\n• Lighting and visual style.\n• Mood and atmosphere.\n• Duration and aspect ratio.\n\nExample:\nA cinematic wide shot of a young explorer walking through a misty tropical forest at sunrise, realistic natural lighting, slow camera tracking, detailed environment, atmospheric mood.\n\nTell me your video idea and I can help structure its prompt.";
+}
+
+if(q.includes("storyboard")||q.includes("scene")){
+return "A storyboard should define each scene separately.\n\nFor every scene, record:\n\n1. Scene number and duration.\n2. Location and time of day.\n3. Characters appearing.\n4. Character actions and dialogue.\n5. Camera position and movement.\n6. Background audio and effects.\n7. Transition to the next scene.\n\nThis helps maintain continuity before generating the video.";
+}
+
+if(q.includes("social")||q.includes("tiktok")||q.includes("instagram")||q.includes("youtube")){
+return "For social media content, start with the platform and audience.\n\n• TikTok: fast hook and vertical 9:16 format.\n• Instagram Reels: strong visual opening and concise storytelling.\n• YouTube: clear title, engaging introduction and suitable thumbnail.\n• WhatsApp: concise, easy-to-share content.\n\nChoose your audience and message before preparing the final video.";
+}
+
+if(q.includes("price")||q.includes("credit")||q.includes("cost")){
+return "MotionCraft AI uses credits for creative services. The planned standard video rates start at 50 credits for 15 seconds, 70 credits for 25 seconds and 100 credits for 30 seconds at 480p.\n\nQuality upgrades and additional characters can increase the cost. Check the Pricing page for the current package structure.";
+}
+
+if(q.includes("help")||q.includes("problem")||q.includes("error")){
+return "I can help you investigate a platform problem.\n\nPlease describe:\n\n1. Which page or tool you were using.\n2. What you were trying to do.\n3. What happened instead.\n4. Any error message displayed.\n\nDo not share your password, M-Pesa PIN or API keys.";
+}
+
+return "I can help you plan creative projects, write scripts, develop story ideas, design characters, prepare AI prompts and organise scenes.\n\nThis is currently a demonstration chatbot with predefined responses. The live AI model is not connected yet.\n\nPlease give me a specific creative task and I can help you structure it.";
+}
+
+function clearChat(){
+if(!confirm("Clear this conversation?"))return;
+conversation=[];
+document.getElementById("messages").innerHTML="";
+addMessage("bot","Conversation cleared. What would you like to create next?");
+}
+
+function newChat(){
+conversation=[];
+document.getElementById("messages").innerHTML="";
+addMessage("bot","Welcome back! Let's start a new creative project. What would you like to make?");
+}
+
+function exportChat(){
+if(!conversation.length)return alert("There are no messages to export.");
+const content=conversation.map(m=>
+(m.role==="user"?"YOU":"MOTIONCRAFT ASSISTANT")+"\n"+m.text
+).join("\n\n--------------------\n\n");
+const blob=new Blob([content],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="motioncraft-chat.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+document.getElementById("userInput").addEventListener("keydown",function(e){
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+});
+</script>
+</body>
+  </html>
+  
