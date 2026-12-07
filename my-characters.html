@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>My Characters | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#192543;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+    --green:#35d6a0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--blue)}
+header a{
+    color:#dce5ff;
+    text-decoration:none;
+    font-size:14px;
+}
+main{
+    max-width:1150px;
+    margin:auto;
+    padding:30px 17px 60px;
+}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:20px}
+p{color:var(--muted);line-height:1.6}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+.btn{
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:22px;
+}
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;color:#dce5ff}
+input,select,textarea{
+    width:100%;
+    background:#0b142a;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px;
+    outline:none;
+    font:inherit;
+}
+textarea{min-height:85px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+    border-color:var(--blue);
+}
+.upload-area{
+    border:1px dashed #52658b;
+    border-radius:10px;
+    padding:18px;
+    text-align:center;
+    background:#0c162d;
+}
+.upload-area input{border:0;padding:8px}
+.avatar-preview{
+    width:100px;
+    height:100px;
+    margin:12px auto;
+    border-radius:50%;
+    background:#263656;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:38px;
+}
+.avatar-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.notice{
+    padding:13px;
+    border-left:3px solid var(--purple);
+    background:#151b36;
+    border-radius:5px;
+    font-size:13px;
+    color:#c9d4f2;
+    margin-bottom:20px;
+}
+.character-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+    gap:16px;
+}
+.character-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+}
+.character-image{
+    height:150px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#182b54,#39275f);
+    font-size:55px;
+    overflow:hidden;
+}
+.character-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.character-details{padding:15px}
+.character-details h3{margin:0 0 7px}
+.character-details p{font-size:13px;margin:6px 0}
+.character-actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+}
+.secondary{
+    flex:1;
+    background:var(--panel2);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:9px;
+    cursor:pointer;
+}
+.delete{color:#ff9b9b}
+.empty{
+    text-align:center;
+    padding:40px 15px;
+    border:1px dashed #405174;
+    border-radius:12px;
+    background:#0d162c;
+}
+.empty-icon{font-size:42px}
+.hidden{display:none}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+@media(max-width:650px){
+    header{padding:15px}
+    main{padding:24px 13px}
+    h1{font-size:24px}
+    .form-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .top .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <div class="top">
+        <div>
+            <h1>My Characters Library</h1>
+            <p>Create and organize characters for your creative projects.</p>
+        </div>
+        <button class="btn" onclick="showForm()">+ Create Character</button>
+    </div>
+
+    <div class="notice">
+        <strong>Character consistency:</strong>
+        Save a character's appearance, clothing, personality and voice
+        preferences so you can reuse the same character in different scenes.
+    </div>
+
+    <section class="card hidden" id="characterForm">
+        <h2 id="formTitle">Create a New Character</h2>
+        <p>Build a reusable character profile.</p>
+
+        <form id="newCharacterForm">
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label>Character Photo or Reference Image</label>
+                    <div class="upload-area">
+                        <div class="avatar-preview" id="avatarPreview">👤</div>
+                        <input type="file" id="characterImage"
+                        accept="image/png,image/jpeg,image/webp">
+                        <p>Upload a character image or reference photo.</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Character Name *</label>
+                    <input id="characterName" required
+                    placeholder="e.g. Alex">
+                </div>
+
+                <div class="field">
+                    <label>Character Role</label>
+                    <select id="characterRole">
+                        <option value="Main Character">Main Character</option>
+                        <option value="Supporting Character">Supporting Character</option>
+                        <option value="Narrator">Narrator</option>
+                        <option value="Presenter">Presenter</option>
+                        <option value="Villain">Villain</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label>Physical Appearance</label>
+                    <textarea id="appearance"
+                    placeholder="Describe hairstyle, facial features, body build, age appearance and other visual details..."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Clothing and Style</label>
+                    <textarea id="clothing"
+                    placeholder="Describe the character's clothes, colours, accessories and general style..."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Personality</label>
+                    <textarea id="personality"
+                    placeholder="Describe the character's personality, behaviour and attitude..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Preferred Voice</label>
+                    <select id="voice">
+                        <option value="Natural">Natural</option>
+                        <option value="Deep">Deep</option>
+                        <option value="Soft">Soft</option>
+                        <option value="Energetic">Energetic</option>
+                        <option value="Professional">Professional</option>
+                        <option value="Custom">Custom voice preference</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Language</label>
+                    <select id="language">
+                        <option>English</option>
+                        <option>Kiswahili</option>
+                        <option>French</option>
+                        <option>Arabic</option>
+                        <option>Spanish</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Accent</label>
+                    <input id="accent"
+                    placeholder="e.g. Kenyan English">
+                </div>
+
+                <div class="field">
+                    <label>Voice Notes</label>
+                    <input id="voiceNotes"
+                    placeholder="e.g. Calm and friendly">
+                </div>
+
+                <div class="field full">
+                    <label>Character Reference Notes</label>
+                    <textarea id="notes"
+                    placeholder="Any additional instructions for keeping this character consistent..."></textarea>
+                </div>
+
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+                <button type="submit" class="btn" id="saveButton">
+                    Save Character
+                </button>
+                <button type="button" class="secondary"
+                onclick="hideForm()">Cancel</button>
+            </div>
+        </form>
+    </section>
+
+    <div class="top">
+        <div>
+            <h2>Saved Characters</h2>
+            <p id="characterCount">0 characters</p>
+        </div>
+        <input type="search" id="searchCharacters"
+        placeholder="Search characters..."
+        style="max-width:250px"
+        oninput="renderCharacters()">
+    </div>
+
+    <div class="character-grid" id="characterGrid"></div>
+
+    <div class="empty" id="emptyState">
+        <div class="empty-icon">🧑‍🎨</div>
+        <h3>No characters created yet</h3>
+        <p>
+            Create your first character and build a reusable library
+            for your videos, stories and talking photos.
+        </p>
+        <button class="btn" onclick="showForm()">Create First Character</button>
+    </div>
+
+</main>
+
+<footer>
+    MotionCraft AI · Your imagination. Your characters. Your creation.
+</footer>
+
+<script>
+/*
+ FRONTEND DEMO ONLY.
+
+ Characters are temporarily held in browser memory.
+ Permanent cloud saving, account ownership and cross-project
+ character reuse will be connected through the backend later.
+*/
+
+let characters = [];
+let editingIndex = -1;
+let selectedImage = "";
+
+const form = document.getElementById("newCharacterForm");
+const imageInput = document.getElementById("characterImage");
+
+function showForm(){
+    document.getElementById("characterForm").classList.remove("hidden");
+    document.getElementById("characterName").focus();
+}
+
+function hideForm(){
+    document.getElementById("characterForm").classList.add("hidden");
+    resetForm();
+}
+
+function resetForm(){
+    form.reset();
+    editingIndex = -1;
+    selectedImage = "";
+    document.getElementById("avatarPreview").textContent = "👤";
+    document.getElementById("formTitle").textContent =
+        "Create a New Character";
+    document.getElementById("saveButton").textContent =
+        "Save Character";
+}
+
+imageInput.addEventListener("change",function(){
+    const file = this.files[0];
+    if(!file)return;
+
+    if(!file.type.startsWith("image/")){
+        alert("Please select an image file.");
+        this.value = "";
+        return;
+    }
+
+    if(file.size > 5 * 1024 * 1024){
+        alert("Please select an image smaller than 5 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event){
+        selectedImage = event.target.result;
+
+        const preview = document.getElementById("avatarPreview");
+        preview.innerHTML = "";
+
+        const img = document.createElement("img");
+        img.src = selectedImage;
+        img.alt = "Character preview";
+        preview.appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+});
+
+form.addEventListener("submit",function(event){
+    event.preventDefault();
+
+    const name = document.getElementById("characterName").value.trim();
+
+    if(!name){
+        alert("Please enter a character name.");
+        return;
+    }
+
+    const character = {
+        name:name,
+        role:document.getElementById("characterRole").value,
+        appearance:document.getElementById("appearance").value,
+        clothing:document.getElementById("clothing").value,
+        personality:document.getElementById("personality").value,
+        voice:document.getElementById("voice").value,
+        language:document.getElementById("language").value,
+        accent:document.getElementById("accent").value,
+        voiceNotes:document.getElementById("voiceNotes").value,
+        notes:document.getElementById("notes").value,
+        image:selectedImage
+    };
+
+    if(editingIndex >= 0){
+        characters[editingIndex] = character;
+    }else{
+        characters.push(character);
+    }
+
+    renderCharacters();
+    hideForm();
+});
+
+function renderCharacters(){
+    const grid = document.getElementById("characterGrid");
+    const empty = document.getElementById("emptyState");
+    const search = document.getElementById("searchCharacters")
+        .value.toLowerCase();
+
+    grid.innerHTML = "";
+
+    const filtered = characters
+        .map((character,index)=>({character,index}))
+        .filter(item=>item.character.name.toLowerCase().includes(search));
+
+    document.getElementById("characterCount").textContent =
+        characters.length + (characters.length === 1
+        ? " character" : " characters");
+
+    empty.style.display = filtered.length === 0 ? "block" : "none";
+
+    filtered.forEach(item=>{
+        const c = item.character;
+        const index = item.index;
+
+        const card = document.createElement("div");
+        card.className = "character-card";
+
+        const picture = document.createElement("div");
+        picture.className = "character-image";
+
+        if(c.image){
+            const img = document.createElement("img");
+            img.src = c.image;
+            img.alt = c.name;
+            picture.appendChild(img);
+        }else{
+            picture.textContent = "👤";
+        }
+
+        const details = document.createElement("div");
+        details.className = "character-details";
+
+        const name = document.createElement("h3");
+        name.textContent = c.name;
+
+        const role = document.createElement("p");
+        role.textContent = "Role: " + c.role;
+
+        const appearance = document.createElement("p");
+        appearance.textContent = "Appearance: " +
+            (c.appearance || "Not specified");
+
+        const voice = document.createElement("p");
+        voice.textContent = "Voice: " + c.voice + " · " + c.language;
+
+        const actions = document.createElement("div");
+        actions.className = "character-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "Edit";
+        edit.onclick = ()=>editCharacter(index);
+
+        const remove = document.createElement("button");
+        remove.className = "secondary delete";
+        remove.textContent = "Delete";
+        remove.onclick = ()=>deleteCharacter(index);
+
+        actions.append(edit,remove);
+        details.append(name,role,appearance,voice,actions);
+        card.append(picture,details);
+        grid.appendChild(card);
+    });
+}
+
+function editCharacter(index){
+    const c = characters[index];
+
+    editingIndex = index;
+    selectedImage = c.image || "";
+
+    document.getElementById("characterName").value = c.name;
+    document.getElementById("characterRole").value = c.role;
+    document.getElementById("appearance").value = c.appearance;
+    document.getElementById("clothing").value = c.clothing;
+    document.getElementById("personality").value = c.personality;
+    document.getElementById("voice").value = c.voice;
+    document.getElementById("language").value = c.language;
+    document.getElementById("accent").value = c.accent;
+    document.getElementById("voiceNotes").value = c.voiceNotes;
+    document.getElementById("notes").value = c.notes;
+
+    const preview = document.getElementById("avatarPreview");
+    preview.innerHTML = "";
+
+    if(c.image){
+        const img = document.createElement("img");
+        img.src = c.image;
+        img.alt = "Character preview";
+        preview.appendChild(img);
+    }else{
+        preview.textContent = "👤";
+    }
+
+    document.getElementById("formTitle").textContent =
+        "Edit Character";
+
+    document.getElementById("saveButton").textContent =
+        "Update Character";
+
+    showForm();
+}
+
+function deleteCharacter(index){
+    const confirmed = confirm(
+        "Are you sure you want to delete this character?"
+    );
+
+    if(!confirmed)return;
+
+    characters.splice(index,1);
+    renderCharacters();
+}
+
+renderCharacters();
+</script>
+
+</body>
+  </html>
+              
