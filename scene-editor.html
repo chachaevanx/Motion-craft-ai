@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scene Editor | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:17px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-weight:bold;font-size:21px}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+  padding:25px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  border-radius:16px;
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:12px 0 7px;
+}
+input,textarea,select{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  padding:10px 14px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8f303d}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.scene{
+  background:#0b172a;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:13px;
+}
+.scene-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.scene-title{font-weight:bold}
+.scene-actions{display:flex;gap:6px;flex-wrap:wrap}
+.scene-actions button{padding:7px 10px;font-size:12px}
+.scene-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.status{
+  color:#b6c9e8;
+  font-size:13px;
+  margin-top:10px;
+}
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.stat{
+  padding:14px;
+  border-radius:10px;
+  background:#172741;
+}
+.stat strong{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap}
+.toolbar button{flex:1}
+footer{
+  text-align:center;
+  padding:24px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .row,.scene-grid{grid-template-columns:1fr}
+  .summary{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Scene Editor</h1>
+  <p>
+    Organise your story scene by scene. Edit descriptions, dialogue,
+    camera directions, timing and transitions before generating your video.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Project information</h2>
+
+  <label for="projectName">Project title</label>
+  <input id="projectName" placeholder="Enter your project title">
+
+  <div class="row">
+    <div>
+      <label for="videoStyle">Visual style</label>
+      <select id="videoStyle">
+        <option>Cinematic realistic</option>
+        <option>3D animation</option>
+        <option>Cartoon animation</option>
+        <option>Anime</option>
+        <option>Documentary</option>
+        <option>Artistic</option>
+      </select>
+    </div>
+    <div>
+      <label for="aspectRatio">Video aspect ratio</label>
+      <select id="aspectRatio">
+        <option>16:9 Landscape</option>
+        <option>9:16 Portrait</option>
+        <option>1:1 Square</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Scene overview</h2>
+  <div class="summary">
+    <div class="stat">
+      <strong id="sceneCount">0</strong>
+      <span>Total scenes</span>
+    </div>
+    <div class="stat">
+      <strong id="totalDuration">0s</strong>
+      <span>Total duration</span>
+    </div>
+    <div class="stat">
+      <strong id="totalCharacters">0</strong>
+      <span>Character appearances</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="scene-head">
+    <h2 style="margin:0">Your scenes</h2>
+    <button onclick="addScene()">+ Add scene</button>
+  </div>
+
+  <div id="sceneList"></div>
+
+  <div class="toolbar">
+    <button class="secondary" onclick="addScene()">Add another scene</button>
+    <button onclick="checkScenes()">Check scene readiness</button>
+  </div>
+
+  <p class="status" id="status">Your scene changes are held in this browser session.</p>
+</section>
+
+<section class="panel">
+  <h2>Scene preparation</h2>
+  <label for="globalInstructions">Instructions for the whole video</label>
+  <textarea id="globalInstructions" placeholder="Describe the overall mood, continuity, visual consistency or other directions..."></textarea>
+
+  <label for="musicInstructions">Background music and sound instructions</label>
+  <textarea id="musicInstructions" placeholder="Describe music, ambient sounds, effects and audio transitions..."></textarea>
+
+  <div class="toolbar">
+    <button onclick="exportPlan()">Export scene plan</button>
+    <button class="secondary" onclick="window.print()">Print scene plan</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Next steps</h2>
+  <div class="toolbar">
+    <a href="storyboard.html">Storyboard Studio</a>
+    <a href="character-casting.html">Character Casting</a>
+    <a href="visual-library.html">Visual Library</a>
+    <a href="video-editor.html">Video Editor</a>
+  </div>
+</section>
+
+<div class="notice">
+  This is currently a frontend scene-planning tool. AI scene generation,
+  individual scene regeneration, cloud saving and final video rendering
+  will require backend and AI provider integration.
+</div>
+
+</main>
+
+<footer>
+  MotionCraft AI · Build every story one scene at a time.
+</footer>
+
+<script>
+let scenes=[];
+let nextId=1;
+
+function addScene(){
+  scenes.push({
+    id:nextId++,
+    title:"New Scene",
+    duration:10,
+    location:"",
+    description:"",
+    characters:"",
+    dialogue:"",
+    camera:"",
+    sound:"",
+    transition:"Fade",
+    regeneration:"No"
+  });
+  renderScenes();
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function updateScene(id,field,value){
+  const scene=scenes.find(item=>item.id===id);
+  if(!scene)return;
+  scene[field]=field==="duration"?Math.min(20,Math.max(1,Number(value)||1)):value;
+  updateSummary();
+}
+
+function moveScene(index,direction){
+  const newIndex=index+direction;
+  if(newIndex<0||newIndex>=scenes.length)return;
+  [scenes[index],scenes[newIndex]]=[scenes[newIndex],scenes[index]];
+  renderScenes();
+}
+
+function deleteScene(id){
+  if(!confirm("Delete this scene?"))return;
+  scenes=scenes.filter(scene=>scene.id!==id);
+  renderScenes();
+}
+
+function renderScenes(){
+  const container=document.getElementById("sceneList");
+
+  if(!scenes.length){
+    container.innerHTML="<p style='color:#9baac1'>No scenes added yet. Select Add scene to begin.</p>";
+    updateSummary();
+    return;
+  }
+
+  container.innerHTML=scenes.map((scene,index)=>`
+    <article class="scene">
+      <div class="scene-head">
+        <div class="scene-title">Scene ${index+1}: ${escapeHTML(scene.title)}</div>
+        <div class="scene-actions">
+          <button class="secondary" onclick="moveScene(${index},-1)" ${index===0?"disabled":""}>↑</button>
+          <button class="secondary" onclick="moveScene(${index},1)" ${index===scenes.length-1?"disabled":""}>↓</button>
+          <button class="danger" onclick="deleteScene(${scene.id})">Delete</button>
+        </div>
+      </div>
+
+      <label>Scene title</label>
+      <input value="${escapeHTML(scene.title)}" oninput="updateScene(${scene.id},'title',this.value)">
+
+      <div class="scene-grid">
+        <div>
+          <label>Duration (1–20 seconds)</label>
+          <input type="number" min="1" max="20" value="${scene.duration}" onchange="updateScene(${scene.id},'duration',this.value)">
+        </div>
+        <div>
+          <label>Location</label>
+          <input value="${escapeHTML(scene.location)}" placeholder="Where does it happen?" oninput="updateScene(${scene.id},'location',this.value)">
+        </div>
+      </div>
+
+      <label>Scene description and action</label>
+      <textarea placeholder="Describe what happens in this scene..." oninput="updateScene(${scene.id},'description',this.value)">${escapeHTML(scene.description)}</textarea>
+
+      <label>Characters in this scene</label>
+      <input value="${escapeHTML(scene.characters)}" placeholder="Character names" oninput="updateScene(${scene.id},'characters',this.value)">
+
+      <label>Dialogue and narration</label>
+      <textarea placeholder="Write dialogue, speaker names and narration..." oninput="updateScene(${scene.id},'dialogue',this.value)">${escapeHTML(scene.dialogue)}</textarea>
+
+      <div class="scene-grid">
+        <div>
+          <label>Camera direction</label>
+          <input value="${escapeHTML(scene.camera)}" placeholder="Close-up, wide shot..." oninput="updateScene(${scene.id},'camera',this.value)">
+        </div>
+        <div>
+          <label>Sound and effects</label>
+          <input value="${escapeHTML(scene.sound)}" placeholder="Music, ambience, sound effects..." oninput="updateScene(${scene.id},'sound',this.value)">
+        </div>
+      </div>
+
+      <div class="scene-grid">
+        <div>
+          <label>Transition to next scene</label>
+          <select onchange="updateScene(${scene.id},'transition',this.value)">
+            ${["Fade","Cut","Dissolve","Slide","Zoom","Wipe","None"].map(item=>
+              `<option ${scene.transition===item?"selected":""}>${item}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div>
+          <label>Mark for regeneration</label>
+          <select onchange="updateScene(${scene.id},'regeneration',this.value)">
+            <option ${scene.regeneration==="No"?"selected":""}>No</option>
+            <option ${scene.regeneration==="Yes"?"selected":""}>Yes</option>
+          </select>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  updateSummary();
+}
+
+function updateSummary(){
+  document.getElementById("sceneCount").textContent=scenes.length;
+
+  const duration=scenes.reduce((sum,scene)=>sum+Number(scene.duration||0),0);
+  document.getElementById("totalDuration").textContent=duration+"s";
+
+  const names=new Set();
+  scenes.forEach(scene=>{
+    scene.characters.split(",").map(name=>name.trim()).filter(Boolean).forEach(name=>names.add(name));
+  });
+  document.getElementById("totalCharacters").textContent=names.size;
+}
+
+function checkScenes(){
+  if(!scenes.length){
+    alert("Add at least one scene first.");
+    return;
+  }
+
+  const missing=scenes.filter(scene=>
+    !scene.description.trim()||!scene.title.trim()
+  );
+
+  const message=missing.length
+    ?missing.length+" scene(s) need a title or description."
+    :"All scenes have titles and descriptions.";
+
+  document.getElementById("status").textContent=message;
+  alert(message);
+}
+
+function exportPlan(){
+  if(!scenes.length){
+    alert("Add scenes before exporting.");
+    return;
+  }
+
+  const data={
+    project:document.getElementById("projectName").value,
+    visualStyle:document.getElementById("videoStyle").value,
+    aspectRatio:document.getElementById("aspectRatio").value,
+    globalInstructions:document.getElementById("globalInstructions").value,
+    musicInstructions:document.getElementById("musicInstructions").value,
+    scenes:scenes
+  };
+
+  const blob=new Blob([JSON.stringify(data,null,2)],{
+    type:"application/json"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="motioncraft-scene-plan.json";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  document.getElementById("status").textContent="Scene plan exported.";
+}
+
+addScene();
+</script>
+
+</body>
+</html>
