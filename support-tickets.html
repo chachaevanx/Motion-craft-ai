@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Centre | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07101f;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:17px 22px;background:#0b172a;border-bottom:1px solid #263955;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#a9c5ff;text-decoration:none}.container{max-width:950px;margin:auto;padding:22px}
+.hero{padding:25px;border-radius:14px;background:linear-gradient(120deg,#142b50,#30205b)}
+.panel{background:#101d32;border:1px solid #263955;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;margin:12px 0 7px;color:#c6d5ed;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #263955;background:#0b172a;color:white}
+button{padding:10px 14px;border:0;border-radius:8px;background:#2878ff;color:white;cursor:pointer}
+.item{padding:14px;background:#0b172a;border:1px solid #263955;border-radius:9px;margin:10px 0}
+.muted{color:#9baac1;font-size:13px;line-height:1.6}
+.tag{background:#243d63;padding:5px 9px;border-radius:20px;font-size:11px}
+.notice{padding:13px;background:#302a18;border:1px solid #806b35;border-radius:9px;color:#ffe6a6;font-size:13px}
+footer{text-align:center;padding:24px;color:#9baac1;font-size:12px}
+</style>
+</head>
+<body>
+<header><strong>MotionCraft AI · Support Centre</strong><a href="index.html">← Back to Studio</a></header>
+<main class="container">
+<section class="hero"><h1>How can we help?</h1><p>Report a problem, ask a question or request assistance with your MotionCraft AI account and projects.</p></section>
+
+<section class="panel">
+<h2>Create support ticket</h2>
+<label>Your email address</label><input id="email" type="email" placeholder="you@example.com">
+<label>Issue category</label>
+<select id="category"><option>Technical problem</option><option>Payment or M-Pesa</option><option>Credits and refunds</option><option>Login and account</option><option>AI generation failure</option><option>Copyright or privacy</option><option>Other</option></select>
+<label>Subject</label><input id="subject" placeholder="Brief description of your issue">
+<label>Related project or transaction reference (optional)</label><input id="reference" placeholder="Reference number">
+<label>Describe the problem</label><textarea id="description" rows="5" placeholder="Explain what happened and what assistance you need..."></textarea>
+<label>Urgency</label><select id="urgency"><option>Normal</option><option>High</option><option>Urgent</option></select>
+<button onclick="createTicket()">Prepare support request</button>
+<p id="message" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2>My support requests</h2>
+<div id="tickets" class="muted">No support requests created in this session.</div>
+</section>
+
+<div class="notice">This is a frontend ticket form. Requests are not yet sent to a support team. Do not include passwords, M-Pesa PINs, API keys or other confidential information.</div>
+</main>
+<footer>MotionCraft AI · We're building a better creative experience.</footer>
+<script>
+let tickets=[];
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function createTicket(){
+let email=document.getElementById("email").value.trim(),subject=document.getElementById("subject").value.trim(),description=document.getElementById("description").value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return alert("Enter a valid email address.");
+if(!subject||!description)return alert("Enter a subject and describe the issue.");
+let ticket={id:"MC-"+Date.now().toString().slice(-8),email,category:document.getElementById("category").value,subject,reference:document.getElementById("reference").value,description,urgency:document.getElementById("urgency").value,status:"Prepared locally",created:new Date().toLocaleString()};
+tickets.unshift(ticket);
+document.getElementById("message").textContent="Support request prepared. It has not been sent to the support team.";
+render();
+}
+function render(){
+document.getElementById("tickets").innerHTML=tickets.length?tickets.map(t=>`<div class="item"><strong>${esc(t.subject)}</strong><p class="muted">${esc(t.id)} · ${esc(t.category)}</p><p>${esc(t.description)}</p><p><span class="tag">${esc(t.status)}</span> <span class="tag">${esc(t.urgency)}</span></p><small class="muted">${esc(t.created)}</small><p><button onclick="downloadTicket('${t.id}')">Download request</button></p></div>`).join(""):"No support requests created in this session.";
+}
+function downloadTicket(id){
+let t=tickets.find(x=>x.id===id);if(!t)return;
+let blob=new Blob([JSON.stringify(t,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download=id+".json";a.click();URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
