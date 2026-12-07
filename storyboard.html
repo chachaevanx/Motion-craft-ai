@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storyboard Studio | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#172741;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+  --green:#21c997;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+  padding:27px;
+  border-radius:17px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:22px;
+}
+.hero h1{margin-top:0}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  margin-bottom:20px;
+}
+.panel h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  background:#0b172a;
+  border:1px solid var(--border);
+  color:white;
+  font:inherit;
+}
+textarea{min-height:90px;resize:vertical}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8d3044}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.scene-list{display:grid;gap:15px}
+.scene{
+  background:#0c192d;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:16px;
+}
+.scene-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.scene-head h3{margin:0;font-size:16px}
+.scene-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.scene-preview{
+  background:#091426;
+  border:1px dashed #435574;
+  border-radius:10px;
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  text-align:center;
+  padding:12px;
+  font-size:13px;
+}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:14px 0;
+}
+.toolbar button{flex:1}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+}
+.summary{
+  background:#14243c;
+  padding:16px;
+  border-radius:12px;
+  margin-top:15px;
+}
+.summary p{color:var(--muted);font-size:14px}
+.empty{
+  text-align:center;
+  padding:28px;
+  color:var(--muted);
+  border:1px dashed #435574;
+  border-radius:12px;
+}
+footer{
+  padding:25px;
+  text-align:center;
+  color:#8292aa;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .hero{padding:20px}
+  .row,.scene-grid{grid-template-columns:1fr}
+  header{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Storyboard Studio</h1>
+  <p>
+    Plan your video before generation. Organize scenes, dialogue,
+    characters, camera directions, locations, sound and visual ideas
+    in one workspace.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Project details</h2>
+
+  <label for="projectTitle">Storyboard title</label>
+  <input id="projectTitle" placeholder="Enter your story or video title">
+
+  <div class="row">
+    <div>
+      <label for="genre">Story genre</label>
+      <select id="genre">
+        <option>Drama</option>
+        <option>Comedy</option>
+        <option>Education</option>
+        <option>Documentary</option>
+        <option>Action</option>
+        <option>Romance</option>
+        <option>Adventure</option>
+        <option>Advertisement</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="aspect">Video aspect ratio</label>
+      <select id="aspect">
+        <option value="9:16">Portrait 9:16</option>
+        <option value="16:9">Landscape 16:9</option>
+        <option value="1:1">Square 1:1</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="overview">Story overview</label>
+  <textarea id="overview" placeholder="Describe the complete story or main message..."></textarea>
+
+  <label for="style">Overall visual style</label>
+  <select id="style">
+    <option>Realistic</option>
+    <option>Cinematic</option>
+    <option>3D Cartoon</option>
+    <option>Anime</option>
+    <option>Artistic</option>
+    <option>Documentary style</option>
+  </select>
+</section>
+
+<section class="panel">
+  <h2>Scene planning</h2>
+  <p style="color:var(--muted);font-size:13px">
+    Add scenes in the order they should appear. Each scene can have
+    its own setting, characters, dialogue and camera instructions.
+  </p>
+
+  <div class="toolbar">
+    <button onclick="addScene()">＋ Add scene</button>
+    <button class="secondary" onclick="moveScene(-1)">↑ Move selected up</button>
+    <button class="secondary" onclick="moveScene(1)">↓ Move selected down</button>
+  </div>
+
+  <div id="sceneList" class="scene-list">
+    <div class="empty">
+      No scenes added yet. Add your first scene.
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Storyboard summary</h2>
+  <div class="summary" id="summary">
+    <p>Your scene count and estimated duration will appear here.</p>
+  </div>
+  <div class="toolbar">
+    <button onclick="updateSummary()">Update summary</button>
+    <button class="secondary" onclick="printStoryboard()">Print storyboard</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Generation readiness</h2>
+  <div class="notice">
+    Creating a storyboard does not generate a video or deduct credits.
+    Generation, pricing, and final rendering will require a connected
+    backend and confirmation of the applicable credit cost.
+  </div>
+  <div class="toolbar">
+    <button onclick="checkReadiness()">Check storyboard readiness</button>
+  </div>
+  <div id="readiness" style="margin-top:12px"></div>
+</section>
+
+<section class="panel">
+  <h2>Continue creating</h2>
+  <div class="toolbar">
+    <a href="story-creator.html">Story Creator</a>
+    <a href="visual-library.html">Visual Library</a>
+    <a href="my-characters.html">My Characters</a>
+    <a href="video-editor.html">Video Editor</a>
+    <a href="my-projects.html">My Projects</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Plan your story. Create your world.
+</footer>
+
+<script>
+let scenes=[];
+let nextId=1;
+let selectedScene=null;
+
+function addScene(){
+  const scene={
+    id:nextId++,
+    title:"Scene "+(scenes.length+1),
+    duration:10,
+    location:"",
+    description:"",
+    characters:"",
+    dialogue:"",
+    camera:"",
+    sound:"",
+    transition:"",
+    visual:""
+  };
+
+  scenes.push(scene);
+  selectedScene=scene.id;
+  renderScenes();
+  updateSummary();
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function renderScenes(){
+  const list=document.getElementById("sceneList");
+
+  if(scenes.length===0){
+    list.innerHTML='<div class="empty">No scenes added yet.</div>';
+    return;
+  }
+
+  list.innerHTML=scenes.map((scene,index)=>`
+    <article class="scene" id="scene-${scene.id}"
+      style="${selectedScene===scene.id?'border-color:#2878ff':''}">
+
+      <div class="scene-head">
+        <h3>Scene ${index+1}</h3>
+        <button class="secondary"
+          onclick="selectScene(${scene.id})">Select scene</button>
+      </div>
+
+      <label>Scene title</label>
+      <input value="${escapeHTML(scene.title)}"
+        onchange="updateScene(${scene.id},'title',this.value)">
+
+      <div class="row">
+        <div>
+          <label>Duration in seconds</label>
+          <input type="number" min="1" max="20"
+            value="${scene.duration}"
+            onchange="updateScene(${scene.id},'duration',this.value)">
+        </div>
+        <div>
+          <label>Location or environment</label>
+          <input value="${escapeHTML(scene.location)}"
+            placeholder="e.g. Nairobi city"
+            onchange="updateScene(${scene.id},'location',this.value)">
+        </div>
+      </div>
+
+      <label>Scene description and action</label>
+      <textarea placeholder="Describe what happens in this scene..."
+        onchange="updateScene(${scene.id},'description',this.value)">${escapeHTML(scene.description)}</textarea>
+
+      <div class="row">
+        <div>
+          <label>Characters in this scene</label>
+          <textarea placeholder="Character names and appearance..."
+            onchange="updateScene(${scene.id},'characters',this.value)">${escapeHTML(scene.characters)}</textarea>
+        </div>
+        <div>
+          <label>Dialogue or narration</label>
+          <textarea placeholder="What should each character say?"
+            onchange="updateScene(${scene.id},'dialogue',this.value)">${escapeHTML(scene.dialogue)}</textarea>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Camera angle and movement</label>
+          <textarea placeholder="Close-up, wide shot, tracking shot..."
+            onchange="updateScene(${scene.id},'camera',this.value)">${escapeHTML(scene.camera)}</textarea>
+        </div>
+        <div>
+          <label>Sound and music direction</label>
+          <textarea placeholder="Background music, ambience, sound effects..."
+            onchange="updateScene(${scene.id},'sound',this.value)">${escapeHTML(scene.sound)}</textarea>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Transition to next scene</label>
+          <select onchange="updateScene(${scene.id},'transition',this.value)">
+            ${["Cut","Fade","Dissolve","Wipe","Zoom","Other"].map(option=>
+              `<option ${scene.transition===option?"selected":""}>${option}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div>
+          <label>Visual reference or media description</label>
+          <input value="${escapeHTML(scene.visual)}"
+            placeholder="Describe the image or visual needed..."
+            onchange="updateScene(${scene.id},'visual',this.value)">
+        </div>
+      </div>
+
+      <div class="scene-preview">
+        Storyboard preview placeholder<br>
+        Visual generation will be connected later.
+      </div>
+
+      <div class="toolbar">
+        <button class="secondary" onclick="duplicateScene(${scene.id})">Duplicate</button>
+        <button class="danger" onclick="deleteScene(${scene.id})">Delete scene</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function selectScene(id){
+  selectedScene=id;
+  renderScenes();
+  document.getElementById("scene-"+id).scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function updateScene(id,key,value){
+  const scene=scenes.find(item=>item.id===id);
+  if(!scene)return;
+
+  if(key==="duration"){
+    const number=Number(value);
+    scene[key]=Math.max(1,Math.min(20,Number.isFinite(number)?number:10));
+  }else{
+    scene[key]=value;
+  }
+
+  updateSummary();
+}
+
+function duplicateScene(id){
+  const original=scenes.find(item=>item.id===id);
+  if(!original)return;
+
+  const copy={...original,id:nextId++,title:original.title+" Copy"};
+  const index=scenes.findIndex(item=>item.id===id);
+  scenes.splice(index+1,0,copy);
+  selectedScene=copy.id;
+  renderScenes();
+  updateSummary();
+}
+
+function deleteScene(id){
+  scenes=scenes.filter(item=>item.id!==id);
+  if(selectedScene===id){
+    selectedScene=scenes.length?scenes[0].id:null;
+  }
+  renderScenes();
+  updateSummary();
+}
+
+function moveScene(direction){
+  const index=scenes.findIndex(item=>item.id===selectedScene);
+  if(index<0)return;
+
+  const target=index+direction;
+  if(target<0||target>=scenes.length)return;
+
+  [scenes[index],scenes[target]]=[scenes[target],scenes[index]];
+  renderScenes();
+  updateSummary();
+}
+
+function updateSummary(){
+  const duration=scenes.reduce((sum,scene)=>sum+Number(scene.duration),0);
+  const minutes=Math.floor(duration/60);
+  const seconds=duration%60;
+
+  document.getElementById("summary").innerHTML=`
+    <p><strong>Project:</strong> ${escapeHTML(
+      document.getElementById("projectTitle").value||"Untitled project"
+    )}</p>
+    <p><strong>Scenes:</strong> ${scenes.length}</p>
+    <p><strong>Estimated duration:</strong> ${minutes} min ${seconds} sec</p>
+    <p><strong>Genre:</strong> ${escapeHTML(document.getElementById("genre").value)}</p>
+    <p><strong>Visual style:</strong> ${escapeHTML(document.getElementById("style").value)}</p>
+    <p><strong>Aspect ratio:</strong> ${escapeHTML(document.getElementById("aspect").value)}</p>
+  `;
+}
+
+function checkReadiness(){
+  const output=document.getElementById("readiness");
+
+  if(scenes.length===0){
+    output.innerHTML="<p style='color:#ffb4b4'>Add at least one scene.</p>";
+    return;
+  }
+
+  const missing=scenes.filter(scene=>
+    !scene.description.trim() ||
+    !scene.location.trim()
+  );
+
+  if(missing.length===0){
+    output.innerHTML=`
+      <p style="color:#21c997">
+        All scenes have descriptions and locations.
+        Review your storyboard before generation.
+      </p>`;
+  }else{
+    output.innerHTML=`
+      <p style="color:#ffe6a6">
+        ${missing.length} scene(s) still need a description or location.
+        Complete them before proceeding.
+      </p>`;
+  }
+}
+
+function printStoryboard(){
+  if(scenes.length===0){
+    alert("Add at least one scene before printing.");
+    return;
+  }
+  window.print();
+}
+
+document.getElementById("projectTitle").addEventListener("input",updateSummary);
+document.getElementById("genre").addEventListener("change",updateSummary);
+document.getElementById("style").addEventListener("change",updateSummary);
+document.getElementById("aspect").addEventListener("change",updateSummary);
+
+updateSummary();
+</script>
+
+</body>
+  </html>
+  
