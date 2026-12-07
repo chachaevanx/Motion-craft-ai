@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback & Review | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07101f;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:17px 22px;background:#0b172a;border-bottom:1px solid #263955;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#a9c5ff;text-decoration:none}.container{max-width:1000px;margin:auto;padding:22px}
+.hero{padding:25px;border-radius:14px;background:linear-gradient(120deg,#142b50,#30205b)}
+.panel{background:#101d32;border:1px solid #263955;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;margin:12px 0 7px;color:#c6d5ed;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #263955;background:#0b172a;color:white}
+button{padding:10px 14px;border:0;border-radius:8px;background:#2878ff;color:white;cursor:pointer}
+.secondary{background:#243955}.danger{background:#8f303d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#0b172a;border:1px solid #263955;padding:14px;border-radius:10px;margin:10px 0}
+.muted{color:#9baac1;font-size:13px;line-height:1.6}.tag{background:#243d63;padding:5px 9px;border-radius:20px;font-size:11px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.notice{padding:13px;background:#302a18;border:1px solid #806b35;border-radius:9px;color:#ffe6a6;font-size:13px}
+footer{text-align:center;padding:24px;color:#9baac1;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.container{padding:13px}}
+</style>
+</head>
+<body>
+<header><strong>MotionCraft AI · Feedback & Review</strong><a href="index.html">← Back to Studio</a></header>
+<main class="container">
+<section class="hero"><h1>Project Feedback & Review</h1><p>Record revisions, review scenes and track creative approval before exporting your final work.</p></section>
+
+<section class="panel">
+<h2>New review comment</h2>
+<label>Project name</label><input id="project" placeholder="Project name">
+<div class="grid">
+<div><label>Scene number</label><input id="scene" type="number" min="1" placeholder="1"></div>
+<div><label>Timestamp</label><input id="timestamp" type="text" placeholder="00:00:15"></div>
+</div>
+<label>Feedback category</label>
+<select id="category"><option>Visual appearance</option><option>Character consistency</option><option>Dialogue</option><option>Audio and voice</option><option>Camera movement</option><option>Transitions</option><option>Subtitles</option><option>Other</option></select>
+<label>Priority</label>
+<select id="priority"><option>Normal</option><option>High</option><option>Critical</option></select>
+<label>Comment</label>
+<textarea id="comment" rows="4" placeholder="Describe what needs to change..."></textarea>
+<button onclick="addReview()">Submit feedback</button>
+<p id="message" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2>Review records</h2>
+<div class="grid">
+<div><label>Filter by status</label><select id="filter" onchange="render()"><option value="all">All</option><option>Open</option><option>In progress</option><option>Resolved</option></select></div>
+<div><label>Search project</label><input id="search" oninput="render()" placeholder="Search..."></div>
+</div>
+<div id="records"><p class="muted">No feedback recorded yet.</p></div>
+</section>
+
+<div class="notice">Feedback is stored temporarily in this browser session. Team notifications, shared reviews and synchronised revision history require backend integration.</div>
+</main>
+<footer>MotionCraft AI · Improve every scene.</footer>
+<script>
+let reviews=[];
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addReview(){
+let project=document.getElementById("project").value.trim(),comment=document.getElementById("comment").value.trim();
+if(!project||!comment)return alert("Enter a project name and feedback.");
+reviews.unshift({id:Date.now(),project,scene:document.getElementById("scene").value,timestamp:document.getElementById("timestamp").value,category:document.getElementById("category").value,priority:document.getElementById("priority").value,comment,status:"Open",date:new Date().toLocaleString()});
+document.getElementById("comment").value="";
+document.getElementById("message").textContent="Feedback added.";
+render();
+}
+function changeStatus(id,value){let r=reviews.find(x=>x.id===id);if(r)r.status=value;render()}
+function removeReview(id){reviews=reviews.filter(x=>x.id!==id);render()}
+function render(){
+let filter=document.getElementById("filter").value,search=document.getElementById("search").value.toLowerCase();
+let list=reviews.filter(r=>(filter==="all"||r.status===filter)&&r.project.toLowerCase().includes(search));
+document.getElementById("records").innerHTML=list.length?list.map(r=>`<div class="item"><div class="toolbar"><strong>${esc(r.project)}</strong><span class="tag">${esc(r.status)}</span><span class="tag">${esc(r.priority)}</span></div><p class="muted">Scene ${esc(r.scene||"Not specified")} · ${esc(r.timestamp||"No timestamp")} · ${esc(r.category)}</p><p>${esc(r.comment)}</p><small class="muted">${esc(r.date)}</small><label>Update status</label><select onchange="changeStatus(${r.id},this.value)"><option ${r.status==="Open"?"selected":""}>Open</option><option ${r.status==="In progress"?"selected":""}>In progress</option><option ${r.status==="Resolved"?"selected":""}>Resolved</option></select><div class="toolbar"><button class="danger" onclick="removeReview(${r.id})">Delete</button></div></div>`).join(""):'<p class="muted">No matching feedback.</p>';
+}
+</script>
+</body>
+</html>
