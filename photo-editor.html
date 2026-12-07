@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>AI Photo Editor | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:17px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263149}
+.brand{font-weight:800;font-size:19px}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1150px;margin:auto;padding:30px 20px}
+h1{font-size:30px;margin-bottom:9px}
+.sub{color:#9ba9c4;font-size:13px;line-height:1.7;margin-bottom:27px}
+.editor{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:15px;padding:20px}
+.panel h2{font-size:16px;margin-bottom:16px}
+.upload{
+ min-height:330px;border:2px dashed #405174;border-radius:12px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;background:#0b1427;position:relative;
+ overflow:hidden
+}
+.upload img{max-width:100%;max-height:430px;object-fit:contain;display:none}
+.upload-content{display:block}
+.upload-content div{font-size:42px;margin-bottom:13px}
+.upload-content p{font-size:12px;color:#9ba9c4;line-height:1.7;margin:9px 0 17px}
+button,.file-button{
+ border:0;border-radius:9px;padding:12px 16px;
+ background:linear-gradient(120deg,#3985ff,#9465ff);
+ color:white;font-weight:bold;font-size:12px;cursor:pointer
+}
+.file-button{display:inline-block}
+input[type=file]{display:none}
+.field{margin:17px 0}
+label{display:block;font-size:12px;margin-bottom:8px;color:#c6d2e9}
+textarea,select{
+ width:100%;background:#091225;color:white;
+ border:1px solid #30405e;border-radius:9px;
+ padding:12px;font:13px Arial;outline:none
+}
+textarea{min-height:105px;resize:vertical}
+select{height:43px}
+.styles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.style{
+ background:#0b1427;border:1px solid #30405e;
+ border-radius:9px;padding:12px;font-size:12px;
+ cursor:pointer;text-align:center;color:#dce6ff
+}
+.style.active{border-color:#6d9cff;background:#182b4d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.secondary{background:#202c43}
+.status{color:#9ba9c4;font-size:11px;line-height:1.6;margin-top:15px}
+.preview-note{font-size:11px;color:#8494b1;margin-top:12px}
+footer{text-align:center;color:#687895;font-size:11px;padding:35px}
+@media(max-width:750px){
+ .editor{grid-template-columns:1fr}
+ h1{font-size:25px}
+ .upload{min-height:260px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+ <h1>AI Photo Editor</h1>
+ <p class="sub">Upload your photograph, describe your desired changes and choose a creative style.</p>
+
+ <div class="editor">
+  <section class="panel">
+   <h2>01. Your photograph</h2>
+
+   <div class="upload" id="uploadArea">
+    <div class="upload-content" id="uploadContent">
+     <div>🖼️</div>
+     <strong>Upload your photograph</strong>
+     <p>Choose a JPG, PNG or WEBP image from your device.</p>
+     <label class="file-button" for="photoInput">Choose Photo</label>
+    </div>
+    <img id="photoPreview" alt="Uploaded photograph preview">
+   </div>
+
+   <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+
+   <div class="actions">
+    <button class="secondary" onclick="removePhoto()">Remove Photo</button>
+   </div>
+
+   <p class="preview-note">Your uploaded image is only previewed in this frontend. Upload storage will be connected later.</p>
+  </section>
+
+  <section class="panel">
+   <h2>02. Describe your edit</h2>
+
+   <div class="field">
+    <label>What would you like to change?</label>
+    <textarea id="instructions" placeholder="Example: Change the background to a modern professional office. Keep my face natural and make the lighting look professional."></textarea>
+   </div>
+
+   <div class="field">
+    <label>Choose an editing style</label>
+    <div class="styles" id="styles">
+     <button class="style active" data-style="Realistic">📸 Realistic</button>
+     <button class="style" data-style="Professional portrait">👔 Professional</button>
+     <button class="style" data-style="3D cartoon">🎭 3D Cartoon</button>
+     <button class="style" data-style="Cinematic">🎬 Cinematic</button>
+     <button class="style" data-style="Anime">✨ Anime</button>
+     <button class="style" data-style="Artistic">🎨 Artistic</button>
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Output quality</label>
+    <select id="quality">
+     <option value="Standard">Standard</option>
+     <option value="High">High</option>
+     <option value="Ultra">Ultra</option>
+    </select>
+   </div>
+
+   <div class="actions">
+    <button onclick="startEditing()">✦ Edit My Photo</button>
+    <button class="secondary" onclick="resetEditor()">Reset</button>
+   </div>
+
+   <p class="status" id="status">Upload a photograph and describe your desired changes to prepare your edit.</p>
+  </section>
+ </div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Your imagination. Your creation.</footer>
+
+<script>
+let selectedStyle="Realistic";
+
+const photoInput=document.getElementById("photoInput");
+const photoPreview=document.getElementById("photoPreview");
+const uploadContent=document.getElementById("uploadContent");
+const statusText=document.getElementById("status");
+
+photoInput.addEventListener("change",function(){
+ const file=this.files[0];
+
+ if(!file)return;
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  alert("Please choose a JPG, PNG or WEBP image.");
+  this.value="";
+  return;
+ }
+
+ if(file.size>10*1024*1024){
+  alert("Please choose an image smaller than 10 MB.");
+  this.value="";
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(event){
+  photoPreview.src=event.target.result;
+  photoPreview.style.display="block";
+  uploadContent.style.display="none";
+  statusText.textContent="Photograph loaded successfully. Describe your desired changes.";
+ };
+
+ reader.readAsDataURL(file);
+});
+
+document.querySelectorAll(".style").forEach(button=>{
+ button.addEventListener("click",function(){
+  document.querySelectorAll(".style").forEach(item=>item.classList.remove("active"));
+  this.classList.add("active");
+  selectedStyle=this.dataset.style;
+ });
+});
+
+function removePhoto(){
+ photoInput.value="";
+ photoPreview.src="";
+ photoPreview.style.display="none";
+ uploadContent.style.display="block";
+ statusText.textContent="Upload a photograph to begin.";
+}
+
+function resetEditor(){
+ removePhoto();
+ document.getElementById("instructions").value="";
+ document.getElementById("quality").value="Standard";
+ document.querySelectorAll(".style").forEach(item=>item.classList.remove("active"));
+ document.querySelector('[data-style="Realistic"]').classList.add("active");
+ selectedStyle="Realistic";
+}
+
+function startEditing(){
+ if(!photoInput.files.length){
+  alert("Please upload a photograph first.");
+  return;
+ }
+
+ if(!document.getElementById("instructions").value.trim()){
+  alert("Please describe the changes you want.");
+  return;
+ }
+
+ statusText.textContent=
+  "Your editing request is prepared. The AI image editing service will be connected in the next integration stage.";
+
+ alert("Frontend ready. Actual AI photo editing is not connected yet.");
+}
+</script>
+</body>
+</html>
