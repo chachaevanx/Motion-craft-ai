@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Background Studio | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:17px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{
+  padding:26px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+button{
+  padding:11px 15px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.preview-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.preview-box{
+  background:#050b16;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  min-height:240px;
+}
+.preview-box h3{
+  font-size:14px;
+  margin:0 0 12px;
+}
+.preview-box img{
+  display:block;
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  border-radius:8px;
+}
+.checker{
+  background-color:#e8e8e8;
+  background-image:
+    linear-gradient(45deg,#ccc 25%,transparent 25%),
+    linear-gradient(-45deg,#ccc 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#ccc 75%),
+    linear-gradient(-45deg,transparent 75%,#ccc 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0;
+  min-height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:8px;
+}
+.checker img{
+  max-height:300px;
+  width:100%;
+  object-fit:contain;
+}
+.toolbar{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.toolbar button{flex:1}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+.status{
+  color:#b6c9e8;
+  font-size:13px;
+  margin-top:12px;
+}
+footer{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .row,.preview-grid{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>AI Background Studio</h1>
+  <p>
+    Prepare your photos for creative projects. Choose background
+    removal, replacement, blur or a new background colour.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>1. Upload your photo</h2>
+
+  <label for="photoUpload">Select an image</label>
+  <input type="file" id="photoUpload" accept="image/jpeg,image/png,image/webp">
+
+  <div class="row">
+    <div>
+      <label for="mode">Background operation</label>
+      <select id="mode">
+        <option value="original">Keep original</option>
+        <option value="transparent">Transparent preview</option>
+        <option value="color">Replace with solid colour</option>
+        <option value="blur">Blur background</option>
+      </select>
+    </div>
+    <div>
+      <label for="backgroundColor">Replacement colour</label>
+      <input type="color" id="backgroundColor" value="#2878ff">
+    </div>
+  </div>
+
+  <label for="backgroundUpload">Optional replacement background image</label>
+  <input type="file" id="backgroundUpload" accept="image/jpeg,image/png,image/webp">
+
+  <div class="row">
+    <div>
+      <label for="outputFormat">Export format</label>
+      <select id="outputFormat">
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+    </div>
+    <div>
+      <label for="quality">Image quality</label>
+      <select id="quality">
+        <option value="1">High</option>
+        <option value="0.85">Medium</option>
+        <option value="0.65">Standard</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>2. Preview your image</h2>
+
+  <div class="preview-grid">
+    <div class="preview-box">
+      <h3>Original photo</h3>
+      <div class="checker">
+        <img id="originalPreview" alt="Original uploaded image" hidden>
+        <span id="originalPlaceholder" style="color:#555">Upload a photo</span>
+      </div>
+    </div>
+
+    <div class="preview-box">
+      <h3>Prepared preview</h3>
+      <div class="checker" id="resultBackground">
+        <img id="resultPreview" alt="Prepared image preview" hidden>
+        <span id="resultPlaceholder" style="color:#555">Your preview appears here</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button onclick="preparePreview()">Update preview</button>
+    <button class="secondary" onclick="resetStudio()">Reset</button>
+    <button onclick="exportImage()">Export image</button>
+  </div>
+
+  <p class="status" id="status">No image uploaded.</p>
+</section>
+
+<section class="panel">
+  <h2>3. Creative uses</h2>
+  <ul style="color:var(--muted);line-height:1.9">
+    <li>Professional profile photographs</li>
+    <li>Product photography</li>
+    <li>Virtual presenter preparation</li>
+    <li>Video thumbnail preparation</li>
+    <li>Social-media artwork</li>
+    <li>Character and scene references</li>
+  </ul>
+</section>
+
+<div class="notice">
+  <strong>Important:</strong> This page currently supports image upload,
+  original-image preview, solid-colour compositing and export.
+  It does not perform AI subject detection or genuine background
+  segmentation. Transparent and blur modes are labelled as previews
+  only and must not be mistaken for completed AI background removal.
+</div>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="photo-editor.html">AI Photo Editor</a>
+    <a href="talking-photos.html">Talking Photos</a>
+    <a href="visual-library.html">Visual Library</a>
+    <a href="poster-designer.html">Poster Designer</a>
+    <a href="my-media.html">My Media</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Create clean visuals for every scene.
+</footer>
+
+<script>
+let originalURL=null;
+let backgroundURL=null;
+let originalImage=null;
+let backgroundImage=null;
+
+const upload=document.getElementById("photoUpload");
+const backgroundUpload=document.getElementById("backgroundUpload");
+const originalPreview=document.getElementById("originalPreview");
+const resultPreview=document.getElementById("resultPreview");
+const resultBackground=document.getElementById("resultBackground");
+const statusText=document.getElementById("status");
+
+function loadImage(file){
+  return new Promise((resolve,reject)=>{
+    const image=new Image();
+    const url=URL.createObjectURL(file);
+    image.onload=()=>resolve({image,url});
+    image.onerror=()=>{
+      URL.revokeObjectURL(url);
+      reject(new Error("Unable to load image."));
+    };
+    image.src=url;
+  });
+}
+
+upload.addEventListener("change",async function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select a valid image.");
+    this.value="";
+    return;
+  }
+
+  try{
+    const loaded=await loadImage(file);
+    if(originalURL)URL.revokeObjectURL(originalURL);
+
+    originalImage=loaded.image;
+    originalURL=loaded.url;
+
+    originalPreview.src=originalURL;
+    originalPreview.hidden=false;
+    document.getElementById("originalPlaceholder").hidden=true;
+
+    preparePreview();
+    statusText.textContent="Photo uploaded successfully.";
+  }catch(error){
+    alert(error.message);
+  }
+});
+
+backgroundUpload.addEventListener("change",async function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select a valid background image.");
+    this.value="";
+    return;
+  }
+
+  try{
+    const loaded=await loadImage(file);
+    if(backgroundURL)URL.revokeObjectURL(backgroundURL);
+    backgroundImage=loaded.image;
+    backgroundURL=loaded.url;
+    preparePreview();
+  }catch(error){
+    alert(error.message);
+  }
+});
+
+document.getElementById("mode").addEventListener("change",preparePreview);
+document.getElementById("backgroundColor").addEventListener("input",preparePreview);
+
+function preparePreview(){
+  if(!originalImage){
+    statusText.textContent="Upload a photo first.";
+    return;
+  }
+
+  const mode=document.getElementById("mode").value;
+  const canvas=document.createElement("canvas");
+  const ctx=canvas.getContext("2d");
+
+  canvas.width=originalImage.naturalWidth;
+  canvas.height=originalImage.naturalHeight;
+
+  if(mode==="color"){
+    ctx.fillStyle=document.getElementById("backgroundColor").value;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  }else if(mode==="transparent"){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }else if(mode==="blur"){
+    ctx.filter="blur(10px)";
+    ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+    ctx.filter="none";
+    ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+  }else if(mode==="original"){
+    ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+  }
+
+  if(mode==="color"&&backgroundImage){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(backgroundImage,0,0,canvas.width,canvas.height);
+  }
+
+  if(mode==="color"||mode==="transparent"||mode==="original"||mode==="blur"){
+    if(mode!=="blur"){
+      ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+    }
+  }
+
+  resultPreview.src=canvas.toDataURL("image/png");
+  resultPreview.hidden=false;
+  document.getElementById("resultPlaceholder").hidden=true;
+
+  resultBackground.style.backgroundColor=
+    mode==="transparent"?"#e8e8e8":
+    mode==="color"&&!backgroundImage?
+    document.getElementById("backgroundColor").value:"#e8e8e8";
+
+  statusText.textContent=
+    mode==="transparent"
+    ?"Transparency canvas preview only. No subject has been separated."
+    :mode==="blur"
+    ?"Blur preview only. This does not isolate the background."
+    :"Preview updated.";
+}
+
+function exportImage(){
+  if(!originalImage){
+    alert("Upload a photo first.");
+    return;
+  }
+
+  preparePreview();
+
+  const mode=document.getElementById("mode").value;
+  if(mode==="transparent"||mode==="blur"){
+    alert("This mode is a demonstration preview only. Choose original or solid-colour mode for export.");
+    return;
+  }
+
+  const canvas=document.createElement("canvas");
+  canvas.width=originalImage.naturalWidth;
+  canvas.height=originalImage.naturalHeight;
+
+  const ctx=canvas.getContext("2d");
+
+  if(mode==="color"){
+    if(backgroundImage){
+      ctx.drawImage(backgroundImage,0,0,canvas.width,canvas.height);
+    }else{
+      ctx.fillStyle=document.getElementById("backgroundColor").value;
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+    }
+  }
+
+  ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+
+  const format=document.getElementById("outputFormat").value;
+  const quality=Number(document.getElementById("quality").value);
+
+  canvas.toBlob(blob=>{
+    if(!blob){
+      alert("Image export failed.");
+      return;
+    }
+
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    const extension=format==="image/jpeg"?"jpg":
+      format==="image/webp"?"webp":"png";
+
+    link.href=url;
+    link.download="motioncraft-background."+extension;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    statusText.textContent="Image exported.";
+  },format,quality);
+}
+
+function resetStudio(){
+  if(originalURL)URL.revokeObjectURL(originalURL);
+  if(backgroundURL)URL.revokeObjectURL(backgroundURL);
+
+  originalURL=null;
+  backgroundURL=null;
+  originalImage=null;
+  backgroundImage=null;
+
+  upload.value="";
+  backgroundUpload.value="";
+  originalPreview.removeAttribute("src");
+  resultPreview.removeAttribute("src");
+  originalPreview.hidden=true;
+  resultPreview.hidden=true;
+
+  document.getElementById("originalPlaceholder").hidden=false;
+  document.getElementById("resultPlaceholder").hidden=false;
+  document.getElementById("mode").value="original";
+  document.getElementById("backgroundColor").value="#2878ff";
+
+  resultBackground.style.backgroundColor="#e8e8e8";
+  statusText.textContent="Studio reset.";
+}
+
+renderInitial();
+
+function renderInitial(){
+  resultBackground.style.backgroundColor="#e8e8e8";
+}
+</script>
+
+</body>
+          </html>
+          
