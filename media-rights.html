@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Rights | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07101f;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:17px 22px;background:#0b172a;border-bottom:1px solid #263955;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#a9c5ff;text-decoration:none}.container{max-width:950px;margin:auto;padding:22px}
+.hero{padding:25px;border-radius:14px;background:linear-gradient(120deg,#142b50,#30205b)}
+.panel{background:#101d32;border:1px solid #263955;border-radius:12px;padding:18px;margin:16px 0}
+h2{font-size:19px}label{display:block;margin:13px 0 7px;color:#c6d5ed;font-size:14px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #263955;background:#0b172a;color:white}
+button{padding:11px 15px;border:0;border-radius:8px;background:#2878ff;color:white;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
+.check{display:flex;gap:10px;align-items:flex-start;margin:13px 0;color:#d4def0;line-height:1.5}
+.check input{width:auto;margin-top:4px}
+.muted{color:#9baac1;font-size:13px;line-height:1.6}
+.notice{padding:13px;background:#302a18;border:1px solid #806b35;border-radius:9px;color:#ffe6a6;line-height:1.6;font-size:13px}
+.item{padding:13px;background:#0b172a;border:1px solid #263955;border-radius:9px;margin:10px 0}
+footer{text-align:center;padding:24px;color:#9baac1;font-size:12px}
+</style>
+</head>
+<body>
+<header><strong>MotionCraft AI · Media Rights</strong><a href="index.html">← Back to Studio</a></header>
+<main class="container">
+<section class="hero">
+<h1>Media Rights & Consent Centre</h1>
+<p>Record ownership, licensing and consent information for photographs, audio, videos and other creative materials.</p>
+</section>
+
+<section class="panel">
+<h2>Register a media item</h2>
+<label>Media title</label>
+<input id="mediaTitle" placeholder="Enter media title">
+<label>Media type</label>
+<select id="mediaType">
+<option>Photograph</option><option>Video</option><option>Audio</option><option>Music</option><option>Illustration</option><option>Other</option>
+</select>
+<label>Media source</label>
+<select id="mediaSource">
+<option value="owned">Created or owned by me</option>
+<option value="licensed">Licensed from another provider</option>
+<option value="permission">Provided with permission</option>
+<option value="ai">AI-generated material</option>
+<option value="public">Public-domain material</option>
+</select>
+<label>Creator or rights holder</label>
+<input id="rightsHolder" placeholder="Name or organisation">
+<label>Licence or permission details</label>
+<textarea id="licenceDetails" rows="3" placeholder="Describe the licence, permission or usage restrictions"></textarea>
+<label class="check"><input type="checkbox" id="ownership"> I confirm that the information about ownership or permission is accurate.</label>
+<button onclick="registerMedia()">Register media declaration</button>
+<p id="message" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2>Consent for identifiable people</h2>
+<p class="muted">Use this section when media contains an identifiable person, particularly when creating talking photos, animated characters or virtual presenters.</p>
+<label>Consent status</label>
+<select id="consentStatus">
+<option value="not-required">No identifiable person / not applicable</option>
+<option value="obtained">Permission obtained</option>
+<option value="pending">Permission pending</option>
+<option value="not-obtained">Permission not obtained</option>
+</select>
+<label>Person or authorised representative</label>
+<input id="personName" placeholder="Name (optional)">
+<label>Purpose of permission</label>
+<textarea id="consentPurpose" rows="3" placeholder="Describe the intended use"></textarea>
+<label class="check"><input type="checkbox" id="consentConfirm"> I confirm that I have the necessary permission for the intended use.</label>
+<button onclick="saveConsent()">Save consent declaration</button>
+<p id="consentMessage" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2>My declarations</h2>
+<div id="declarations"><p class="muted">No declarations registered yet.</p></div>
+</section>
+
+<div class="notice">
+Declarations are user-provided records, not automatic copyright verification. MotionCraft AI must not treat a declaration as proof that a licence or consent is legally valid. Keep the original permission documents.
+</div>
+</main>
+<footer>MotionCraft AI · Respect ownership. Create responsibly.</footer>
+
+<script>
+let declarations=[];
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function registerMedia(){
+const title=document.getElementById("mediaTitle").value.trim();
+if(!title)return alert("Enter a media title.");
+if(!document.getElementById("ownership").checked)return alert("Confirm the ownership or permission information.");
+declarations.push({kind:"Media",title,type:document.getElementById("mediaType").value,source:document.getElementById("mediaSource").value,holder:document.getElementById("rightsHolder").value,details:document.getElementById("licenceDetails").value,date:new Date().toISOString()});
+document.getElementById("message").textContent="Media declaration added for this session.";
+render();
+}
+function saveConsent(){
+const status=document.getElementById("consentStatus").value;
+if(status==="obtained"&&!document.getElementById("consentConfirm").checked)return alert("Confirm that permission has been obtained.");
+declarations.push({kind:"Consent",title:document.getElementById("personName").value||"Person not named",status,purpose:document.getElementById("consentPurpose").value,date:new Date().toISOString()});
+document.getElementById("consentMessage").textContent="Consent declaration added for this session.";
+render();
+}
+function render(){
+document.getElementById("declarations").innerHTML=declarations.length?declarations.map((d,i)=>`<div class="item"><strong>${esc(d.kind)}: ${esc(d.title)}</strong><p class="muted">${esc(d.type||d.status||"")} · ${esc(d.holder||d.purpose||"")}</p><button onclick="removeDeclaration(${i})">Remove</button></div>`).join(""):'<p class="muted">No declarations registered yet.</p>';
+}
+function removeDeclaration(i){declarations.splice(i,1);render()}
+</script>
+</body>
+</html>
