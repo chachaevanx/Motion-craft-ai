@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d24">
+<title>About MotionCraft AI</title>
+
+<style>
+:root {
+    --bg: #080d24;
+    --panel: #111a38;
+    --blue: #3978ff;
+    --violet: #9257ff;
+    --text: #f4f6ff;
+    --muted: #aab4d0;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+header {
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #26345e;
+}
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+}
+.logo span {
+    color: #8b75ff;
+}
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+nav a, .back {
+    color: #cbd7ff;
+    text-decoration: none;
+    font-size: 14px;
+}
+nav a:hover, .back:hover {
+    color: white;
+}
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: radial-gradient(circle at top, #263c80, #080d24 70%);
+}
+.hero h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    margin: 0 0 15px;
+}
+.hero h1 span {
+    color: #9b7cff;
+}
+.hero p {
+    max-width: 760px;
+    margin: auto;
+    color: #d0d8f4;
+    font-size: 17px;
+}
+.container {
+    width: min(1050px, 90%);
+    margin: auto;
+    padding: 45px 0;
+}
+.section {
+    margin-bottom: 35px;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid #27365f;
+    border-radius: 17px;
+}
+h2 {
+    margin-top: 0;
+    color: #9c9cff;
+}
+p {
+    color: var(--muted);
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+.feature {
+    padding: 22px;
+    background: #172449;
+    border-radius: 13px;
+    border: 1px solid #304477;
+}
+.feature h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+.contact {
+    text-align: center;
+    background: linear-gradient(120deg, #173d88, #512c91);
+}
+.button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 22px;
+    background: white;
+    color: #14204a;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #26345e;
+    color: #8795b9;
+    font-size: 13px;
+}
+footer a {
+    color: #a9baff;
+    text-decoration: none;
+}
+@media(max-width:600px) {
+    header {
+        align-items: flex-start;
+    }
+    nav {
+        gap: 12px;
+    }
+    .hero {
+        padding: 60px 18px;
+    }
+    .section {
+        padding: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="community.html">Gallery</a>
+        <a href="tutorials.html">Tutorials</a>
+        <a href="help-centre.html">Help</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>About <span>MotionCraft AI</span></h1>
+    <p>
+        Your imagination. Your characters. Your scenes. Your creation.
+        A creative platform designed to bring ideas to life through
+        artificial intelligence and digital creativity.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="section">
+        <h2>Who We Are</h2>
+        <p>
+            MotionCraft AI is an independent AI creative platform
+            project focused on helping people create images, animations,
+            videos, stories, presentations and other digital content.
+        </p>
+        <p>
+            The platform is being developed to bring different creative
+            tools together in one accessible workspace.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to make digital content creation easier and
+            more accessible by providing tools that help users transform
+            photographs, scripts, ideas and audio into creative projects.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>What You Can Create</h2>
+
+        <div class="grid">
+            <div class="feature">
+                <h3>AI Images</h3>
+                <p>Create and edit images, portraits, illustrations
+                and creative visual designs.</p>
+            </div>
+
+            <div class="feature">
+                <h3>AI Videos</h3>
+                <p>Turn prompts, photographs and creative concepts
+                into video projects.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Animated Stories</h3>
+                <p>Build scenes, characters and story-based
+                animations.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Talking Photos</h3>
+                <p>Develop virtual presenters and talking-photo
+                projects using supported media.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Audio Studio</h3>
+                <p>Work with narration, voice recordings and
+                audio assets.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Video Editing</h3>
+                <p>Organize clips, audio, titles, transitions and
+                other editing elements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Our Approach</h2>
+        <p>
+            We aim to build a platform that is mobile-friendly,
+            straightforward to use and suitable for both beginners
+            and experienced creators.
+        </p>
+        <p>
+            Users should be able to manage their projects, characters,
+            uploaded media, generated creations and account settings
+            from one workspace.
+        </p>
+        <p>
+            We also aim to make pricing and generation limits clear
+            before users commit credits to a task.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Ownership and Official Information</h2>
+        <p>
+            MotionCraft AI is an independent platform project.
+            Official business registration details, verified business
+            address and official contact information will be published
+            here when confirmed.
+        </p>
+        <p>
+            Do not rely on unofficial accounts or unverified contact
+            details claiming to represent MotionCraft AI.
+        </p>
+    </section>
+
+    <section class="section contact">
+        <h2>Need Help?</h2>
+        <p>
+            Visit our Help Centre for platform information,
+            frequently asked questions and support requests.
+        </p>
+        <a class="button" href="help-centre.html">Visit Help Centre</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 MotionCraft AI. All rights reserved.</p>
+    <p>
+        <a href="legal.html">Terms and Privacy</a> |
+        <a href="index.html">Home</a> |
+        <a href="help-centre.html">Support</a>
+    </p>
+</footer>
+
+</body>
+</html>
