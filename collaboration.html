@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Collaboration | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:16px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{
+  padding:26px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+textarea{min-height:85px;resize:vertical}
+button{
+  padding:10px 14px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8f303d}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:14px;
+}
+.toolbar button{flex:1}
+.card{
+  background:#0b172a;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  margin-bottom:12px;
+}
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.status{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.badge{
+  background:#243d63;
+  color:#c8ddff;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+}
+.empty{
+  padding:20px;
+  border:1px dashed var(--border);
+  border-radius:10px;
+  text-align:center;
+  color:var(--muted);
+}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+.progress{
+  height:9px;
+  background:#263955;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.progress span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#2878ff,#8b5cf6);
+}
+footer{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .row{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Project Collaboration</h1>
+  <p>
+    Organise creative teams, assign tasks, exchange feedback and
+    coordinate your video and animation projects.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>1. Create collaboration project</h2>
+
+  <label for="projectName">Project name</label>
+  <input id="projectName" placeholder="Enter project name">
+
+  <div class="row">
+    <div>
+      <label for="projectType">Project type</label>
+      <select id="projectType">
+        <option>Animation</option>
+        <option>Short film</option>
+        <option>Advertisement</option>
+        <option>Educational video</option>
+        <option>Documentary</option>
+        <option>Social media content</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="deadline">Project deadline</label>
+      <input id="deadline" type="date">
+    </div>
+  </div>
+
+  <label for="projectDescription">Project description</label>
+  <textarea id="projectDescription" placeholder="Describe the project and its objectives..."></textarea>
+
+  <button onclick="createProject()">Create project</button>
+</section>
+
+<section class="panel">
+  <h2>2. Your collaboration projects</h2>
+  <div id="projectList">
+    <div class="empty">No collaboration projects created yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>3. Invite team members</h2>
+
+  <label for="memberProject">Select project</label>
+  <select id="memberProject">
+    <option value="">Select a project</option>
+  </select>
+
+  <label for="memberEmail">Team member email</label>
+  <input id="memberEmail" type="email" placeholder="member@example.com">
+
+  <div class="row">
+    <div>
+      <label for="memberRole">Team role</label>
+      <select id="memberRole">
+        <option>Editor</option>
+        <option>Writer</option>
+        <option>Animator</option>
+        <option>Voice artist</option>
+        <option>Reviewer</option>
+        <option>Viewer</option>
+      </select>
+    </div>
+    <div>
+      <label for="memberPermission">Access permission</label>
+      <select id="memberPermission">
+        <option>Can view</option>
+        <option>Can comment</option>
+        <option>Can edit</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="inviteMember()">Add team member</button>
+
+  <div id="memberList" style="margin-top:18px">
+    <div class="empty">No team members added yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>4. Assign project tasks</h2>
+
+  <label for="taskProject">Project</label>
+  <select id="taskProject">
+    <option value="">Select a project</option>
+  </select>
+
+  <label for="taskTitle">Task title</label>
+  <input id="taskTitle" placeholder="Example: Write scene dialogue">
+
+  <label for="taskDescription">Task instructions</label>
+  <textarea id="taskDescription" placeholder="Describe what needs to be done..."></textarea>
+
+  <div class="row">
+    <div>
+      <label for="taskAssignee">Assign to</label>
+      <select id="taskAssignee">
+        <option value="">Select a team member</option>
+      </select>
+    </div>
+    <div>
+      <label for="taskPriority">Priority</label>
+      <select id="taskPriority">
+        <option>Normal</option>
+        <option>High</option>
+        <option>Urgent</option>
+        <option>Low</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="taskDeadline">Task deadline</label>
+  <input type="date" id="taskDeadline">
+
+  <button onclick="addTask()">Create task</button>
+
+  <div id="taskList" style="margin-top:18px">
+    <div class="empty">No tasks created yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>5. Project feedback and comments</h2>
+
+  <label for="feedbackProject">Project</label>
+  <select id="feedbackProject">
+    <option value="">Select a project</option>
+  </select>
+
+  <label for="feedbackType">Feedback type</label>
+  <select id="feedbackType">
+    <option>General feedback</option>
+    <option>Scene review</option>
+    <option>Script review</option>
+    <option>Audio review</option>
+    <option>Visual design review</option>
+    <option>Technical issue</option>
+  </select>
+
+  <label for="feedbackText">Your feedback</label>
+  <textarea id="feedbackText" placeholder="Write your feedback or suggestions..."></textarea>
+
+  <button onclick="addFeedback()">Submit feedback</button>
+
+  <div id="feedbackList" style="margin-top:18px">
+    <div class="empty">No feedback submitted yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>6. Team activity</h2>
+  <div id="activityList">
+    <div class="empty">No project activity recorded yet.</div>
+  </div>
+</section>
+
+<div class="notice">
+  This is currently a local interface demonstration. Invitations are not
+  emailed, users cannot yet access shared projects, and comments and tasks
+  are not synchronised between devices. Real-time collaboration, account
+  permissions, notifications and cloud storage require backend integration.
+</div>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="my-projects.html">My Projects</a>
+    <a href="my-characters.html">My Characters</a>
+    <a href="storyboard.html">Storyboard Studio</a>
+    <a href="scene-editor.html">Scene Editor</a>
+    <a href="account-settings.html">Account Settings</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Create together. Bring ideas to life.
+</footer>
+
+<script>
+let projects=[];
+let members=[];
+let tasks=[];
+let feedback=[];
+let activities=[];
+let projectCounter=0;
+let memberCounter=0;
+let taskCounter=0;
+let feedbackCounter=0;
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function logActivity(message){
+  activities.unshift({
+    message:message,
+    date:new Date().toLocaleString()
+  });
+  renderActivity();
+}
+
+function createProject(){
+  const name=document.getElementById("projectName").value.trim();
+
+  if(!name){
+    alert("Enter a project name.");
+    return;
+  }
+
+  const project={
+    id:++projectCounter,
+    name:name,
+    type:document.getElementById("projectType").value,
+    deadline:document.getElementById("deadline").value,
+    description:document.getElementById("projectDescription").value.trim(),
+    status:"Planning",
+    progress:0
+  };
+
+  projects.push(project);
+
+  document.getElementById("projectName").value="";
+  document.getElementById("deadline").value="";
+  document.getElementById("projectDescription").value="";
+
+  refreshAll();
+  logActivity("Created project: "+name);
+}
+
+function refreshProjectOptions(){
+  const ids=["memberProject","taskProject","feedbackProject"];
+
+  ids.forEach(id=>{
+    const select=document.getElementById(id);
+    const previous=select.value;
+
+    select.innerHTML='<option value="">Select a project</option>';
+
+    projects.forEach(project=>{
+      const option=document.createElement("option");
+      option.value=project.id;
+      option.textContent=project.name;
+      select.appendChild(option);
+    });
+
+    if(projects.some(project=>String(project.id)===previous)){
+      select.value=previous;
+    }
+  });
+
+  renderAssigneeOptions();
+}
+
+function renderProjects(){
+  const container=document.getElementById("projectList");
+
+  if(!projects.length){
+    container.innerHTML='<div class="empty">No collaboration projects created yet.</div>';
+    return;
+  }
+
+  container.innerHTML=projects.map(project=>`
+    <div class="card">
+      <div class="card-head">
+        <strong>${escapeHTML(project.name)}</strong>
+        <span class="badge">${escapeHTML(project.status)}</span>
+      </div>
+      <p class="status">${escapeHTML(project.type)}</p>
+      <p class="status">${escapeHTML(project.description||"No description provided.")}</p>
+      <p class="status">Deadline: ${escapeHTML(project.deadline||"Not set")}</p>
+      <div class="progress"><span style="width:${project.progress}%"></span></div>
+      <p class="status">${project.progress}% complete</p>
+      <div class="toolbar">
+        <button class="secondary" onclick="changeProjectStatus(${project.id})">Update status</button>
+        <button class="danger" onclick="deleteProject(${project.id})">Delete project</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function changeProjectStatus(id){
+  const project=projects.find(item=>item.id===id);
+  if(!project)return;
+
+  const statuses=["Planning","In progress","Under review","Completed"];
+  const current=statuses.indexOf(project.status);
+  project.status=statuses[(current+1)%statuses.length];
+
+  project.progress={
+    "Planning":0,
+    "In progress":40,
+    "Under review":80,
+    "Completed":100
+  }[project.status];
+
+  renderProjects();
+  logActivity("Updated "+project.name+" status to "+project.status);
+}
+
+function deleteProject(id){
+  const project=projects.find(item=>item.id===id);
+  if(!project)return;
+
+  if(!confirm("Delete this project and its related local collaboration records?"))return;
+
+  projects=projects.filter(item=>item.id!==id);
+  members=members.filter(item=>item.projectId!==id);
+  tasks=tasks.filter(item=>item.projectId!==id);
+  feedback=feedback.filter(item=>item.projectId!==id);
+
+  refreshAll();
+  logActivity("Deleted project: "+project.name);
+}
+
+function inviteMember(){
+  const projectId=Number(document.getElementById("memberProject").value);
+  const email=document.getElementById("memberEmail").value.trim();
+
+  if(!projectId){
+    alert("Select a project.");
+    return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    alert("Enter a valid email address.");
+    return;
+  }
+
+  const exists=members.some(item=>
+    item.projectId===projectId&&item.email.toLowerCase()===email.toLowerCase()
+  );
+
+  if(exists){
+    alert("This email is already added to the selected project.");
+    return;
+  }
+
+  const member={
+    id:++memberCounter,
+    projectId:projectId,
+    email:email,
+    role:document.getElementById("memberRole").value,
+    permission:document.getElementById("memberPermission").value
+  };
+
+  members.push(member);
+  document.getElementById("memberEmail").value="";
+
+  renderMembers();
+  renderAssigneeOptions();
+  logActivity("Added team member "+email);
+}
+
+function renderMembers(){
+  const container=document.getElementById("memberList");
+
+  if(!members.length){
+    container.innerHTML='<div class="empty">No team members added yet.</div>';
+    return;
+  }
+
+  container.innerHTML=members.map(member=>{
+    const project=projects.find(item=>item.id===member.projectId);
+
+    return `
+      <div class="card">
+        <div class="card-head">
+          <strong>${escapeHTML(member.email)}</strong>
+          <button class="danger" onclick="removeMember(${member.id})">Remove</button>
+        </div>
+        <p class="status">Project: ${escapeHTML(project?.name||"Unknown")}</p>
+        <p class="status">Role: ${escapeHTML(member.role)}</p>
+        <p class="status">Permission: ${escapeHTML(member.permission)}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function removeMember(id){
+  const member=members.find(item=>item.id===id);
+  if(!member)return;
+
+  members=members.filter(item=>item.id!==id);
+
+  tasks.forEach(task=>{
+    if(task.memberId===id)task.memberId=null;
+  });
+
+  renderMembers();
+  renderAssigneeOptions();
+  renderTasks();
+  logActivity("Removed team member "+member.email);
+}
+
+function renderAssigneeOptions(){
+  const select=document.getElementById("taskAssignee");
+  const projectId=Number(document.getElementById("taskProject").value);
+  const previous=select.value;
+
+  select.innerHTML='<option value="">Unassigned</option>';
+
+  members.filter(member=>member.projectId===projectId).forEach(member=>{
+    const option=document.createElement("option");
+    option.value=member.id;
+    option.textContent=member.email;
+    select.appendChild(option);
+  });
+
+  if(Array.from(select.options).some(option=>option.value===previous)){
+    select.value=previous;
+  }
+}
+
+document.getElementById("taskProject").addEventListener("change",renderAssigneeOptions);
+
+function addTask(){
+  const projectId=Number(document.getElementById("taskProject").value);
+  const title=document.getElementById("taskTitle").value.trim();
+
+  if(!projectId){
+    alert("Select a project.");
+    return;
+  }
+
+  if(!title){
+    alert("Enter a task title.");
+    return;
+  }
+
+  const memberId=Number(document.getElementById("taskAssignee").value)||null;
+
+  if(memberId&&!members.some(member=>
+    member.id===memberId&&member.projectId===projectId
+  )){
+    alert("Select a team member assigned to this project.");
+    return;
+  }
+
+  tasks.push({
+    id:++taskCounter,
+    projectId:projectId,
+    title:title,
+    description:document.getElementById("taskDescription").value.trim(),
+    memberId:memberId,
+    priority:document.getElementById("taskPriority").value,
+    deadline:document.getElementById("taskDeadline").value,
+    completed:false
+  });
+
+  document.getElementById("taskTitle").value="";
+  document.getElementById("taskDescription").value="";
+  document.getElementById("taskDeadline").value="";
+
+  renderTasks();
+  logActivity("Created task: "+title);
+}
+
+function renderTasks(){
+  const container=document.getElementById("taskList");
+
+  if(!tasks.length){
+    container.innerHTML='<div class="empty">No tasks created yet.</div>';
+    return;
+  }
+
+  container.innerHTML=tasks.map(task=>{
+    const project=projects.find(item=>item.id===task.projectId);
+    const member=members.find(item=>item.id===task.memberId);
+
+    return `
+      <div class="card">
+        <div class="card-head">
+          <strong>${escapeHTML(task.title)}</strong>
+          <span class="badge">${task.completed?"Completed":escapeHTML(task.priority)}</span>
+        </div>
+        <p class="status">Project: ${escapeHTML(project?.name||"Unknown")}</p>
+        <p class="status">${escapeHTML(task.description)}</p>
+        <p class="status">Assigned to: ${escapeHTML(member?.email||"Unassigned")}</p>
+        <p class="status">Deadline: ${escapeHTML(task.deadline||"Not set")}</p>
+        <div class="toolbar">
+          <button class="secondary" onclick="toggleTask(${task.id})">${task.completed?"Reopen":"Mark completed"}</button>
+          <button class="danger" onclick="deleteTask(${task.id})">Delete</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleTask(id){
+  const task=tasks.find(item=>item.id===id);
+  if(!task)return;
+
+  task.completed=!task.completed;
+  renderTasks();
+
+  logActivity((task.completed?"Completed":"Reopened")+" task: "+task.title);
+}
+
+function deleteTask(id){
+  const task=tasks.find(item=>item.id===id);
+  if(!task)return;
+
+  tasks=tasks.filter(item=>item.id!==id);
+  renderTasks();
+  logActivity("Deleted task: "+task.title);
+}
+
+function addFeedback(){
+  const projectId=Number(document.getElementById("feedbackProject").value);
+  const message=document.getElementById("feedbackText").value.trim();
+
+  if(!projectId){
+    alert("Select a project.");
+    return;
+  }
+
+  if(!message){
+    alert("Enter your feedback.");
+    return;
+  }
+
+  feedback.push({
+    id:++feedbackCounter,
+    projectId:projectId,
+    type:document.getElementById("feedbackType").value,
+    message:message,
+    date:new Date().toLocaleString()
+  });
+
+  document.getElementById("feedbackText").value="";
+
+  renderFeedback();
+  logActivity("Submitted project feedback");
+}
+
+function renderFeedback(){
+  const container=document.getElementById("feedbackList");
+
+  if(!feedback.length){
+    container.innerHTML='<div class="empty">No feedback submitted yet.</div>';
+    return;
+  }
+
+  container.innerHTML=feedback.map(item=>{
+    const project=projects.find(p=>p.id===item.projectId);
+
+    return `
+      <div class="card">
+        <strong>${escapeHTML(item.type)}</strong>
+        <p class="status">Project: ${escapeHTML(project?.name||"Unknown")}</p>
+        <p>${escapeHTML(item.message)}</p>
+        <p class="status">${escapeHTML(item.date)}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderActivity(){
+  const container=document.getElementById("activityList");
+
+  if(!activities.length){
+    container.innerHTML='<div class="empty">No project activity recorded yet.</div>';
+    return;
+  }
+
+  container.innerHTML=activities.slice(0,30).map(item=>`
+    <div class="card">
+      <p>${escapeHTML(item.message)}</p>
+      <p class="status">${escapeHTML(item.date)}</p>
+    </div>
+  `).join("");
+}
+
+function refreshAll(){
+  refreshProjectOptions();
+  renderProjects();
+  renderMembers();
+  renderTasks();
+  renderFeedback();
+}
+
+refreshAll();
+renderActivity();
+</script>
+
+</body>
+  </html>
+    
