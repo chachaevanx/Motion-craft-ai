@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Script Writer | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:16px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{
+  padding:26px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  padding:11px 15px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8f303d}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.scene{
+  background:#0b172a;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  margin-bottom:13px;
+}
+.scene-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.scene textarea{min-height:80px}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:15px;
+}
+.toolbar button{flex:1}
+.status{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+.script-preview{
+  background:#091424;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  white-space:pre-wrap;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+footer{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .row{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>AI Script Writer</h1>
+  <p>
+    Develop stories, film scripts, animation scripts, character dialogue
+    and scene-by-scene production plans.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>1. Script project</h2>
+
+  <label for="projectName">Project title</label>
+  <input id="projectName" placeholder="Enter your script title">
+
+  <div class="row">
+    <div>
+      <label for="scriptType">Script type</label>
+      <select id="scriptType">
+        <option>Short film</option>
+        <option>Animated story</option>
+        <option>Comedy</option>
+        <option>Drama</option>
+        <option>Documentary</option>
+        <option>Educational video</option>
+        <option>Advertisement</option>
+        <option>Social media video</option>
+        <option>Conversation video</option>
+        <option>Motivational video</option>
+      </select>
+    </div>
+    <div>
+      <label for="genre">Genre</label>
+      <select id="genre">
+        <option>Adventure</option>
+        <option>Comedy</option>
+        <option>Drama</option>
+        <option>Romance</option>
+        <option>Action</option>
+        <option>Thriller</option>
+        <option>Fantasy</option>
+        <option>Science fiction</option>
+        <option>Educational</option>
+        <option>Inspirational</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="language">Script language</label>
+      <select id="language">
+        <option>English</option>
+        <option>Kiswahili</option>
+        <option>French</option>
+        <option>Spanish</option>
+        <option>Arabic</option>
+        <option>German</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="duration">Target duration</label>
+      <select id="duration">
+        <option value="30">30 seconds</option>
+        <option value="60">1 minute</option>
+        <option value="120">2 minutes</option>
+        <option value="180">3 minutes</option>
+        <option value="300">5 minutes</option>
+        <option value="600">10 minutes</option>
+        <option value="custom">Custom duration</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="customDuration">Custom duration in minutes (if selected)</label>
+  <input id="customDuration" type="number" min="1" max="120" value="5">
+</section>
+
+<section class="panel">
+  <h2>2. Story idea and instructions</h2>
+
+  <label for="idea">What is your story about?</label>
+  <textarea id="idea" placeholder="Describe your story idea, topic, message, events or lesson..."></textarea>
+
+  <label for="audience">Target audience</label>
+  <select id="audience">
+    <option>General audience</option>
+    <option>Children</option>
+    <option>Teenagers</option>
+    <option>Students</option>
+    <option>Professionals</option>
+    <option>Business customers</option>
+  </select>
+
+  <label for="tone">Writing tone</label>
+  <select id="tone">
+    <option>Natural and conversational</option>
+    <option>Emotional</option>
+    <option>Funny and entertaining</option>
+    <option>Professional</option>
+    <option>Dramatic and cinematic</option>
+    <option>Educational and clear</option>
+    <option>Suspenseful</option>
+  </select>
+
+  <label for="ending">Preferred ending</label>
+  <select id="ending">
+    <option>Happy ending</option>
+    <option>Sad ending</option>
+    <option>Unexpected twist</option>
+    <option>Open ending</option>
+    <option>Inspirational ending</option>
+    <option>Educational conclusion</option>
+  </select>
+</section>
+
+<section class="panel">
+  <h2>3. Characters</h2>
+
+  <div id="characters"></div>
+
+  <button class="secondary" onclick="addCharacter()">+ Add character</button>
+  <p class="status">Define each character's name, role and personality.</p>
+</section>
+
+<section class="panel">
+  <h2>4. Script scenes</h2>
+
+  <div id="scenes"></div>
+
+  <div class="toolbar">
+    <button class="secondary" onclick="addScene()">+ Add scene</button>
+    <button class="secondary" onclick="clearScenes()">Clear scenes</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>5. Additional writing instructions</h2>
+
+  <textarea id="extraInstructions" placeholder="Add instructions about dialogue, locations, camera directions, character behaviour, music, transitions or anything else..."></textarea>
+
+  <div class="toolbar">
+    <button onclick="prepareScript()">Prepare script document</button>
+  </div>
+
+  <p class="status" id="status">Your script has not been prepared.</p>
+</section>
+
+<section class="panel">
+  <h2>6. Script preview</h2>
+
+  <div id="preview" class="script-preview">
+    Your prepared script will appear here.
+  </div>
+
+  <div class="toolbar">
+    <button class="secondary" onclick="downloadScript()">Download TXT</button>
+    <button class="secondary" onclick="copyScript()">Copy script</button>
+    <button class="secondary" onclick="printScript()">Print script</button>
+  </div>
+</section>
+
+<div class="notice">
+  This is currently a script planning and editing interface. Actual AI
+  script generation, automatic scene creation and cloud saving will be
+  connected through the backend later.
+</div>
+
+<section class="panel">
+  <h2>Continue creating</h2>
+  <div class="toolbar">
+    <a href="story-creator.html">Story Creator</a>
+    <a href="storyboard.html">Storyboard Studio</a>
+    <a href="scene-editor.html">Scene Editor</a>
+    <a href="character-casting.html">Character Casting</a>
+    <a href="video-generator.html">Video Generator</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Every great creation starts with a story.
+</footer>
+
+<script>
+let characterCount=0;
+let sceneCount=0;
+let preparedScript="";
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function addCharacter(name="",role="",personality=""){
+  characterCount++;
+
+  const id=characterCount;
+  const container=document.getElementById("characters");
+
+  const card=document.createElement("div");
+  card.className="scene";
+  card.id="character-"+id;
+
+  card.innerHTML=`
+    <div class="scene-header">
+      <strong>Character ${id}</strong>
+      <button class="danger" onclick="removeCharacter(${id})">Remove</button>
+    </div>
+
+    <label>Character name</label>
+    <input class="char-name" placeholder="Character name" value="${escapeHTML(name)}">
+
+    <label>Character role</label>
+    <input class="char-role" placeholder="Main character, friend, narrator..." value="${escapeHTML(role)}">
+
+    <label>Personality and description</label>
+    <textarea class="char-personality" placeholder="Describe this character...">${escapeHTML(personality)}</textarea>
+  `;
+
+  container.appendChild(card);
+}
+
+function removeCharacter(id){
+  const element=document.getElementById("character-"+id);
+  if(element)element.remove();
+}
+
+function addScene(){
+  sceneCount++;
+
+  const id=sceneCount;
+  const container=document.getElementById("scenes");
+
+  const card=document.createElement("div");
+  card.className="scene";
+  card.id="scene-"+id;
+
+  card.innerHTML=`
+    <div class="scene-header">
+      <strong>Scene ${id}</strong>
+      <button class="danger" onclick="removeScene(${id})">Remove</button>
+    </div>
+
+    <label>Scene title</label>
+    <input class="scene-title" placeholder="Scene title">
+
+    <div class="row">
+      <div>
+        <label>Location</label>
+        <input class="scene-location" placeholder="Where does it happen?">
+      </div>
+      <div>
+        <label>Duration in seconds</label>
+        <input class="scene-duration" type="number" min="1" max="20" value="10">
+      </div>
+    </div>
+
+    <label>Scene description and action</label>
+    <textarea class="scene-description" placeholder="Describe what happens in this scene..."></textarea>
+
+    <label>Character dialogue</label>
+    <textarea class="scene-dialogue" placeholder="Character name: Write dialogue here..."></textarea>
+
+    <label>Camera direction</label>
+    <input class="scene-camera" placeholder="Wide shot, close-up, tracking shot...">
+
+    <label>Music and sound effects</label>
+    <input class="scene-sound" placeholder="Background music, footsteps, ambience...">
+  `;
+
+  container.appendChild(card);
+}
+
+function removeScene(id){
+  const element=document.getElementById("scene-"+id);
+  if(element)element.remove();
+}
+
+function clearScenes(){
+  if(!confirm("Remove all scenes?"))return;
+  document.getElementById("scenes").innerHTML="";
+}
+
+function getValues(selector){
+  return Array.from(document.querySelectorAll(selector)).map(input=>input.value.trim());
+}
+
+function prepareScript(){
+  const project=document.getElementById("projectName").value.trim();
+  const idea=document.getElementById("idea").value.trim();
+
+  if(!project){
+    alert("Enter a project title.");
+    return;
+  }
+
+  if(!idea){
+    alert("Describe your story idea first.");
+    return;
+  }
+
+  let duration=document.getElementById("duration").value;
+
+  if(duration==="custom"){
+    duration=Number(document.getElementById("customDuration").value);
+
+    if(!duration||duration<1||duration>120){
+      alert("Enter a custom duration between 1 and 120 minutes.");
+      return;
+    }
+
+    duration=duration+" minutes";
+  }else{
+    duration=duration+" seconds";
+  }
+
+  let output="MOTIONCRAFT AI - SCRIPT DOCUMENT\n";
+  output+="================================\n\n";
+
+  output+="TITLE: "+project+"\n";
+  output+="TYPE: "+document.getElementById("scriptType").value+"\n";
+  output+="GENRE: "+document.getElementById("genre").value+"\n";
+  output+="LANGUAGE: "+document.getElementById("language").value+"\n";
+  output+="DURATION: "+duration+"\n";
+  output+="AUDIENCE: "+document.getElementById("audience").value+"\n";
+  output+="TONE: "+document.getElementById("tone").value+"\n";
+  output+="ENDING: "+document.getElementById("ending").value+"\n\n";
+
+  output+="STORY IDEA\n";
+  output+="-----------\n"+idea+"\n\n";
+
+  output+="CHARACTERS\n";
+  output+="----------\n";
+
+  const characters=document.querySelectorAll("#characters .scene");
+
+  if(!characters.length){
+    output+="No characters added.\n";
+  }
+
+  characters.forEach((card,index)=>{
+    output+="\nCharacter "+(index+1)+"\n";
+    output+="Name: "+card.querySelector(".char-name").value+"\n";
+    output+="Role: "+card.querySelector(".char-role").value+"\n";
+    output+="Personality: "+card.querySelector(".char-personality").value+"\n";
+  });
+
+  output+="\nSCENES\n";
+  output+="------\n";
+
+  const scenes=document.querySelectorAll("#scenes .scene");
+
+  if(!scenes.length){
+    output+="No scenes added.\n";
+  }
+
+  scenes.forEach((card,index)=>{
+    const durationInput=card.querySelector(".scene-duration");
+    let seconds=Number(durationInput.value);
+
+    if(!Number.isFinite(seconds)||seconds<1||seconds>20){
+      seconds=10;
+      durationInput.value=10;
+    }
+
+    output+="\nSCENE "+(index+1)+"\n";
+    output+="Title: "+card.querySelector(".scene-title").value+"\n";
+    output+="Location: "+card.querySelector(".scene-location").value+"\n";
+    output+="Duration: "+seconds+" seconds\n";
+    output+="Action: "+card.querySelector(".scene-description").value+"\n";
+    output+="Dialogue: "+card.querySelector(".scene-dialogue").value+"\n";
+    output+="Camera: "+card.querySelector(".scene-camera").value+"\n";
+    output+="Sound: "+card.querySelector(".scene-sound").value+"\n";
+  });
+
+  output+="\nADDITIONAL INSTRUCTIONS\n";
+  output+="-----------------------\n";
+  output+=document.getElementById("extraInstructions").value;
+
+  preparedScript=output;
+
+  document.getElementById("preview").textContent=output;
+  document.getElementById("status").textContent=
+    "Script document prepared. "+scenes.length+" scene(s) included.";
+}
+
+function downloadScript(){
+  if(!preparedScript){
+    alert("Prepare the script document first.");
+    return;
+  }
+
+  const blob=new Blob([preparedScript],{type:"text/plain"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="motioncraft-script.txt";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+async function copyScript(){
+  if(!preparedScript){
+    alert("Prepare the script document first.");
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(preparedScript);
+    alert("Script copied.");
+  }catch(error){
+    alert("Copy was blocked by your browser. You can select the preview text and copy it manually.");
+  }
+}
+
+function printScript(){
+  if(!preparedScript){
+    alert("Prepare the script document first.");
+    return;
+  }
+
+  const printWindow=window.open("","_blank");
+
+  if(!printWindow){
+    alert("Allow pop-ups to print your script.");
+    return;
+  }
+
+  const safeText=escapeHTML(preparedScript);
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>MotionCraft Script</title>
+      <style>
+        body{font-family:Arial,sans-serif;padding:30px;line-height:1.6}
+        pre{white-space:pre-wrap;overflow-wrap:anywhere}
+      </style>
+    </head>
+    <body><pre>${safeText}</pre></body>
+    </html>
+  `);
+
+  printWindow.document.close();
+  printWindow.focus();
+  printWindow.print();
+}
+
+addCharacter();
+addScene();
+</script>
+
+</body>
+  </html>
+  
