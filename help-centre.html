@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Help Centre | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#192543;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--blue)}
+header a{color:#dce5ff;text-decoration:none;font-size:14px}
+main{max-width:1050px;margin:auto;padding:30px 17px 60px}
+.hero{
+    padding:35px 25px;
+    background:linear-gradient(120deg,#142b55,#38235e);
+    border-radius:15px;
+    text-align:center;
+}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero p{color:#d1d9f1;line-height:1.6}
+.search{
+    width:100%;
+    max-width:600px;
+    padding:14px;
+    margin-top:15px;
+    background:#0b142a;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:9px;
+    font-size:15px;
+}
+h2{margin-top:32px}
+p{color:var(--muted);line-height:1.6}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+.card .icon{font-size:28px}
+.card h3{font-size:16px}
+.card p{font-size:13px}
+.card a{color:#83b4ff;text-decoration:none;font-size:13px}
+.faq{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin:10px 0;
+    padding:15px;
+}
+.faq summary{
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+.faq p{font-size:13px;margin-bottom:0}
+form{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px;
+    margin-top:20px;
+}
+label{
+    display:block;
+    margin:14px 0 7px;
+    font-size:13px;
+}
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    background:#0b142a;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font:inherit;
+}
+textarea{min-height:120px;resize:vertical}
+.btn{
+    margin-top:18px;
+    padding:12px 20px;
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    color:white;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.notice{
+    background:#151b36;
+    border-left:3px solid var(--purple);
+    border-radius:5px;
+    padding:13px;
+    color:#d2dcf5;
+    font-size:13px;
+    line-height:1.6;
+    margin:20px 0;
+}
+footer{
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+@media(max-width:750px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+    header{padding:15px}
+    .grid{grid-template-columns:1fr}
+    .hero h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>How can we help you?</h1>
+        <p>
+            Find answers, learn how to use MotionCraft AI
+            and get assistance when something goes wrong.
+        </p>
+
+        <input class="search" id="helpSearch"
+        type="search"
+        placeholder="Search help topics..."
+        oninput="searchHelp()">
+    </section>
+
+    <h2>Help Categories</h2>
+
+    <div class="grid" id="helpGrid">
+
+        <article class="card" data-search="account login registration password security">
+            <div class="icon">👤</div>
+            <h3>Account & Login</h3>
+            <p>Registration, login, password recovery and account security.</p>
+            <a href="account-settings.html">Account Settings →</a>
+        </article>
+
+        <article class="card" data-search="credits wallet mpesa payment bonus">
+            <div class="icon">💳</div>
+            <h3>Payments & Credits</h3>
+            <p>Learn about M-Pesa payments, credit packages, bonuses and refunds.</p>
+            <a href="wallet.html">Open Wallet →</a>
+        </article>
+
+        <article class="card" data-search="photo image editor generator editing">
+            <div class="icon">🖼️</div>
+            <h3>Images & Photo Editing</h3>
+            <p>Learn about image generation, photo editing and background removal.</p>
+            <a href="photo-editor.html">Photo Editor →</a>
+        </article>
+
+        <article class="card" data-search="video generation animation duration quality">
+            <div class="icon">🎬</div>
+            <h3>Video Generation</h3>
+            <p>Understand video creation, quality, duration and generation status.</p>
+            <a href="video-generator.html">Video Generator →</a>
+        </article>
+
+        <article class="card" data-search="characters talking photos voices animation">
+            <div class="icon">🎭</div>
+            <h3>Characters & Talking Photos</h3>
+            <p>Learn how to create characters and virtual presenters.</p>
+            <a href="my-characters.html">Character Library →</a>
+        </article>
+
+        <article class="card" data-search="projects files storage downloads">
+            <div class="icon">☁️</div>
+            <h3>Projects & Storage</h3>
+            <p>Understand project saving, cloud storage and downloads.</p>
+            <a href="my-projects.html">My Projects →</a>
+        </article>
+
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div id="faqList">
+
+        <details class="faq" data-search="how create video">
+            <summary>How do I create a video?</summary>
+            <p>
+                Open the Video Generator, enter your video description,
+                choose duration and quality, review the estimated credit
+                cost and submit your generation request once the service
+                is connected.
+            </p>
+        </details>
+
+        <details class="faq" data-search="credits cost price">
+            <summary>How are credits used?</summary>
+            <p>
+                Different creative services have different credit prices.
+                The estimated cost should be displayed before you confirm
+                a generation request.
+            </p>
+        </details>
+
+        <details class="faq" data-search="mpesa payment failed">
+            <summary>What happens if my M-Pesa payment fails?</summary>
+            <p>
+                A failed or unconfirmed payment must not be treated as
+                successful. Check your M-Pesa message and payment history.
+                Contact support if money was deducted but credits were
+                not added.
+            </p>
+        </details>
+
+        <details class="faq" data-search="credits expire">
+            <summary>Do my purchased credits expire?</summary>
+            <p>
+                Under the planned MotionCraft AI credit policy,
+                purchased credits do not expire.
+            </p>
+        </details>
+
+        <details class="faq" data-search="generation failed refund">
+            <summary>What happens if video generation fails?</summary>
+            <p>
+                Under the planned credit policy, credits deducted for a
+                failed generation job should be refunded automatically.
+                Actual refunds depend on backend implementation and
+                verified job status.
+            </p>
+        </details>
+
+        <details class="faq" data-search="unfinished projects save">
+            <summary>Will my unfinished projects be saved?</summary>
+            <p>
+                MotionCraft AI is planned to support automatic cloud
+                saving of unfinished projects so you can return later.
+                This feature requires backend and cloud storage integration.
+            </p>
+        </details>
+
+        <details class="faq" data-search="storage 500 mb">
+            <summary>How much free storage will I receive?</summary>
+            <p>
+                The planned free allowance is 500 MB of cloud storage
+                per registered user.
+            </p>
+        </details>
+
+        <details class="faq" data-search="public gallery private">
+            <summary>Can other people see my creations?</summary>
+            <p>
+                Projects are private by default. You will choose whether
+                to publish a creation publicly or share it through an
+                unlisted link.
+            </p>
+        </details>
+
+        <details class="faq" data-search="download videos">
+            <summary>Can I download my completed videos?</summary>
+            <p>
+                The planned download centre will allow users to download
+                supported completed creations, subject to the selected
+                generation provider, format and quality limits.
+            </p>
+        </details>
+
+        <details class="faq" data-search="real people photos consent">
+            <summary>Can I animate photographs of real people?</summary>
+            <p>
+                Only upload or animate photographs when you have the
+                necessary rights and consent. Do not use the service
+                to impersonate or mislead people.
+            </p>
+        </details>
+
+    </div>
+
+    <h2>Contact Support</h2>
+
+    <p>
+        If you cannot find an answer, prepare a support request below.
+    </p>
+
+    <div class="notice">
+        This contact form is a frontend interface. Messages will not
+        reach the support team until a backend or email service is connected.
+    </div>
+
+    <form id="supportForm">
+
+        <label>Your Name</label>
+        <input id="supportName" required
+        placeholder="Enter your name">
+
+        <label>Email Address</label>
+        <input id="supportEmail" type="email" required
+        placeholder="Enter your email">
+
+        <label>Issue Category</label>
+        <select id="supportCategory" required>
+            <option value="">Choose a category</option>
+            <option>Account and Login</option>
+            <option>M-Pesa Payment</option>
+            <option>Credits and Wallet</option>
+            <option>Video Generation</option>
+            <option>Image Generation</option>
+            <option>Photo Editing</option>
+            <option>Downloads and Storage</option>
+            <option>Privacy and Security</option>
+            <option>Other</option>
+        </select>
+
+        <label>Describe Your Problem</label>
+        <textarea id="supportMessage" required
+        placeholder="Explain what happened. Include an error message if available. Do not include your password or M-Pesa PIN."></textarea>
+
+        <button class="btn" type="submit">Submit Support Request</button>
+
+    </form>
+
+</main>
+
+<footer>
+    MotionCraft AI Help Centre · Support and Learning
+</footer>
+
+<script>
+function searchHelp(){
+    const query = document.getElementById("helpSearch")
+        .value.toLowerCase().trim();
+
+    document.querySelectorAll("#helpGrid .card").forEach(card=>{
+        card.style.display =
+            card.dataset.search.includes(query) ||
+            card.textContent.toLowerCase().includes(query)
+            ? "" : "none";
+    });
+
+    document.querySelectorAll("#faqList .faq").forEach(item=>{
+        item.style.display =
+            item.dataset.search.includes(query) ||
+            item.textContent.toLowerCase().includes(query)
+            ? "" : "none";
+    });
+}
+
+document.getElementById("supportForm").addEventListener(
+    "submit",function(event){
+        event.preventDefault();
+
+        alert(
+            "Your support request form is complete.\n\n" +
+            "The message has NOT been sent. Support submission " +
+            "will be activated after backend integration."
+        );
+    }
+);
+</script>
+
+</body>
+          </html>
+          
