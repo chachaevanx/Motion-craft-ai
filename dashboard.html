@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Creative Dashboard | MotionCraft AI</title>
+
+<style>
+:root {
+    --bg:#080d20;
+    --panel:#111a35;
+    --panel2:#172344;
+    --blue:#397bff;
+    --purple:#9b5cff;
+    --cyan:#35d8f2;
+    --white:#fff;
+    --muted:#aab5d0;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--white);
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+    width:255px;
+    flex-shrink:0;
+    background:#0d1630;
+    border-right:1px solid rgba(255,255,255,.08);
+    padding:22px 15px;
+}
+.logo {
+    font-size:21px;
+    font-weight:900;
+    margin:5px 8px 28px;
+}
+.logo span {color:var(--cyan)}
+.profile {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    background:var(--panel);
+    border-radius:12px;
+    margin-bottom:24px;
+}
+.avatar {
+    width:39px;height:39px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:linear-gradient(130deg,var(--blue),var(--purple));
+    font-weight:bold;
+}
+.profile small {display:block;color:var(--muted);margin-top:4px}
+.nav-title {
+    color:#7887aa;
+    font-size:10px;
+    letter-spacing:1.4px;
+    font-weight:bold;
+    padding:12px 10px 8px;
+}
+.nav a {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border-radius:9px;
+    color:#c4cde3;
+    font-size:13px;
+    margin:3px 0;
+    transition:.2s;
+}
+.nav a:hover,.nav a.active {
+    background:linear-gradient(100deg,rgba(57,123,255,.23),rgba(155,92,255,.15));
+    color:white;
+}
+.nav-icon {font-size:17px;width:22px}
+.main {flex:1;min-width:0}
+.topbar {
+    min-height:70px;
+    padding:15px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:#0a1228;
+}
+.menu-btn {
+    display:none;
+    background:var(--panel2);
+    border:0;
+    color:white;
+    padding:9px 12px;
+    border-radius:8px;
+}
+.top-right {display:flex;align-items:center;gap:10px}
+.credit {
+    background:#16264b;
+    border:1px solid #344e86;
+    color:#9eeaff;
+    border-radius:9px;
+    padding:10px 13px;
+    font-size:12px;
+}
+.logout {
+    border:1px solid #465477;
+    background:transparent;
+    color:white;
+    border-radius:8px;
+    padding:10px 13px;
+    font-size:12px;
+}
+.content {padding:30px}
+.welcome {
+    padding:30px;
+    border-radius:18px;
+    background:linear-gradient(115deg,#163e91,#48247c);
+    margin-bottom:30px;
+    position:relative;
+    overflow:hidden;
+}
+.welcome::after {
+    content:"✦";
+    position:absolute;
+    font-size:160px;
+    color:rgba(255,255,255,.07);
+    right:40px;
+    top:-30px;
+}
+.welcome h1 {font-size:29px;margin-bottom:12px}
+.welcome p {color:#d9e4ff;line-height:1.7;font-size:14px;max-width:620px}
+.welcome button {
+    margin-top:20px;
+    border:0;
+    border-radius:8px;
+    padding:12px 18px;
+    font-weight:bold;
+    color:#14234a;
+    background:#fff;
+}
+.section-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:30px 0 17px;
+}
+.section-heading h2 {font-size:19px}
+.section-heading span {font-size:12px;color:var(--muted)}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+}
+.tool {
+    min-width:0;
+    background:linear-gradient(145deg,#141f40,#0e1730);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:14px;
+    padding:19px;
+    transition:.25s;
+    display:block;
+}
+.tool:hover {
+    transform:translateY(-4px);
+    border-color:#527ce0;
+    background:#17264b;
+}
+.tool-icon {font-size:27px;margin-bottom:14px}
+.tool h3 {font-size:15px;margin-bottom:8px}
+.tool p {color:var(--muted);font-size:12px;line-height:1.6}
+.tool .open {
+    display:inline-block;
+    margin-top:15px;
+    color:var(--cyan);
+    font-size:12px;
+    font-weight:bold;
+}
+.quick-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:13px;
+}
+.quick {
+    padding:18px;
+    border:1px solid rgba(255,255,255,.08);
+    background:var(--panel);
+    border-radius:12px;
+}
+.quick strong {font-size:20px;display:block;margin-bottom:7px}
+.quick span {font-size:11px;color:var(--muted)}
+.notice {
+    margin-top:28px;
+    border:1px solid rgba(53,216,242,.25);
+    background:rgba(53,216,242,.06);
+    border-radius:12px;
+    padding:17px;
+    color:#b8c8e8;
+    font-size:12px;
+    line-height:1.7;
+}
+footer {
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:22px 30px;
+    text-align:center;
+    color:#8290b2;
+    font-size:12px;
+    line-height:1.8;
+}
+footer a {color:var(--cyan)}
+.overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:8;
+}
+@media(max-width:1000px) {
+    .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px) {
+    .sidebar {
+        position:fixed;
+        z-index:10;
+        top:0;bottom:0;left:-270px;
+        transition:.25s;
+        overflow-y:auto;
+    }
+    .sidebar.open {left:0}
+    .overlay.open {display:block}
+    .menu-btn {display:block}
+    .topbar {padding:13px 15px}
+    .content {padding:18px 14px}
+    .welcome {padding:23px}
+    .welcome h1 {font-size:23px}
+    .welcome::after {right:5px;font-size:110px}
+    .grid {grid-template-columns:1fr}
+    .quick-grid {grid-template-columns:repeat(2,1fr)}
+    .credit {font-size:10px;padding:9px}
+    .logout {font-size:10px;padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">MOTION<span>CRAFT</span> AI</div>
+
+    <div class="profile">
+        <div class="avatar" id="avatar">MC</div>
+        <div>
+            <strong id="userName">Creative Member</strong>
+            <small>Creative Workspace</small>
+        </div>
+    </div>
+
+    <nav class="nav">
+
+        <div class="nav-title">WORKSPACE</div>
+        <a href="dashboard.html" class="active"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a href="my-projects.html"><span class="nav-icon">📁</span>My Projects</a>
+        <a href="my-characters.html"><span class="nav-icon">🧑</span>My Characters</a>
+        <a href="my-media.html"><span class="nav-icon">🖼️</span>My Photos & Audio</a>
+        <a href="my-videos.html"><span class="nav-icon">🎞️</span>My Videos</a>
+        <a href="downloads.html"><span class="nav-icon">⬇️</span>Downloads</a>
+
+        <div class="nav-title">CREATE</div>
+        <a href="photo-editor.html"><span class="nav-icon">🎨</span>Photo Editor</a>
+        <a href="image-generator.html"><span class="nav-icon">🌄</span>Image Generator</a>
+        <a href="video-generator.html"><span class="nav-icon">🎬</span>Video Generator</a>
+        <a href="conversation-generator.html"><span class="nav-icon">🗣️</span>Conversation Videos</a>
+        <a href="story-creator.html"><span class="nav-icon">📖</span>Story Creator</a>
+        <a href="talking-photos.html"><span class="nav-icon">🧑‍🎤</span>Talking Photos</a>
+        <a href="audio-studio.html"><span class="nav-icon">🎧</span>Audio Studio</a>
+        <a href="video-editor.html"><span class="nav-icon">✂️</span>Video Editor</a>
+
+        <div class="nav-title">ADVANCED STUDIO</div>
+        <a href="visual-library.html"><span class="nav-icon">🖌️</span>Visual Library</a>
+        <a href="storyboard.html"><span class="nav-icon">🎞️</span>Storyboard</a>
+        <a href="character-casting.html"><span class="nav-icon">🎭</span>Character Casting</a>
+        <a href="scene-editor.html"><span class="nav-icon">🎥</span>Scene Editor</a>
+        <a href="script-writer.html"><span class="nav-icon">📝</span>Script Writer</a>
+        <a href="subtitles.html"><span class="nav-icon">💬</span>Subtitles & Translation</a>
+        <a href="background-studio.html"><span class="nav-icon">🌌</span>Background Studio</a>
+        <a href="image-enhancer.html"><span class="nav-icon">✨</span>Image Enhancer</a>
+        <a href="voice-changer.html"><span class="nav-icon">🎙️</span>Voice Changer</a>
+        <a href="music-studio.html"><span class="nav-icon">🎼</span>Music Studio</a>
+        <a href="poster-designer.html"><span class="nav-icon">🖼️</span>Poster Designer</a>
+        <a href="thumbnail-designer.html"><span class="nav-icon">📸</span>Thumbnail Designer</a>
+        <a href="brand-kit.html"><span class="nav-icon">🎨</span>Brand Kit</a>
+        <a href="templates.html"><span class="nav-icon">🗂️</span>Templates</a>
+        <a href="project-planner.html"><span class="nav-icon">📅</span>Project Planner</a>
+        <a href="export-settings.html"><span class="nav-icon">⚙️</span>Export Settings</a>
+
+        <div class="nav-title">COMMUNITY</div>
+        <a href="community.html"><span class="nav-icon">🌍</span>Creator Gallery</a>
+        <a href="social-publisher.html"><span class="nav-icon">📢</span>Social Publisher</a>
+        <a href="collaboration.html"><span class="nav-icon">🤝</span>Collaboration</a>
+        <a href="feedback-review.html"><span class="nav-icon">⭐</span>Feedback & Review</a>
+
+        <div class="nav-title">ACCOUNT</div>
+        <a href="wallet.html"><span class="nav-icon">💳</span>Wallet & Credits</a>
+        <a href="referrals.html"><span class="nav-icon">🎁</span>Refer & Earn</a>
+        <a href="notifications.html"><span class="nav-icon">🔔</span>Notifications</a>
+        <a href="storage.html"><span class="nav-icon">☁️</span>Cloud Storage</a>
+        <a href="account-settings.html"><span class="nav-icon">⚙️</span>Account Settings</a>
+        <a href="media-rights.html"><span class="nav-icon">🛡️</span>Media Rights & Consent</a>
+        <a href="ai-chatbot.html"><span class="nav-icon">🤖</span>AI Creative Assistant</a>
+
+        <div class="nav-title">HELP</div>
+        <a href="help-centre.html"><span class="nav-icon">❓</span>Help Centre</a>
+        <a href="tutorials.html"><span class="nav-icon">🎓</span>Tutorials</a>
+        <a href="legal.html"><span class="nav-icon">📜</span>Terms & Privacy</a>
+        <a href="about.html"><span class="nav-icon">ℹ️</span>About MotionCraft</a>
+
+    </nav>
+</aside>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<main class="main">
+
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <strong>Creative Dashboard</strong>
+        </div>
+
+        <div class="top-right">
+            <div class="credit">💎 <span id="creditBalance">--</span> Credits</div>
+            <button class="logout" onclick="signOut()">Sign Out</button>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section class="welcome">
+            <h1>Welcome to Your Creative Studio ✨</h1>
+            <p>
+                Your imagination. Your characters. Your scenes. Your creation.
+                Choose a creative tool below to begin planning and developing
+                your next project.
+            </p>
+            <button onclick="location.href='video-generator.html'">
+                Explore Video Creation →
+            </button>
+        </section>
+
+        <div class="section-heading">
+            <h2>Workspace Overview</h2>
+            <span>Your personal creative space</span>
+        </div>
+
+        <div class="quick-grid">
+            <div class="quick">
+                <strong>—</strong>
+                <span>My Projects</span>
+            </div>
+            <div class="quick">
+                <strong>—</strong>
+                <span>My Characters</span>
+            </div>
+            <div class="quick">
+                <strong>—</strong>
+                <span>My Videos</span>
+            </div>
+            <div class="quick">
+                <strong>500 MB</strong>
+                <span>Planned Storage Allowance</span>
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <h2>Start Creating</h2>
+            <span>Choose a creative tool</span>
+        </div>
+
+        <div class="grid">
+
+            <a class="tool" href="photo-editor.html">
+                <div class="tool-icon">🎨</div>
+                <h3>AI Photo Editor</h3>
+                <p>Edit photographs and explore creative visual transformations.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="image-generator.html">
+                <div class="tool-icon">🌄</div>
+                <h3>AI Image Generator</h3>
+                <p>Develop original image concepts from text prompts.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="video-generator.html">
+                <div class="tool-icon">🎬</div>
+                <h3>AI Video Generator</h3>
+                <p>Plan videos, duration, format and visual direction.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="conversation-generator.html">
+                <div class="tool-icon">🗣️</div>
+                <h3>Conversation Videos</h3>
+                <p>Develop multi-character stories with different dialogue and voices.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="story-creator.html">
+                <div class="tool-icon">📖</div>
+                <h3>Story Creator</h3>
+                <p>Build stories, characters, scenes and creative scripts.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="talking-photos.html">
+                <div class="tool-icon">🧑‍🎤</div>
+                <h3>Talking Photos</h3>
+                <p>Prepare virtual presenter and talking-photo projects.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="audio-studio.html">
+                <div class="tool-icon">🎧</div>
+                <h3>Audio Studio</h3>
+                <p>Organise narration, sound and audio assets.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="video-editor.html">
+                <div class="tool-icon">✂️</div>
+                <h3>Video Editor</h3>
+                <p>Arrange clips, audio, overlays and export settings.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+            <a class="tool" href="storyboard.html">
+                <div class="tool-icon">🎞️</div>
+                <h3>Storyboard Studio</h3>
+                <p>Organise your story visually before production.</p>
+                <span class="open">Open Studio →</span>
+            </a>
+
+        </div>
+
+        <div class="section-heading">
+            <h2>Your Creative Resources</h2>
+            <span>Manage your work</span>
+        </div>
+
+        <div class="grid">
+
+            <a class="tool" href="my-projects.html">
+                <div class="tool-icon">📁</div>
+                <h3>My Projects</h3>
+                <p>Access your project workspace.</p>
+                <span class="open">Open →</span>
+            </a>
+
+            <a class="tool" href="my-characters.html">
+                <div class="tool-icon">🧑</div>
+                <h3>My Characters</h3>
+                <p>Manage your character profiles and voices.</p>
+                <span class="open">Open →</span>
+            </a>
+
+            <a class="tool" href="my-media.html">
+                <div class="tool-icon">🖼️</div>
+                <h3>My Photos & Audio</h3>
+                <p>Manage your creative media files.</p>
+                <span class="open">Open →</span>
+            </a>
+
+            <a class="tool" href="my-videos.html">
+                <div class="tool-icon">🎞️</div>
+                <h3>My Videos</h3>
+                <p>View your planned video library.</p>
+                <span class="open">Open →</span>
+            </a>
+
+            <a class="tool" href="wallet.html">
+                <div class="tool-icon">💎</div>
+                <h3>Wallet & Credits</h3>
+                <p>View credit packages and payment history.</p>
+                <span class="open">Open →</span>
+            </a>
+
+            <a class="tool" href="community.html">
+                <div class="tool-icon">🌍</div>
+                <h3>Creator Gallery</h3>
+                <p>Explore the community gallery interface.</p>
+                <span class="open">Open →</span>
+            </a>
+
+        </div>
+
+        <div class="notice">
+            <strong>Workspace status:</strong>
+            This dashboard is currently a frontend interface preview.
+            Secure accounts, credit balances, permanent cloud saving,
+            AI generation and payments will be activated through the backend.
+            Do not treat the displayed placeholders as live account records.
+        </div>
+
+    </div>
+
+    <footer>
+        <strong>MotionCraft AI</strong><br>
+        Your imagination. Your characters. Your scenes. Your creation.<br>
+        Support:
+        <a href="mailto:chachaevanx@gmail.com">chachaevanx@gmail.com</a> |
+        <a href="https://wa.me/254799446312" target="_blank" rel="noopener">0799446312</a><br>
+        © 2026 MotionCraft AI. All rights reserved.
+    </footer>
+
+</main>
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("open");
+}
+
+function signOut() {
+    alert("Secure sign-out will be activated after backend authentication is connected.");
+    location.href = "index.html";
+}
+
+/*
+ * This dashboard is a frontend preview.
+ * Do not use it as an authentication or access-control mechanism.
+ * Real session verification and sign-out must be implemented on the backend.
+ */
+</script>
+
+</body>
+  </html>
+          
