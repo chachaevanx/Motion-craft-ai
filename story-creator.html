@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Story Animation Creator | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.brand{font-size:19px;font-weight:800}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1150px;margin:auto;padding:30px 20px}
+h1{font-size:29px;margin-bottom:9px}
+.subtitle{font-size:13px;color:#9ba9c4;line-height:1.7;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:15px;padding:21px}
+h2{font-size:16px;margin-bottom:17px}
+.field{margin-bottom:17px}
+label{display:block;font-size:12px;color:#c6d2e9;margin-bottom:8px}
+input,textarea,select{
+ width:100%;padding:12px;background:#091225;color:white;
+ border:1px solid #30405e;border-radius:9px;font:13px Arial;outline:none
+}
+textarea{min-height:95px;resize:vertical}
+select{height:43px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.scene{
+ padding:15px;background:#0b1427;border:1px solid #30405e;
+ border-radius:12px;margin-bottom:13px
+}
+.scene-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.scene-head strong{font-size:13px}
+.remove{background:#40212c;color:#ffb6c2;border:0;padding:7px 10px;border-radius:7px;font-size:11px}
+.add{
+ background:#182b4d;color:#a9c7ff;border:1px dashed #5473a8;
+ width:100%;padding:12px;border-radius:9px;font-size:12px
+}
+button{cursor:pointer}
+.generate{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:linear-gradient(120deg,#3985ff,#9465ff);
+ color:white;font-weight:bold;font-size:13px
+}
+.secondary{background:#202c43;color:white;border:0;border-radius:9px;padding:12px 15px;font-size:12px}
+.price-box{
+ border:1px solid rgba(105,145,255,.35);
+ background:linear-gradient(135deg,rgba(57,133,255,.13),rgba(148,101,255,.12));
+ padding:20px;border-radius:13px;margin:17px 0
+}
+.price-label{font-size:11px;color:#aab9d5}
+.price{font-size:34px;font-weight:800;margin:8px 0}
+.price small{font-size:12px;color:#aab9d5;font-weight:normal}
+.price-note{font-size:11px;color:#aab9d5;line-height:1.8}
+.preview{border:1px dashed #405174;background:#0b1427;border-radius:12px;padding:18px;min-height:260px}
+.preview h3{font-size:13px;margin-bottom:15px}
+.scene-preview{padding:12px;border:1px solid #263149;border-radius:9px;margin-bottom:9px;background:#10182b}
+.scene-preview strong{font-size:12px}
+.scene-preview p{font-size:11px;color:#9ba9c4;margin-top:6px;line-height:1.6}
+.status{font-size:11px;color:#9ba9c4;line-height:1.7;margin-top:14px}
+.info{padding:14px;background:#0b1427;border-radius:10px;margin-top:15px}
+.info p{font-size:11px;color:#9ba9c4;line-height:1.8}
+footer{text-align:center;color:#687895;font-size:11px;padding:35px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}h1{font-size:25px}}
+@media(max-width:430px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+<h1>Story Animation Creator</h1>
+<p class="subtitle">Turn your imagination into a story-driven animation. Create scenes, introduce characters and plan the visual journey.</p>
+
+<div class="layout">
+<section class="panel">
+ <h2>01. Your story</h2>
+
+ <div class="field">
+  <label>Story title</label>
+  <input id="title" placeholder="Example: The Journey of a Young Entrepreneur">
+ </div>
+
+ <div class="field">
+  <label>Full story or script</label>
+  <textarea id="story" style="min-height:150px" placeholder="Write your story here. Describe the events, characters, challenges and ending..."></textarea>
+ </div>
+
+ <div class="options">
+  <div class="field">
+   <label>Animation style</label>
+   <select id="style">
+    <option>3D Animation</option>
+    <option>2D Cartoon</option>
+    <option>Realistic Cinematic</option>
+    <option>Anime</option>
+    <option>Storybook Illustration</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Language</label>
+   <select id="language">
+    <option>English</option>
+    <option>Kiswahili</option>
+    <option>Sheng</option>
+    <option>French</option>
+    <option>Other / provider-supported</option>
+   </select>
+  </div>
+ </div>
+
+ <h2 style="margin-top:24px">02. Story scenes</h2>
+ <p class="status" style="margin-bottom:14px">Each scene can run for up to 20 seconds. The current price is 60 credits per scene.</p>
+
+ <div id="scenes"></div>
+ <button class="add" onclick="addScene()">+ Add another scene</button>
+
+ <div class="field" style="margin-top:20px">
+  <label>Video quality</label>
+  <select id="quality">
+   <option value="480">480p</option>
+   <option value="720">720p (+20%)</option>
+   <option value="1080">1080p (+40%)</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Background soundtrack</label>
+  <select id="sound">
+   <option>AI background music</option>
+   <option>My uploaded audio</option>
+   <option>No background music</option>
+  </select>
+ </div>
+
+ <div class="price-box">
+  <div class="price-label">ESTIMATED STORY PRICE</div>
+  <div class="price"><span id="price">60</span> <small>credits</small></div>
+  <p class="price-note" id="breakdown">1 scene · 20 seconds maximum · 480p</p>
+ </div>
+
+ <button class="generate" onclick="prepareStory()">✦ Prepare Story Animation</button>
+ <p class="status" id="status">Add your scenes and see the price update automatically.</p>
+</section>
+
+<section class="panel">
+ <h2>03. Storyboard preview</h2>
+ <div class="preview">
+  <h3>Your planned scenes</h3>
+  <div id="storyboard">
+   <p class="status">Your scenes will appear here as you create your storyboard.</p>
+  </div>
+ </div>
+
+ <div class="info">
+  <strong style="font-size:13px">Your story tools</strong>
+  <p>• Create multiple animated scenes.</p>
+  <p>• Add individual characters and dialogue.</p>
+  <p>• Choose locations and camera directions.</p>
+  <p>• Rearrange or regenerate individual scenes.</p>
+  <p>• Save characters for reuse in future stories.</p>
+  <p>• Export completed videos with MotionCraft AI watermark.</p>
+ </div>
+
+ <p class="status">Storyboard preview is available locally in this frontend. Cloud saving and actual animation generation will be connected later.</p>
+</section>
+</div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Your imagination. Your creation.</footer>
+
+<script>
+let sceneNumber=0;
+
+function addScene(){
+ sceneNumber++;
+ const id=sceneNumber;
+
+ const div=document.createElement("div");
+ div.className="scene";
+ div.id="scene-"+id;
+
+ div.innerHTML=`
+  <div class="scene-head">
+   <strong>Scene ${id}</strong>
+   <button class="remove" type="button" onclick="removeScene(${id})">Remove</button>
+  </div>
+
+  <div class="field">
+   <label>Scene title</label>
+   <input class="scene-title" placeholder="Example: A new beginning">
+  </div>
+
+  <div class="field">
+   <label>Location / setting</label>
+   <input class="scene-location" placeholder="Example: A busy Nairobi street">
+  </div>
+
+  <div class="field">
+   <label>Visual scene description</label>
+   <textarea class="scene-description" placeholder="Describe what the audience should see happening in this scene."></textarea>
+  </div>
+
+  <div class="field">
+   <label>Characters appearing in this scene</label>
+   <input class="scene-characters" placeholder="Example: Amina, Brian">
+  </div>
+
+  <div class="field">
+   <label>Dialogue / narration</label>
+   <textarea class="scene-dialogue" placeholder="Write the dialogue or narration for this scene."></textarea>
+  </div>
+
+  <div class="field">
+   <label>Camera direction</label>
+   <select class="scene-camera">
+    <option>Wide shot</option>
+    <option>Close-up</option>
+    <option>Medium shot</option>
+    <option>Tracking shot</option>
+    <option>Overhead shot</option>
+    <option>Dynamic cinematic angles</option>
+   </select>
+  </div>
+ `;
+
+ document.getElementById("scenes").appendChild(div);
+ updatePrice();
+ updateStoryboard();
+}
+
+function removeScene(id){
+ const element=document.getElementById("scene-"+id);
+ if(element){
+  if(document.querySelectorAll(".scene").length<=1){
+   alert("At least one scene is required.");
+   return;
+  }
+  element.remove();
+  updatePrice();
+  updateStoryboard();
+ }
+}
+
+function updatePrice(){
+ const count=document.querySelectorAll(".scene").length;
+ const quality=Number(document.getElementById("quality").value);
+
+ const base=count*60;
+ const multiplier=quality===480?1:quality===720?1.2:1.4;
+ const total=Math.round(base*multiplier);
+
+ document.getElementById("price").textContent=total;
+ document.getElementById("breakdown").textContent=
+  count+" scenes · Up to 20 seconds per scene · "+
+  quality+"p · "+base+" base credits";
+
+ return total;
+}
+
+function updateStoryboard(){
+ const scenes=document.querySelectorAll(".scene");
+ const board=document.getElementById("storyboard");
+
+ if(!scenes.length){
+  board.innerHTML='<p class="status">No scenes added yet.</p>';
+  return;
+ }
+
+ board.innerHTML="";
+
+ scenes.forEach((scene,index)=>{
+  const title=scene.querySelector(".scene-title").value.trim()||"Untitled scene";
+  const location=scene.querySelector(".scene-location").value.trim()||"Location not set";
+  const description=scene.querySelector(".scene-description").value.trim()||"Description not added";
+
+  const card=document.createElement("div");
+  card.className="scene-preview";
+
+  const heading=document.createElement("strong");
+  heading.textContent="Scene "+(index+1)+": "+title;
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=location+" — "+description;
+
+  card.appendChild(heading);
+  card.appendChild(paragraph);
+  board.appendChild(card);
+ });
+}
+
+document.getElementById("scenes").addEventListener("input",updateStoryboard);
+document.getElementById("quality").addEventListener("change",updatePrice);
+
+function prepareStory(){
+ const title=document.getElementById("title").value.trim();
+ const story=document.getElementById("story").value.trim();
+ const scenes=document.querySelectorAll(".scene");
+
+ if(!title||!story){
+  alert("Please enter your story title and story description.");
+  return;
+ }
+
+ if(!scenes.length){
+  alert("Please add at least one scene.");
+  return;
+ }
+
+ let complete=true;
+
+ scenes.forEach(scene=>{
+  if(!scene.querySelector(".scene-description").value.trim()){
+   complete=false;
+  }
+ });
+
+ if(!complete){
+  alert("Every scene needs a visual description.");
+  return;
+ }
+
+ const price=updatePrice();
+
+ document.getElementById("status").textContent=
+  "Story prepared: "+title+" · "+scenes.length+
+  " scenes · Estimated cost: "+price+" credits.";
+
+ alert("Your storyboard is ready. Actual AI animation and video generation will be connected later.");
+}
+
+addScene();
+</script>
+</body>
+</html>
