@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>My Projects | MotionCraft AI</title>
+
+<style>
+:root {
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#172342;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+    --green:#35d6a0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{
+    font-size:21px;
+    font-weight:bold;
+    color:white;
+}
+.logo span{color:var(--blue)}
+header a{
+    color:#dce5ff;
+    text-decoration:none;
+    font-size:14px;
+}
+main{
+    max-width:1150px;
+    margin:auto;
+    padding:30px 18px 60px;
+}
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+h1{font-size:28px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.6}
+.primary{
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    border:0;
+    color:white;
+    padding:13px 19px;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:21px;
+    margin-bottom:23px;
+}
+.storage-top{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.storage-top h2{margin:0;font-size:18px}
+.storage-number{
+    color:var(--green);
+    font-weight:bold;
+}
+.progress{
+    height:12px;
+    background:#263452;
+    border-radius:20px;
+    overflow:hidden;
+    margin:17px 0 10px;
+}
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    border-radius:20px;
+    transition:width .3s;
+}
+.storage-note{font-size:13px;margin:0}
+.storage-details{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:13px;
+    color:var(--muted);
+}
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0 15px;
+}
+.section-title h2{font-size:20px;margin:0}
+.tools{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+input,select{
+    background:var(--panel);
+    color:white;
+    border:1px solid var(--border);
+    padding:12px;
+    border-radius:8px;
+    outline:none;
+}
+input{flex:1;min-width:180px}
+select{min-width:140px}
+.filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+.filter-btn{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:#dce5ff;
+    padding:9px 14px;
+    border-radius:20px;
+    cursor:pointer;
+}
+.filter-btn.active{
+    background:#244b91;
+    border-color:var(--blue);
+}
+.empty{
+    text-align:center;
+    padding:45px 18px;
+    border:1px dashed #405174;
+    border-radius:13px;
+    background:#0d162c;
+}
+.empty-icon{font-size:42px}
+.empty h3{margin:12px 0 5px}
+.empty p{font-size:14px;max-width:440px;margin:8px auto 20px}
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:15px;
+}
+.project{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+}
+.project-preview{
+    height:125px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#182b54,#39275f);
+    font-size:38px;
+}
+.project-info{padding:15px}
+.project-info h3{margin:0 0 8px;font-size:16px}
+.project-info p{font-size:12px;margin:5px 0}
+.project-actions{
+    display:flex;
+    gap:8px;
+    margin-top:13px;
+}
+.small-btn{
+    flex:1;
+    padding:9px 7px;
+    border-radius:7px;
+    border:1px solid var(--border);
+    color:white;
+    background:var(--panel2);
+    cursor:pointer;
+}
+.status{
+    display:inline-block;
+    font-size:11px;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#26395b;
+    color:#b9d2ff;
+}
+.private{background:#263b34;color:#8ce5bb}
+.notice{
+    font-size:13px;
+    border-left:3px solid var(--purple);
+    padding:10px 13px;
+    background:#151b36;
+    border-radius:5px;
+}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+@media(max-width:600px){
+    header{padding:15px}
+    h1{font-size:24px}
+    main{padding:24px 13px}
+    .welcome .primary{width:100%;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <div>
+            <h1>My Projects & Cloud Library</h1>
+            <p>Manage your drafts, completed creations and saved projects.</p>
+        </div>
+        <a href="index.html" class="primary">+ Create New Project</a>
+    </div>
+
+    <section class="card">
+        <div class="storage-top">
+            <h2>My Cloud Storage</h2>
+            <span class="storage-number">500 MB Free Plan</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="storageBar"></div>
+        </div>
+
+        <div class="storage-details">
+            <span id="usedStorage">0 MB used</span>
+            <span id="remainingStorage">500 MB remaining</span>
+        </div>
+
+        <p class="storage-note">
+            Your free account includes 500 MB of cloud storage.
+            Storage upgrades may be introduced later.
+        </p>
+    </section>
+
+    <div class="notice">
+        <strong>Automatic saving:</strong>
+        Unfinished projects are intended to save automatically to your
+        account so you can return later, even after leaving the studio.
+        Cloud saving will be activated when the backend is connected.
+    </div>
+
+    <div class="section-title">
+        <h2>My Workspace</h2>
+    </div>
+
+    <div class="tools">
+        <input type="search" id="searchInput"
+        placeholder="Search projects..." oninput="renderProjects()">
+
+        <select id="typeFilter" onchange="renderProjects()">
+            <option value="all">All project types</option>
+            <option value="video">Videos</option>
+            <option value="image">Images</option>
+            <option value="story">Stories</option>
+            <option value="audio">Audio</option>
+            <option value="poster">Posters</option>
+        </select>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="setStatus('all',this)">All</button>
+        <button class="filter-btn" onclick="setStatus('draft',this)">Unfinished Drafts</button>
+        <button class="filter-btn" onclick="setStatus('completed',this)">Completed</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid"></div>
+
+    <div class="empty" id="emptyState">
+        <div class="empty-icon">🎬</div>
+        <h3>Your workspace is ready</h3>
+        <p>
+            Your projects will appear here after you create and save them.
+            Start creating something new in MotionCraft AI.
+        </p>
+        <a href="index.html" class="primary">Start Creating</a>
+    </div>
+
+    <div class="section-title">
+        <h2>Storage Information</h2>
+    </div>
+
+    <section class="card">
+        <p><strong>Free cloud allowance:</strong> 500 MB per registered user.</p>
+        <p><strong>Unfinished projects:</strong> Designed to be automatically saved.</p>
+        <p><strong>Completed projects:</strong> Intended to remain in your private library.</p>
+        <p><strong>Privacy:</strong> Projects will be private by default. You will control what you publish.</p>
+        <p><strong>Account requirement:</strong> Cloud storage and permanent project access require registration and login.</p>
+    </section>
+
+</main>
+
+<footer>
+    MotionCraft AI · Your imagination. Your creation.
+</footer>
+
+<script>
+/*
+  FRONTEND DEMO
+
+  Real project records, account authentication, cloud storage,
+  automatic saving and permanent file storage will be connected
+  through the backend later.
+
+  No fake cloud projects or storage usage are displayed here.
+*/
+
+let projects = [];
+let currentStatus = "all";
+
+function setStatus(status,button){
+    currentStatus = status;
+
+    document.querySelectorAll(".filter-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderProjects();
+}
+
+function renderProjects(){
+    const grid = document.getElementById("projectGrid");
+    const empty = document.getElementById("emptyState");
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const type = document.getElementById("typeFilter").value;
+
+    const filtered = projects.filter(project=>{
+        const matchesSearch = project.name.toLowerCase().includes(search);
+        const matchesType = type === "all" || project.type === type;
+        const matchesStatus = currentStatus === "all" ||
+            project.status === currentStatus;
+
+        return matchesSearch && matchesType && matchesStatus;
+    });
+
+    grid.innerHTML = "";
+
+    if(filtered.length === 0){
+        empty.style.display = "block";
+        return;
+    }
+
+    empty.style.display = "none";
+
+    filtered.forEach(project=>{
+        const card = document.createElement("div");
+        card.className = "project";
+
+        const preview = document.createElement("div");
+        preview.className = "project-preview";
+        preview.textContent = project.icon || "🎨";
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        const title = document.createElement("h3");
+        title.textContent = project.name;
+
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = project.status === "draft"
+            ? "Unfinished Draft"
+            : "Completed";
+
+        const details = document.createElement("p");
+        details.textContent = "Type: " + project.type;
+
+        const privacy = document.createElement("p");
+        privacy.textContent = "Private by default";
+
+        info.append(title,status,details,privacy);
+        card.append(preview,info);
+        grid.appendChild(card);
+    });
+}
+
+function updateStorage(usedMB){
+    const allowance = 500;
+    const safeUsed = Math.max(0,Math.min(allowance,usedMB));
+    const remaining = allowance - safeUsed;
+    const percentage = (safeUsed / allowance) * 100;
+
+    document.getElementById("storageBar").style.width =
+        percentage + "%";
+
+    document.getElementById("usedStorage").textContent =
+        safeUsed + " MB used";
+
+    document.getElementById("remainingStorage").textContent =
+        remaining + " MB remaining";
+}
+
+updateStorage(0);
+renderProjects();
+</script>
+
+</body>
+  </html>
+  
