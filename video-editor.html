@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Professional Video Editor | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.brand{font-size:19px;font-weight:bold}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1200px;margin:auto;padding:25px 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle,.note{font-size:12px;color:#9ba9c4;line-height:1.7}
+.subtitle{margin-bottom:22px}
+.workspace{display:grid;grid-template-columns:1fr 1.2fr;gap:17px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:14px;padding:17px;margin-bottom:16px}
+h2{font-size:15px;margin-bottom:14px}
+h3{font-size:12px;margin-bottom:10px}
+.field{margin-bottom:14px}
+label{display:block;font-size:11px;color:#c6d2e9;margin-bottom:7px}
+input,textarea,select{width:100%;padding:11px;background:#091225;color:white;border:1px solid #30405e;border-radius:8px;font:12px Arial}
+textarea{min-height:75px;resize:vertical}
+button{cursor:pointer}
+.primary{background:linear-gradient(120deg,#3985ff,#9465ff);color:white;border:0;padding:12px 15px;border-radius:8px;font-size:12px;font-weight:bold}
+.secondary{background:#202c43;color:white;border:1px solid #405174;padding:10px 12px;border-radius:8px;font-size:11px}
+.danger{background:#40212c;color:#ffb6c2;border:0;padding:8px;border-radius:7px;font-size:10px}
+.upload{border:1px dashed #5574a8;background:#0b1427;padding:16px;border-radius:10px;margin-bottom:13px}
+.upload input{border:0;background:transparent;margin-top:9px}
+.preview{background:#050914;border:1px solid #30405e;border-radius:12px;min-height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.preview video{width:100%;max-height:390px;display:none}
+.preview-placeholder{text-align:center;padding:25px;color:#9ba9c4;font-size:12px}
+.preview-title{position:absolute;bottom:18px;left:12px;right:12px;text-align:center;font-weight:bold;font-size:18px;text-shadow:0 2px 5px #000;pointer-events:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.clip{background:#0b1427;border:1px solid #30405e;border-radius:9px;padding:11px;margin-bottom:9px}
+.clip-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.clip-top strong{font-size:11px}
+.clip-actions{display:flex;gap:5px}
+.clip-actions button{padding:6px 8px;font-size:10px}
+.timeline{background:#0b1427;border:1px solid #30405e;border-radius:10px;padding:12px;overflow:hidden}
+.track{margin-bottom:13px}
+.track-label{font-size:10px;color:#9ba9c4;margin-bottom:6px}
+.track-content{display:flex;gap:5px;min-height:38px;align-items:stretch;overflow-x:auto}
+.block{background:#214477;border:1px solid #5484c4;border-radius:6px;padding:9px;min-width:95px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.block.audio{background:#31513e;border-color:#5e9a76}
+.block.text{background:#4b3974;border-color:#8972bc}
+.empty{color:#72829e;font-size:10px;padding:10px}
+.range{width:100%;padding:0}
+.status{font-size:11px;color:#9ba9c4;line-height:1.8;margin-top:12px}
+footer{text-align:center;color:#687895;font-size:11px;padding:30px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+<h1>Professional Video Editor</h1>
+<p class="subtitle">Arrange your clips, add sound, create titles and prepare your video for social media.</p>
+
+<div class="workspace">
+
+<section>
+ <div class="panel">
+  <h2>01. Import media</h2>
+
+  <div class="upload">
+   <strong style="font-size:12px">🎬 Upload video clips</strong>
+   <p class="note">Select one or multiple video files from your device.</p>
+   <input type="file" id="videoFiles" accept="video/*" multiple>
+  </div>
+
+  <div class="upload">
+   <strong style="font-size:12px">🎵 Upload audio</strong>
+   <p class="note">Add music, dialogue, narration or sound effects.</p>
+   <input type="file" id="audioFiles" accept="audio/*" multiple>
+  </div>
+
+  <div class="upload">
+   <strong style="font-size:12px">🖼️ Upload images</strong>
+   <p class="note">Add photographs, backgrounds or overlays.</p>
+   <input type="file" id="imageFiles" accept="image/*" multiple>
+  </div>
+
+  <p class="status">Local browser preview only. Uploaded files are not yet saved to your MotionCraft cloud library.</p>
+ </div>
+
+ <div class="panel">
+  <h2>02. Text and titles</h2>
+
+  <div class="field">
+   <label>Title or caption</label>
+   <textarea id="titleText" placeholder="Enter your title, caption or subtitle..."></textarea>
+  </div>
+
+  <div class="field">
+   <label>Text style</label>
+   <select id="textStyle">
+    <option>Bold title</option>
+    <option>Simple subtitle</option>
+    <option>Elegant heading</option>
+    <option>Social media caption</option>
+   </select>
+  </div>
+
+  <button class="secondary" onclick="addText()">+ Add text overlay</button>
+  <div id="textItems" class="status">No text overlays added.</div>
+ </div>
+
+ <div class="panel">
+  <h2>03. Video adjustments</h2>
+
+  <div class="field">
+   <label>Aspect ratio</label>
+   <select id="ratio">
+    <option value="16:9">Landscape 16:9 — YouTube</option>
+    <option value="9:16">Portrait 9:16 — TikTok / Reels</option>
+    <option value="1:1">Square 1:1 — Instagram</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Playback speed</label>
+   <select id="speed">
+    <option value="1">Normal</option>
+    <option value="0.5">0.5× Slow motion</option>
+    <option value="0.75">0.75×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+    <option value="2">2×</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Preview volume</label>
+   <input class="range" type="range" id="volume" min="0" max="100" value="100">
+  </div>
+
+  <div class="field">
+   <label>Transition preference</label>
+   <select id="transition">
+    <option>Cut</option>
+    <option>Fade</option>
+    <option>Dissolve</option>
+    <option>Slide</option>
+    <option>Zoom</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Video filter</label>
+   <select id="filter">
+    <option value="none">Original</option>
+    <option value="grayscale(1)">Black and white</option>
+    <option value="sepia(0.7)">Vintage</option>
+    <option value="contrast(1.2) saturate(1.2)">Cinematic contrast</option>
+    <option value="brightness(1.15)">Bright</option>
+   </select>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="panel">
+  <h2>04. Video preview</h2>
+
+  <div class="preview" id="preview">
+   <div class="preview-placeholder" id="placeholder">
+    <div style="font-size:36px;margin-bottom:12px">▶</div>
+    Your video preview will appear here after you upload a clip.
+   </div>
+   <video id="player" controls playsinline></video>
+   <div class="preview-title" id="overlayTitle"></div>
+  </div>
+
+  <div class="toolbar">
+   <button class="secondary" onclick="playVideo()">▶ Play</button>
+   <button class="secondary" onclick="pauseVideo()">Ⅱ Pause</button>
+   <button class="secondary" onclick="resetVideo()">↺ Restart</button>
+  </div>
+
+  <div class="field" style="margin-top:17px">
+   <label>Selected clip trim — start (seconds)</label>
+   <input type="number" id="trimStart" min="0" step="0.1" value="0">
+  </div>
+
+  <div class="field">
+   <label>Selected clip trim — end (seconds)</label>
+   <input type="number" id="trimEnd" min="0" step="0.1" placeholder="Enter end time">
+  </div>
+
+  <button class="secondary" onclick="applyTrim()">Apply preview trim</button>
+  <p class="status" id="trimStatus">Select a video clip to adjust its preview range.</p>
+ </div>
+
+ <div class="panel">
+  <h2>05. Editing timeline</h2>
+  <div class="timeline">
+   <div class="track">
+    <div class="track-label">VIDEO TRACK</div>
+    <div class="track-content" id="videoTrack">
+     <span class="empty">No video clips yet.</span>
+    </div>
+   </div>
+   <div class="track">
+    <div class="track-label">AUDIO TRACK</div>
+    <div class="track-content" id="audioTrack">
+     <span class="empty">No audio clips yet.</span>
+    </div>
+   </div>
+   <div class="track">
+    <div class="track-label">TEXT TRACK</div>
+    <div class="track-content" id="textTrack">
+     <span class="empty">No text overlays yet.</span>
+    </div>
+   </div>
+  </div>
+
+  <h2 style="margin-top:22px">Your imported clips</h2>
+  <div id="clipList">
+   <div class="empty">Upload a video to start editing.</div>
+  </div>
+
+  <h2 style="margin-top:22px">Export settings</h2>
+  <div class="field">
+   <label>Output resolution</label>
+   <select id="resolution">
+    <option>480p</option>
+    <option>720p</option>
+    <option>1080p</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Export format</label>
+   <select id="format">
+    <option>MP4</option>
+   </select>
+  </div>
+
+  <button class="primary" onclick="prepareExport()">Prepare Video Export</button>
+  <p class="status" id="exportStatus">Export processing is not yet connected. This page currently provides local editing previews.</p>
+ </div>
+</section>
+
+</div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Create beyond imagination.</footer>
+
+<script>
+let videos=[];
+let audios=[];
+let images=[];
+let texts=[];
+let selectedVideo=null;
+let activeUrl=null;
+
+const player=document.getElementById("player");
+
+function addFiles(input,type){
+ const files=Array.from(input.files);
+
+ files.forEach(file=>{
+  if(type==="video"&&!file.type.startsWith("video/"))return;
+  if(type==="audio"&&!file.type.startsWith("audio/"))return;
+  if(type==="image"&&!file.type.startsWith("image/"))return;
+
+  if(file.size>100*1024*1024){
+   alert(file.name+" is larger than 100 MB and was skipped.");
+   return;
+  }
+
+  const item={
+   id:Date.now()+Math.random(),
+   name:file.name,
+   file:file,
+   url:URL.createObjectURL(file)
+  };
+
+  if(type==="video")videos.push(item);
+  if(type==="audio")audios.push(item);
+  if(type==="image")images.push(item);
+ });
+
+ renderAll();
+ input.value="";
+}
+
+document.getElementById("videoFiles").addEventListener("change",e=>addFiles(e.target,"video"));
+document.getElementById("audioFiles").addEventListener("change",e=>addFiles(e.target,"audio"));
+document.getElementById("imageFiles").addEventListener("change",e=>addFiles(e.target,"image"));
+
+function selectVideo(id){
+ const item=videos.find(v=>v.id===id);
+ if(!item)return;
+
+ selectedVideo=id;
+
+ if(activeUrl)URL.revokeObjectURL(activeUrl);
+ activeUrl=item.url;
+
+ player.src=item.url;
+ player.style.display="block";
+ document.getElementById("placeholder").style.display="none";
+ player.load();
+
+ document.getElementById("trimStart").value=0;
+ document.getElementById("trimEnd").value="";
+ document.getElementById("trimStatus").textContent="Selected: "+item.name;
+}
+
+function removeVideo(id){
+ const item=videos.find(v=>v.id===id);
+ if(item)URL.revokeObjectURL(item.url);
+
+ videos=videos.filter(v=>v.id!==id);
+
+ if(selectedVideo===id){
+  selectedVideo=null;
+  player.pause();
+  player.removeAttribute("src");
+  player.style.display="none";
+  document.getElementById("placeholder").style.display="block";
+ }
+
+ renderAll();
+}
+
+function addText(){
+ const value=document.getElementById("titleText").value.trim();
+ if(!value){
+  alert("Enter some text first.");
+  return;
+ }
+
+ texts.push({
+  id:Date.now()+Math.random(),
+  value:value,
+  style:document.getElementById("textStyle").value
+ });
+
+ document.getElementById("titleText").value="";
+ renderAll();
+ updateOverlay();
+}
+
+function removeText(id){
+ texts=texts.filter(t=>t.id!==id);
+ renderAll();
+ updateOverlay();
+}
+
+function updateOverlay(){
+ const overlay=document.getElementById("overlayTitle");
+ overlay.textContent=texts.length?texts[texts.length-1].value:"";
+}
+
+function renderAll(){
+ const videoTrack=document.getElementById("videoTrack");
+ const audioTrack=document.getElementById("audioTrack");
+ const textTrack=document.getElementById("textTrack");
+ const list=document.getElementById("clipList");
+
+ videoTrack.innerHTML="";
+ audioTrack.innerHTML="";
+ textTrack.innerHTML="";
+ list.innerHTML="";
+
+ if(!videos.length){
+  videoTrack.innerHTML='<span class="empty">No video clips yet.</span>';
+  list.innerHTML='<div class="empty">Upload a video to start editing.</div>';
+ }
+
+ videos.forEach((item,index)=>{
+  const block=document.createElement("div");
+  block.className="block";
+  block.textContent=item.name;
+  block.onclick=()=>selectVideo(item.id);
+  videoTrack.appendChild(block);
+
+  const card=document.createElement("div");
+  card.className="clip";
+
+  const top=document.createElement("div");
+  top.className="clip-top";
+
+  const name=document.createElement("strong");
+  name.textContent=(index+1)+". "+item.name;
+
+  const actions=document.createElement("div");
+  actions.className="clip-actions";
+
+  const select=document.createElement("button");
+  select.className="secondary";
+  select.textContent="Select";
+  select.onclick=()=>selectVideo(item.id);
+
+  const up=document.createElement("button");
+  up.className="secondary";
+  up.textContent="↑";
+  up.onclick=()=>moveVideo(index,-1);
+
+  const down=document.createElement("button");
+  down.className="secondary";
+  down.textContent="↓";
+  down.onclick=()=>moveVideo(index,1);
+
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Remove";
+  remove.onclick=()=>removeVideo(item.id);
+
+  actions.append(select,up,down,remove);
+  top.append(name,actions);
+  card.appendChild(top);
+
+  const info=document.createElement("p");
+  info.className="note";
+  info.textContent=(item.file.size/1024/1024).toFixed(2)+" MB";
+  card.appendChild(info);
+  list.appendChild(card);
+ });
+
+ if(!audios.length){
+  audioTrack.innerHTML='<span class="empty">No audio clips yet.</span>';
+ }else{
+  audios.forEach(item=>{
+   const block=document.createElement("div");
+   block.className="block audio";
+   block.textContent=item.name;
+   audioTrack.appendChild(block);
+  });
+ }
+
+ if(!texts.length){
+  textTrack.innerHTML='<span class="empty">No text overlays yet.</span>';
+ }else{
+  texts.forEach(item=>{
+   const block=document.createElement("div");
+   block.className="block text";
+   block.textContent=item.value;
+   textTrack.appendChild(block);
+
+   const remove=document.createElement("button");
+   remove.className="danger";
+   remove.textContent="Remove: "+item.value;
+   remove.onclick=()=>removeText(item.id);
+   document.getElementById("textItems").appendChild(remove);
+  });
+ }
+
+ if(!texts.length){
+  document.getElementById("textItems").textContent="No text overlays added.";
+ }
+}
+
+function moveVideo(index,direction){
+ const target=index+direction;
+ if(target<0||target>=videos.length)return;
+
+ const temp=videos[index];
+ videos[index]=videos[target];
+ videos[target]=temp;
+ renderAll();
+}
+
+function playVideo(){
+ if(!selectedVideo){
+  alert("Select a video clip first.");
+  return;
+ }
+ player.play();
+}
+
+function pauseVideo(){
+ player.pause();
+}
+
+function resetVideo(){
+ player.currentTime=0;
+}
+
+function applyTrim(){
+ if(!selectedVideo){
+  alert("Select a video clip first.");
+  return;
+ }
+
+ const start=Number(document.getElementById("trimStart").value);
+ const end=Number(document.getElementById("trimEnd").value);
+
+ if(start<0||!Number.isFinite(start)){
+  alert("Enter a valid start time.");
+  return;
+ }
+
+ if(end&&end<=start){
+  alert("End time must be greater than start time.");
+  return;
+ }
+
+ if(end&&player.duration&&end>player.duration){
+  alert("End time exceeds the clip duration.");
+  return;
+ }
+
+ player.currentTime=start;
+ document.getElementById("trimStatus").textContent=
+  "Preview starts at "+start+" seconds"+
+  (end?" and ends at "+end+" seconds.":".");
+
+}
+
+player.addEventListener("timeupdate",()=>{
+ const end=Number(document.getElementById("trimEnd").value);
+ if(end&&player.currentTime>=end){
+  player.pause();
+  player.currentTime=Number(document.getElementById("trimStart").value)||0;
+ }
+});
+
+document.getElementById("speed").addEventListener("change",e=>{
+ player.playbackRate=Number(e.target.value);
+});
+
+document.getElementById("volume").addEventListener("input",e=>{
+ player.volume=Number(e.target.value)/100;
+});
+
+document.getElementById("filter").addEventListener("change",e=>{
+ player.style.filter=e.target.value;
+});
+
+document.getElementById("ratio").addEventListener("change",e=>{
+ const ratio=e.target.value;
+ const preview=document.getElementById("preview");
+ preview.style.aspectRatio=ratio.replace(":"," / ");
+});
+
+function prepareExport(){
+ if(!videos.length){
+  alert("Upload at least one video clip first.");
+  return;
+ }
+
+ document.getElementById("exportStatus").textContent=
+  "Export settings prepared: "+document.getElementById("resolution").value+
+  " · "+document.getElementById("format").value+
+  " · "+document.getElementById("ratio").value+
+  ". Actual video rendering and downloading will be connected later.";
+
+ alert("Your export settings are ready. Actual rendering is not yet connected.");
+}
+</script>
+</body>
+                                                        </html>
+  
