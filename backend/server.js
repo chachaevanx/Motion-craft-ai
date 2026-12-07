@@ -1,162 +1,223 @@
-require("dotenv").config();
+'use strict';
 
-const express = require("express");
-const cors = require("cors");
-const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
-const { Pool } = require("pg");
+require('dotenv').config();
+
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+
+const { pool, testDatabaseConnection } = require('./config/database');
 
 const app = express();
-
 const PORT = process.env.PORT || 10000;
-const FRONTEND_URL =
-    process.env.FRONTEND_URL ||
-    "https://chachaevanx.github.io";
 
-app.disable("x-powered-by");
+// ==========================================
+// SECURITY AND MIDDLEWARE
+// ==========================================
 
-app.use(helmet({
-    crossOriginResourcePolicy: { policy: "cross-origin" }
-}));
+app.disable('x-powered-by');
+
+app.use(helmet());
+
+const allowedOrigins = [
+  'https://chachaevx.github.io',
+  'http://localhost:3000',
+  'http://localhost:5500',
+  process.env.FRONTEND_URL
+].filter(Boolean);
 
 app.use(cors({
-    origin: [
-        FRONTEND_URL,
-        "https://chachaevanx.github.io"
-    ],
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true
-}));
-
-app.use(express.json({ limit: "2mb" }));
-
-app.use(rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 150,
-    standardHeaders: "draft-7",
-    legacyHeaders: false,
-    message: {
-        success: false,
-        message: "Too many requests. Please try again later."
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
     }
+
+    return callback(new Error('Origin not allowed by CORS'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'X-Report-Access-Token'
+  ],
+  credentials: true
 }));
 
-// DATABASE CONNECTION
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({
+  extended: true,
+  limit: '10mb'
+}));
 
-let pool = null;
+// Make the shared Neon database pool available to routes.
+app.use((req, res, next) => {
+  req.db = pool;
+  next();
+});
 
-if (process.env.DATABASE_URL) {
-    pool = new Pool({
-        connectionString: process.env.DATABASE_URL,
-        ssl: {
-            rejectUnauthorized: false
-        },
-        max: 5,
-        idleTimeoutMillis: 30000,
-        connectionTimeoutMillis: 10000
+// ==========================================
+// HEALTH CHECKS
+// ==========================================
+
+app.get('/', (req, res) => {
+  res.json({
+    service: 'MotionCraft AI API',
+    status: 'online',
+    version: '1.0.0'
+  });
+});
+
+app.get('/health', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+
+    res.json({
+      status: 'healthy',
+      database: 'connected',
+      timestamp: new Date().toISOString()
     });
+  } catch (error) {
+    console.error('Health check failed:', error.message);
 
-    pool.on("error", (error) => {
-        console.error("Unexpected database error:", error.message);
+    res.status(503).json({
+      status: 'unhealthy',
+      database: 'disconnected'
     });
+  }
+});
+
+app.get('/api/health', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+
+    res.json({
+      service: 'MotionCraft AI API',
+      status: 'online',
+      database: 'connected'
+    });
+  } catch (error) {
+    res.status(503).json({
+      service: 'MotionCraft AI API',
+      status: 'degraded',
+      database: 'disconnected'
+    });
+  }
+});
+
+// ==========================================
+// API ROUTES
+// ==========================================
+
+const routes = [
+  ['/api/auth', './routes/auth'],
+  ['/api/profile', './routes/profile'],
+  ['/api/projects', './routes/projects'],
+  ['/api/credits', './routes/credits'],
+  ['/api/referrals', './routes/referrals'],
+  ['/api/payments', './routes/payments'],
+  ['/api/admin', './routes/admin'],
+  ['/api/generation', './routes/generation'],
+  ['/api/storage', './routes/storage'],
+  ['/api/notifications', './routes/notifications'],
+  ['/api/support', './routes/support'],
+  ['/api/account', './routes/account'],
+  ['/api/gallery', './routes/gallery'],
+  ['/api/contact', './routes/contact'],
+  ['/api/characters', './routes/characters'],
+  ['/api/media', './routes/media'],
+  ['/api/exports', './routes/exports']
+];
+
+for (const [path, modulePath] of routes) {
+  try {
+    const router = require(modulePath);
+    app.use(path, router);
+    console.log(`Route loaded: ${path}`);
+  } catch (error) {
+    console.error(`Failed to load route ${path}:`, error.message);
+    throw error;
+  }
 }
 
-// HEALTH CHECK
+// ==========================================
+// UNKNOWN API ENDPOINT
+// ==========================================
 
-app.get("/", (req, res) => {
-    res.json({
-        service: "MotionCraft AI API",
-        status: "online",
-        database: pool ? "configured" : "not configured",
-        version: "1.0.0"
-    });
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'API endpoint not found'
+  });
 });
 
-// DATABASE TEST
-
-app.get("/api/health/database", async (req, res) => {
-    if (!pool) {
-        return res.status(503).json({
-            success: false,
-            message: "Database connection is not configured."
-        });
-    }
-
-    try {
-        const result = await pool.query(
-            "SELECT NOW() AS server_time"
-        );
-
-        res.json({
-            success: true,
-            database: "connected",
-            server_time: result.rows[0].server_time
-        });
-
-    } catch (error) {
-        console.error("Database test failed:", error.message);
-
-        res.status(503).json({
-            success: false,
-            message: "Database connection failed."
-        });
-    }
-});
-
-// AUTHENTICATION ROUTES
-
-app.use((req, res, next) => {
-    req.db = pool;
-    next();
-});
-
-// These routes will be added in the next setup steps.
-app.get("/api/auth/status", (req, res) => {
-    res.json({
-        success: true,
-        authentication: "not yet activated",
-        message: "Authentication routes are being configured."
-    });
-});
-
-// 404 HANDLER
+// ==========================================
+// GENERAL 404
+// ==========================================
 
 app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: "API endpoint not found."
-    });
+  res.status(404).json({
+    success: false,
+    message: 'Resource not found'
+  });
 });
 
+// ==========================================
 // ERROR HANDLER
+// ==========================================
 
 app.use((error, req, res, next) => {
-    console.error("Server error:", error.message);
+  console.error('Server error:', error);
 
-    res.status(500).json({
-        success: false,
-        message: "An unexpected server error occurred."
-    });
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  res.status(error.status || 500).json({
+    success: false,
+    message:
+      process.env.NODE_ENV === 'production'
+        ? 'An internal server error occurred'
+        : error.message
+  });
 });
 
+// ==========================================
 // START SERVER
+// ==========================================
 
-const server = app.listen(PORT, "0.0.0.0", () => {
-    console.log(`MotionCraft AI API running on port ${PORT}`);
-});
+async function startServer() {
+  try {
+    await testDatabaseConnection();
 
-async function shutdown() {
-    console.log("Shutting down MotionCraft AI API...");
+    console.log('Neon database connection successful.');
 
-    server.close(async () => {
-        if (pool) {
-            await pool.end();
-        }
-        process.exit(0);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`MotionCraft AI API running on port ${PORT}`);
+      console.log('Server status: online');
     });
+  } catch (error) {
+    console.error('Unable to start server:', error.message);
+    process.exit(1);
+  }
 }
 
-process.on("SIGTERM", shutdown);
-process.on("SIGINT", shutdown);
-          
+startServer();
+
+// ==========================================
+// GRACEFUL SHUTDOWN
+// ==========================================
+
+async function shutdown() {
+  console.log('Shutting down MotionCraft AI API...');
+
+  try {
+    await pool.end();
+    process.exit(0);
+  } catch (error) {
+    console.error('Shutdown error:', error.message);
+    process.exit(1);
+  }
+}
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
