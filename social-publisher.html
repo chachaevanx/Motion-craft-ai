@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Publisher | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07101f;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:17px 22px;background:#0b172a;border-bottom:1px solid #263955;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#a9c5ff;text-decoration:none}.container{max-width:950px;margin:auto;padding:22px}
+.hero{padding:25px;border-radius:14px;background:linear-gradient(120deg,#142b50,#30205b)}
+.panel{background:#101d32;border:1px solid #263955;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;margin:12px 0 7px;color:#c6d5ed;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #263955;background:#0b172a;color:white}
+button{padding:10px 14px;border:0;border-radius:8px;background:#2878ff;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{background:#0b172a;border:1px solid #263955;border-radius:12px;padding:18px;min-height:160px}
+.muted{color:#9baac1;font-size:13px;line-height:1.6}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.notice{padding:13px;background:#302a18;border:1px solid #806b35;border-radius:9px;color:#ffe6a6;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:24px;color:#9baac1;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.container{padding:13px}}
+</style>
+</head>
+<body>
+<header><strong>MotionCraft AI · Social Publisher</strong><a href="index.html">← Back to Studio</a></header>
+<main class="container">
+<section class="hero"><h1>Social Media Publishing Studio</h1><p>Prepare captions, hashtags, platform formats and publishing notes for your creative content.</p></section>
+
+<section class="panel">
+<h2>Prepare a social post</h2>
+<label>Post title</label><input id="title" placeholder="Your post title">
+<label>Choose platform</label>
+<select id="platform" onchange="updateFormat()"><option>TikTok</option><option>YouTube</option><option>Instagram</option><option>WhatsApp</option></select>
+<div class="grid">
+<div><label>Content format</label><select id="format"><option>Vertical 9:16</option><option>Square 1:1</option><option>Landscape 16:9</option></select></div>
+<div><label>Content type</label><select id="type"><option>Short video</option><option>Long video</option><option>Image</option><option>Story</option><option>Thumbnail</option></select></div>
+</div>
+<label>Caption</label><textarea id="caption" rows="4" placeholder="Write your post caption..."></textarea>
+<label>Hashtags</label><input id="hashtags" placeholder="#MotionCraft #CreativeVideo">
+<label>Planned publishing date</label><input id="date" type="datetime-local">
+<div class="toolbar"><button onclick="previewPost()">Preview post</button><button onclick="savePost()" class="secondary">Save post plan</button></div>
+</section>
+
+<section class="panel">
+<h2>Post preview</h2>
+<div class="preview">
+<strong id="previewTitle">Your post title</strong>
+<p id="previewCaption" class="muted">Your caption will appear here.</p>
+<p id="previewTags" style="color:#8eb6ff"></p>
+<p id="previewPlatform" class="muted">TikTok · Vertical 9:16</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>Saved post plans</h2>
+<div id="saved" class="muted">No saved posts yet.</div>
+</section>
+
+<div class="notice">This page does not publish content to social platforms or schedule automatic posts. Those features require official platform API access, user authorisation and backend integration.</div>
+</main>
+<footer>MotionCraft AI · Create once. Prepare for every platform.</footer>
+<script>
+let posts=[];
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateFormat(){
+let p=document.getElementById("platform").value;
+let format=document.getElementById("format");
+if(p==="TikTok")format.value="Vertical 9:16";
+if(p==="YouTube")format.value="Landscape 16:9";
+if(p==="Instagram")format.value="Square 1:1";
+if(p==="WhatsApp")format.value="Vertical 9:16";
+}
+function getPost(){return {title:document.getElementById("title").value,platform:document.getElementById("platform").value,format:document.getElementById("format").value,type:document.getElementById("type").value,caption:document.getElementById("caption").value,hashtags:document.getElementById("hashtags").value,date:document.getElementById("date").value}}
+function previewPost(){
+let p=getPost();
+document.getElementById("previewTitle").textContent=p.title||"Your post title";
+document.getElementById("previewCaption").textContent=p.caption||"Your caption will appear here.";
+document.getElementById("previewTags").textContent=p.hashtags;
+document.getElementById("previewPlatform").textContent=p.platform+" · "+p.format+" · "+p.type;
+}
+function savePost(){
+let p=getPost();
+if(!p.title.trim())return alert("Enter a post title.");
+posts.push(p);renderSaved();alert("Post plan saved for this session.");
+}
+function renderSaved(){
+document.getElementById("saved").innerHTML=posts.length?posts.map((p,i)=>`<div style="padding:13px;border:1px solid #263955;border-radius:9px;margin:10px 0"><strong>${esc(p.title)}</strong><p>${esc(p.platform)} · ${esc(p.format)}</p><p>${esc(p.caption)}</p><small>${esc(p.date||"No publishing date set")}</small><p><button onclick="downloadPost(${i})">Export plan</button> <button onclick="removePost(${i})" style="background:#8f303d">Remove</button></p></div>`).join(""):"No saved posts yet.";
+}
+function downloadPost(i){
+let blob=new Blob([JSON.stringify(posts[i],null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="motioncraft-social-post.json";a.click();URL.revokeObjectURL(url);
+}
+function removePost(i){posts.splice(i,1);renderSaved()}
+previewPost();
+</script>
+</body>
+</html>
