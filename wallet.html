@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Credit Wallet | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#192543;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+    --green:#35d6a0;
+    --red:#ff8888;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--blue)}
+header a{
+    color:#dce5ff;
+    text-decoration:none;
+    font-size:14px;
+}
+main{
+    max-width:1100px;
+    margin:auto;
+    padding:30px 17px 60px;
+}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:19px}
+p{color:var(--muted);line-height:1.6}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:24px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:20px;
+}
+.wallet{
+    background:linear-gradient(130deg,#163b78,#482b83);
+    border:1px solid #5266a8;
+}
+.wallet-label{color:#dce5ff;font-size:13px}
+.balance{
+    font-size:39px;
+    font-weight:bold;
+    margin:10px 0;
+}
+.balance small{font-size:15px;font-weight:normal}
+.balance-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+.balance-box{
+    background:#ffffff15;
+    padding:13px;
+    border-radius:9px;
+}
+.balance-box span{
+    display:block;
+    color:#d4ddf8;
+    font-size:12px;
+}
+.balance-box strong{
+    display:block;
+    font-size:21px;
+    margin-top:6px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:17px;
+}
+.btn{
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.secondary{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:white;
+    border-radius:8px;
+    padding:11px 15px;
+    cursor:pointer;
+}
+input,select{
+    width:100%;
+    background:#0b142a;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px;
+    outline:none;
+}
+label{
+    display:block;
+    color:#dce5ff;
+    font-size:13px;
+    margin-bottom:7px;
+}
+.field{margin:15px 0}
+.bonus{
+    background:#12372f;
+    border:1px solid #246d57;
+    color:#9af0ce;
+    border-radius:10px;
+    padding:13px;
+    font-size:13px;
+    line-height:1.6;
+}
+.preview-total{
+    background:#0b142a;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+    margin-top:15px;
+}
+.preview-total div{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:9px 0;
+    font-size:14px;
+}
+.preview-total strong{color:var(--green)}
+.package-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:10px;
+}
+.package{
+    border:1px solid var(--border);
+    background:#0c162d;
+    color:white;
+    padding:15px 8px;
+    border-radius:10px;
+    cursor:pointer;
+    text-align:center;
+}
+.package.selected{
+    border-color:var(--blue);
+    background:#1a315c;
+}
+.package strong{
+    display:block;
+    font-size:19px;
+    margin-bottom:5px;
+}
+.package span{
+    color:var(--muted);
+    font-size:12px;
+}
+.notice{
+    background:#151b36;
+    border-left:3px solid var(--purple);
+    border-radius:5px;
+    padding:13px;
+    color:#d2dcf5;
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+.table-wrap{overflow-x:auto}
+table{
+    width:100%;
+    min-width:600px;
+    border-collapse:collapse;
+    font-size:13px;
+}
+th,td{
+    text-align:left;
+    padding:13px 10px;
+    border-bottom:1px solid var(--border);
+}
+th{color:#dce5ff}
+td{color:var(--muted)}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.empty{
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+}
+.referral-code{
+    background:#0b142a;
+    padding:13px;
+    border:1px dashed #52658b;
+    border-radius:8px;
+    overflow-wrap:anywhere;
+    margin:12px 0;
+    color:#dce5ff;
+}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+@media(max-width:600px){
+    header{padding:15px}
+    main{padding:24px 13px}
+    h1{font-size:24px}
+    .balance{font-size:33px}
+    .balance-grid{grid-template-columns:1fr 1fr}
+    .top .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <div class="top">
+        <div>
+            <h1>My Credit Wallet</h1>
+            <p>Manage your credits, M-Pesa top-ups and transactions.</p>
+        </div>
+    </div>
+
+    <section class="card wallet">
+        <div class="wallet-label">Total Available Credits</div>
+        <div class="balance">
+            <span id="totalBalance">0</span>
+            <small>credits</small>
+        </div>
+
+        <div class="balance-grid">
+            <div class="balance-box">
+                <span>Purchased Credits</span>
+                <strong id="purchasedBalance">0</strong>
+            </div>
+            <div class="balance-box">
+                <span>Bonus Credits</span>
+                <strong id="bonusBalance">0</strong>
+            </div>
+        </div>
+
+        <p style="color:#dce5ff;font-size:12px;margin-top:17px">
+            Credits do not expire. Bonus credits are spent before
+            purchased credits.
+        </p>
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        Credits are platform usage units, not cash. They cannot be
+        withdrawn, transferred or exchanged for money.
+        Your M-Pesa payment will go to the platform owner's registered
+        merchant account after secure payment integration.
+    </div>
+
+    <div class="grid">
+
+        <section class="card">
+            <h2>Buy Credits</h2>
+            <p>Select a package or enter your own amount.</p>
+
+            <div class="package-grid">
+                <button class="package" onclick="selectPackage(50,this)">
+                    <strong>KSh50</strong>
+                    <span>50 credits</span>
+                </button>
+
+                <button class="package" onclick="selectPackage(100,this)">
+                    <strong>KSh100</strong>
+                    <span>100 credits</span>
+                </button>
+
+                <button class="package" onclick="selectPackage(150,this)">
+                    <strong>KSh150</strong>
+                    <span>150 credits</span>
+                </button>
+
+                <button class="package" onclick="selectPackage(200,this)">
+                    <strong>KSh200</strong>
+                    <span>220 credits</span>
+                </button>
+
+                <button class="package" onclick="selectPackage(500,this)">
+                    <strong>KSh500</strong>
+                    <span>550 credits</span>
+                </button>
+
+                <button class="package" onclick="selectPackage(1000,this)">
+                    <strong>KSh1,000</strong>
+                    <span>1,100 credits</span>
+                </button>
+
+                <button class="package" onclick="selectPackage(2000,this)">
+                    <strong>KSh2,000</strong>
+                    <span>2,200 credits</span>
+                </button>
+            </div>
+
+            <div class="field">
+                <label for="amount">Custom amount (KSh)</label>
+                <input type="number" id="amount"
+                min="1" step="1" placeholder="Enter amount"
+                oninput="calculatePurchase()">
+            </div>
+
+            <div class="preview-total">
+                <div>
+                    <span>Payment amount</span>
+                    <strong id="paymentAmount">KSh0</strong>
+                </div>
+                <div>
+                    <span>Base credits</span>
+                    <strong id="baseCredits">0</strong>
+                </div>
+                <div>
+                    <span>Bonus credits</span>
+                    <strong id="bonusCredits">0</strong>
+                </div>
+                <div>
+                    <span>Total credits after payment</span>
+                    <strong id="totalCredits">0</strong>
+                </div>
+            </div>
+
+            <div class="bonus" style="margin-top:15px">
+                Purchases of KSh200 or more receive a 10% bonus.
+                Purchases below KSh200 do not receive a purchase bonus.
+            </div>
+
+            <button class="btn" style="width:100%;margin-top:17px"
+            onclick="requestPayment()">
+                Continue to M-Pesa
+            </button>
+
+            <p style="font-size:11px">
+                Payment processing is not yet connected. This button
+                will not send an STK Push or charge your phone.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>How Your Credits Work</h2>
+
+            <p><strong>1. Signup reward</strong><br>
+            New registered users receive 10 signup credits once.</p>
+
+            <p><strong>2. Referral reward</strong><br>
+            A successful referral gives the referrer 10 credits.
+            The new user receives 5 referral credits in addition
+            to the 10 signup credits.</p>
+
+            <p><strong>3. Purchase bonus</strong><br>
+            Buy KSh200 or more and receive an additional 10% bonus.</p>
+
+            <p><strong>4. Spending order</strong><br>
+            Bonus credits are used first, followed by purchased credits.</p>
+
+            <p><strong>5. Failed generation</strong><br>
+            Credits deducted for a failed generation job are intended
+            to be refunded automatically after backend verification.</p>
+
+            <p><strong>6. Regeneration</strong><br>
+            Regenerating a creation costs 50% of its original applicable
+            price under the approved pricing policy.</p>
+        </section>
+
+    </div>
+
+    <section class="card">
+        <h2>My Referral Rewards</h2>
+        <p>
+            Invite new users to MotionCraft AI. Successful referrals
+            earn credits after the referral is verified.
+        </p>
+
+        <div class="referral-code" id="referralCode">
+            Referral code will appear after account registration.
+        </div>
+
+        <button class="secondary" onclick="copyReferral()">
+            Copy Referral Code
+        </button>
+
+        <p style="font-size:12px">
+            Referral tracking, fraud prevention and reward distribution
+            will be handled by the backend.
+        </p>
+    </section>
+
+    <section class="card">
+        <div class="top">
+            <div>
+                <h2>Transaction History</h2>
+                <p>Your purchases, bonuses, deductions and refunds.</p>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction</th>
+                        <th>Reference</th>
+                        <th>Credits</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionBody">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No transactions available yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="notice">
+        <strong>Payment security:</strong>
+        A successful payment must be confirmed by the payment provider's
+        verified callback before credits are added. A screenshot or
+        unverified payment message is not sufficient confirmation.
+    </div>
+
+</main>
+
+<footer>
+    MotionCraft AI · Secure payments. Transparent credits.
+</footer>
+
+<script>
+/*
+ FRONTEND DEMO ONLY.
+
+ This page does not connect to M-Pesa, a payment API,
+ a real user account or the Neon database.
+
+ Never add Daraja consumer secrets, passkeys, database
+ passwords or private API keys to this public frontend.
+*/
+
+let selectedAmount = 0;
+
+/*
+ Approved purchase bonus:
+  KSh200  = 20 bonus credits
+  KSh500  = 50 bonus credits
+  KSh1000 = 100 bonus credits
+  KSh2000 = 200 bonus credits
+
+  General rule: 10% bonus for purchases >= KSh200.
+*/
+
+function calculatePurchase(){
+    const amount = Number(
+        document.getElementById("amount").value
+    );
+
+    const validAmount =
+        Number.isFinite(amount) &&
+        Number.isInteger(amount) &&
+        amount > 0;
+
+    const base = validAmount ? amount : 0;
+    const bonus = base >= 200 ? Math.floor(base * 0.10) : 0;
+    const total = base + bonus;
+
+    document.getElementById("paymentAmount").textContent =
+        "KSh" + base.toLocaleString("en-KE");
+
+    document.getElementById("baseCredits").textContent =
+        base.toLocaleString("en-KE");
+
+    document.getElementById("bonusCredits").textContent =
+        bonus.toLocaleString("en-KE");
+
+    document.getElementById("totalCredits").textContent =
+        total.toLocaleString("en-KE");
+
+    selectedAmount = validAmount ? base : 0;
+
+    document.querySelectorAll(".package").forEach(btn=>{
+        btn.classList.remove("selected");
+    });
+}
+
+function selectPackage(amount,button){
+    document.getElementById("amount").value = amount;
+
+    document.querySelectorAll(".package").forEach(btn=>{
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    calculatePurchase();
+}
+
+function requestPayment(){
+    if(selectedAmount <= 0){
+        alert("Please enter a valid whole-number amount.");
+        return;
+    }
+
+    const bonus = selectedAmount >= 200
+        ? Math.floor(selectedAmount * 0.10)
+        : 0;
+
+    const total = selectedAmount + bonus;
+
+    alert(
+        "Payment integration is not active yet.\n\n" +
+        "Amount: KSh" + selectedAmount + "\n" +
+        "Base credits: " + selectedAmount + "\n" +
+        "Bonus credits: " + bonus + "\n" +
+        "Total after verified payment: " + total +
+        " credits.\n\n" +
+        "No payment has been initiated."
+    );
+}
+
+function copyReferral(){
+    const code = document.getElementById("referralCode").textContent;
+
+    if(code.includes("will appear")){
+        alert("Your referral code will be provided after account registration.");
+        return;
+    }
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code)
+            .then(()=>alert("Referral code copied."))
+            .catch(()=>alert("Unable to copy referral code."));
+    }else{
+        alert("Copy is not supported in this browser.");
+    }
+}
+
+calculatePurchase();
+</script>
+
+</body>
+</html>
