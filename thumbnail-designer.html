@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thumbnail Designer | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#172741;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+  padding:27px;
+  border-radius:17px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:22px;
+}
+.hero h1{margin-top:0}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  margin-bottom:20px;
+}
+.panel h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  background:#0b172a;
+  border:1px solid var(--border);
+  color:white;
+  font:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0;
+}
+.toolbar button{flex:1}
+.editor-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);
+  gap:18px;
+}
+.canvas-wrap{
+  background:#050b16;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:260px;
+}
+canvas{
+  width:100%;
+  max-width:650px;
+  height:auto;
+  border-radius:5px;
+  background:#172741;
+}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  padding:25px;
+  text-align:center;
+  color:#8292aa;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:750px){
+  .editor-layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .container{padding:13px}
+  .hero{padding:20px}
+  .row{grid-template-columns:1fr}
+  header{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Thumbnail & Cover Art Studio</h1>
+  <p>
+    Design attractive video thumbnails, promotional posters and
+    social-media cover images for your creative projects.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Design settings</h2>
+
+  <div class="row">
+    <div>
+      <label for="format">Design format</label>
+      <select id="format">
+        <option value="1280,720">YouTube thumbnail · 16:9</option>
+        <option value="1080,1920">TikTok / Reels cover · 9:16</option>
+        <option value="1080,1080">Square social post · 1:1</option>
+        <option value="1200,630">Social sharing image</option>
+        <option value="1080,1350">Instagram portrait · 4:5</option>
+      </select>
+    </div>
+    <div>
+      <label for="template">Design template</label>
+      <select id="template">
+        <option value="gradient">Modern gradient</option>
+        <option value="dark">Dark cinematic</option>
+        <option value="bright">Bright and bold</option>
+        <option value="minimal">Minimal clean</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="headline">Main headline</label>
+  <input id="headline" maxlength="70" placeholder="Enter your thumbnail headline">
+
+  <label for="subtitle">Supporting text</label>
+  <input id="subtitle" maxlength="100" placeholder="Add a short description">
+
+  <label for="imageUpload">Upload your own image</label>
+  <input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp">
+
+  <div class="row">
+    <div>
+      <label for="headlineColor">Headline colour</label>
+      <input type="color" id="headlineColor" value="#ffffff">
+    </div>
+    <div>
+      <label for="backgroundColor">Background colour</label>
+      <input type="color" id="backgroundColor" value="#172b50">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="headlineSize">Headline size</label>
+      <select id="headlineSize">
+        <option value="large">Large</option>
+        <option value="medium">Medium</option>
+        <option value="small">Small</option>
+      </select>
+    </div>
+    <div>
+      <label for="alignment">Text alignment</label>
+      <select id="alignment">
+        <option value="center">Centre</option>
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="watermark">Watermark</label>
+  <select id="watermark">
+    <option value="yes">Show MotionCraft AI watermark</option>
+    <option value="no">Hide watermark</option>
+  </select>
+</section>
+
+<section class="panel">
+  <h2>Live design preview</h2>
+
+  <div class="editor-layout">
+    <div class="canvas-wrap">
+      <canvas id="designCanvas" width="1280" height="720"></canvas>
+    </div>
+
+    <div>
+      <h3 style="font-size:15px">Design controls</h3>
+      <p style="color:var(--muted);font-size:13px;line-height:1.6">
+        Changes appear in the preview. Try different layouts,
+        text colours and background images.
+      </p>
+
+      <div class="toolbar">
+        <button onclick="renderDesign()">Update preview</button>
+        <button class="secondary" onclick="resetDesign()">Reset design</button>
+        <button onclick="downloadDesign()">Export PNG</button>
+      </div>
+
+      <div class="notice">
+        PNG export creates the current canvas design. AI-generated
+        artwork, background removal and advanced text effects are
+        not connected yet.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Design guidance</h2>
+  <p style="color:var(--muted);line-height:1.7">
+    Use clear headlines, strong contrast and images relevant to your
+    video. Keep important text away from edges so it remains visible
+    on different devices and social-media layouts.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="poster-designer.html">Poster Designer</a>
+    <a href="video-editor.html">Video Editor</a>
+    <a href="visual-library.html">Visual Library</a>
+    <a href="my-videos.html">My Videos</a>
+    <a href="downloads.html">Download Centre</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Give every creation a great first impression.
+</footer>
+
+<script>
+const canvas=document.getElementById("designCanvas");
+const ctx=canvas.getContext("2d");
+
+let uploadedImage=null;
+let imageObjectURL=null;
+
+const controls=[
+  "format","template","headline","subtitle",
+  "headlineColor","backgroundColor","headlineSize",
+  "alignment","watermark"
+];
+
+controls.forEach(id=>{
+  document.getElementById(id).addEventListener("input",renderDesign);
+  document.getElementById(id).addEventListener("change",renderDesign);
+});
+
+document.getElementById("imageUpload").addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select a supported image.");
+    return;
+  }
+
+  if(imageObjectURL)URL.revokeObjectURL(imageObjectURL);
+  imageObjectURL=URL.createObjectURL(file);
+
+  uploadedImage=new Image();
+  uploadedImage.onload=renderDesign;
+  uploadedImage.src=imageObjectURL;
+});
+
+function roundedRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+}
+
+function wrapText(text,maxWidth,font){
+  ctx.font=font;
+  const words=text.split(/\s+/);
+  const lines=[];
+  let line="";
+
+  words.forEach(word=>{
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      lines.push(line);
+      line=word;
+    }else{
+      line=test;
+    }
+  });
+
+  if(line)lines.push(line);
+  return lines;
+}
+
+function renderDesign(){
+  const dimensions=document.getElementById("format").value.split(",").map(Number);
+  const [width,height]=dimensions;
+
+  canvas.width=width;
+  canvas.height=height;
+
+  const template=document.getElementById("template").value;
+  const bg=document.getElementById("backgroundColor").value;
+
+  if(template==="gradient"){
+    const gradient=ctx.createLinearGradient(0,0,width,height);
+    gradient.addColorStop(0,"#102b55");
+    gradient.addColorStop(1,"#572b86");
+    ctx.fillStyle=gradient;
+  }else if(template==="dark"){
+    ctx.fillStyle="#101522";
+  }else if(template==="bright"){
+    ctx.fillStyle="#d94c24";
+  }else{
+    ctx.fillStyle=bg;
+  }
+
+  ctx.fillRect(0,0,width,height);
+
+  if(uploadedImage&&uploadedImage.complete){
+    const scale=Math.max(width/uploadedImage.width,height/uploadedImage.height);
+    const w=uploadedImage.width*scale;
+    const h=uploadedImage.height*scale;
+    ctx.save();
+    ctx.globalAlpha=.48;
+    ctx.drawImage(uploadedImage,(width-w)/2,(height-h)/2,w,h);
+    ctx.restore();
+  }
+
+  if(template==="minimal"){
+    ctx.fillStyle="rgba(0,0,0,.35)";
+    ctx.fillRect(0,height*.58,width,height*.42);
+  }else{
+    ctx.fillStyle="rgba(0,0,0,.40)";
+    ctx.fillRect(0,height*.35,width,height*.65);
+  }
+
+  const headline=document.getElementById("headline").value||"YOUR VIDEO TITLE";
+  const subtitle=document.getElementById("subtitle").value;
+
+  const sizeOption=document.getElementById("headlineSize").value;
+  const headlineSize=sizeOption==="large"?width*.075:
+    sizeOption==="medium"?width*.055:width*.04;
+
+  const alignment=document.getElementById("alignment").value;
+  const textX=alignment==="left"?width*.08:
+    alignment==="right"?width*.92:width/2;
+
+  ctx.textAlign=alignment;
+  ctx.textBaseline="middle";
+  ctx.fillStyle=document.getElementById("headlineColor").value;
+  ctx.font=`900 ${headlineSize}px Arial`;
+
+  const lines=wrapText(headline,width*.84,`900 ${headlineSize}px Arial`);
+  const lineHeight=headlineSize*1.12;
+  const totalHeight=lines.length*lineHeight;
+  let y=height*.65-totalHeight/2;
+
+  lines.forEach(line=>{
+    ctx.shadowColor="rgba(0,0,0,.8)";
+    ctx.shadowBlur=12;
+    ctx.fillText(line,textX,y,width*.84);
+    y+=lineHeight;
+  });
+
+  ctx.shadowBlur=0;
+
+  if(subtitle){
+    ctx.fillStyle="#ffffff";
+    ctx.font=`500 ${width*.026}px Arial`;
+    ctx.fillText(subtitle,textX,Math.min(height*.88,y+15),width*.84);
+  }
+
+  if(document.getElementById("watermark").value==="yes"){
+    ctx.font=`bold ${Math.max(15,width*.018)}px Arial`;
+    ctx.textAlign="right";
+    ctx.fillStyle="rgba(255,255,255,.75)";
+    ctx.fillText("MotionCraft AI",width-25,height-25);
+  }
+}
+
+function resetDesign(){
+  document.getElementById("headline").value="";
+  document.getElementById("subtitle").value="";
+  document.getElementById("headlineColor").value="#ffffff";
+  document.getElementById("backgroundColor").value="#172b50";
+  document.getElementById("template").value="gradient";
+  document.getElementById("headlineSize").value="large";
+  document.getElementById("alignment").value="center";
+  document.getElementById("watermark").value="yes";
+
+  if(imageObjectURL)URL.revokeObjectURL(imageObjectURL);
+  imageObjectURL=null;
+  uploadedImage=null;
+  document.getElementById("imageUpload").value="";
+
+  renderDesign();
+}
+
+function downloadDesign(){
+  renderDesign();
+
+  canvas.toBlob(blob=>{
+    if(!blob){
+      alert("Could not export this design.");
+      return;
+    }
+
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="motioncraft-thumbnail.png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },"image/png");
+}
+
+renderDesign();
+</script>
+
+</body>
+</html>
