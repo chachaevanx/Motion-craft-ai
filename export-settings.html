@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export Settings | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07101f;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:17px 22px;background:#0b172a;border-bottom:1px solid #263955;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#a9c5ff;text-decoration:none}.container{max-width:950px;margin:auto;padding:22px}
+.hero{padding:25px;border-radius:14px;background:linear-gradient(120deg,#142b50,#30205b)}
+.panel{background:#101d32;border:1px solid #263955;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;margin:12px 0 7px;color:#c6d5ed;font-size:13px}
+input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #263955;background:#0b172a;color:white}
+button{padding:11px 15px;border:0;border-radius:8px;background:#2878ff;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{padding:17px;background:#0b172a;border:1px solid #263955;border-radius:10px;line-height:1.8}
+.muted{color:#9baac1;font-size:13px;line-height:1.6}
+.notice{padding:13px;background:#302a18;border:1px solid #806b35;border-radius:9px;color:#ffe6a6;font-size:13px}
+footer{text-align:center;padding:24px;color:#9baac1;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.container{padding:13px}}
+</style>
+</head>
+<body>
+<header><strong>MotionCraft AI · Export Settings</strong><a href="index.html">← Back to Studio</a></header>
+<main class="container">
+<section class="hero"><h1>Export & Delivery Settings</h1><p>Configure the preferred format, resolution, dimensions and delivery options for your finished creative work.</p></section>
+
+<section class="panel">
+<h2>Export configuration</h2>
+<label>Project name</label><input id="project" placeholder="Enter project name">
+<label>Media type</label>
+<select id="media" onchange="updateOptions()"><option>Video</option><option>Image</option><option>Audio</option><option>Subtitles</option></select>
+<div class="grid">
+<div><label>File format</label><select id="format"></select></div>
+<div><label>Quality / resolution</label><select id="quality"></select></div>
+<div><label>Aspect ratio</label><select id="ratio"><option>9:16 Portrait</option><option>1:1 Square</option><option>16:9 Landscape</option><option>4:5 Portrait</option><option>Original dimensions</option></select></div>
+<div><label>Frame rate (video)</label><select id="fps"><option>24 FPS</option><option>25 FPS</option><option>30 FPS</option><option>60 FPS</option><option>Not applicable</option></select></div>
+</div>
+<label>Watermark</label><select id="watermark"><option>Show MotionCraft AI watermark</option><option>No watermark (if permitted by plan)</option></select>
+<label>Filename</label><input id="filename" placeholder="my-motioncraft-creation">
+<button onclick="generateSummary()">Prepare export settings</button>
+</section>
+
+<section class="panel">
+<h2>Export summary</h2>
+<div class="preview" id="summary">Your export configuration will appear here.</div>
+<button onclick="downloadSettings()">Download settings JSON</button>
+<p id="message" class="muted"></p>
+</section>
+
+<div class="notice">This page prepares an export specification only. It does not render media, change actual resolution or remove provider watermarks. Available export options depend on the connected generation and rendering services.</div>
+</main>
+<footer>MotionCraft AI · Deliver your creation in the right format.</footer>
+<script>
+let currentSettings=null;
+const options={
+Video:{formats:["MP4","MOV","WebM"],qualities:["480p","720p","1080p"],ratio:true,fps:true},
+Image:{formats:["PNG","JPG","WebP"],qualities:["Standard","High resolution"],ratio:true,fps:false},
+Audio:{formats:["MP3","WAV","M4A"],qualities:["Standard","High quality"],ratio:false,fps:false},
+Subtitles:{formats:["SRT","VTT","TXT"],qualities:["Text"],ratio:false,fps:false}
+};
+function updateOptions(){
+let type=document.getElementById("media").value,o=options[type];
+document.getElementById("format").innerHTML=o.formats.map(x=>`<option>${x}</option>`).join("");
+document.getElementById("quality").innerHTML=o.qualities.map(x=>`<option>${x}</option>`).join("");
+document.getElementById("ratio").disabled=!o.ratio;
+document.getElementById("fps").disabled=!o.fps;
+}
+function generateSummary(){
+let name=document.getElementById("project").value.trim();
+if(!name)return alert("Enter a project name.");
+currentSettings={
+project:name,mediaType:document.getElementById("media").value,
+format:document.getElementById("format").value,
+quality:document.getElementById("quality").value,
+aspectRatio:document.getElementById("ratio").value,
+frameRate:document.getElementById("fps").value,
+watermark:document.getElementById("watermark").value,
+filename:document.getElementById("filename").value.trim()||"motioncraft-export",
+preparedAt:new Date().toISOString()
+};
+document.getElementById("summary").innerHTML=Object.entries(currentSettings).map(([k,v])=>`<strong>${k}:</strong> ${String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}<br>`).join("");
+document.getElementById("message").textContent="Export settings prepared.";
+}
+function downloadSettings(){
+if(!currentSettings)return alert("Prepare your export settings first.");
+let blob=new Blob([JSON.stringify(currentSettings,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="motioncraft-export-settings.json";a.click();URL.revokeObjectURL(url);
+}
+updateOptions();
+</script>
+</body>
+</html>
