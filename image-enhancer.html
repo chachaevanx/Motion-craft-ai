@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Enhancer | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:17px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{
+  padding:26px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+button{
+  padding:11px 15px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.preview-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.preview{
+  background:#050b16;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:12px;
+  min-height:220px;
+}
+.preview h3{font-size:14px;margin-top:0}
+.preview img{
+  display:block;
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  border-radius:7px;
+}
+.placeholder{
+  min-height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  text-align:center;
+}
+.toolbar{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.toolbar button{flex:1}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.stat{
+  background:var(--panel2);
+  border-radius:10px;
+  padding:13px;
+}
+.stat strong{display:block;font-size:19px;margin-bottom:5px}
+.stat span{color:var(--muted);font-size:12px}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+.status{color:#b6c9e8;font-size:13px;margin-top:12px}
+footer{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .row,.preview-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>AI Image Enhancer & Upscaler</h1>
+  <p>
+    Prepare your photographs and artwork for clearer presentation.
+    Configure output dimensions, enhancement preferences and image quality.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>1. Upload your image</h2>
+
+  <label for="imageUpload">Choose an image</label>
+  <input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp">
+
+  <div class="stats" style="margin-top:15px">
+    <div class="stat">
+      <strong id="originalDimensions">—</strong>
+      <span>Original dimensions</span>
+    </div>
+    <div class="stat">
+      <strong id="originalSize">—</strong>
+      <span>Original file size</span>
+    </div>
+    <div class="stat">
+      <strong id="estimatedDimensions">—</strong>
+      <span>Target dimensions</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>2. Enhancement settings</h2>
+
+  <div class="row">
+    <div>
+      <label for="scale">Upscaling factor</label>
+      <select id="scale">
+        <option value="1">Original size</option>
+        <option value="2">2× enlargement</option>
+        <option value="4">4× enlargement</option>
+      </select>
+    </div>
+    <div>
+      <label for="preset">Enhancement preset</label>
+      <select id="preset">
+        <option value="natural">Natural</option>
+        <option value="sharp">Sharpened</option>
+        <option value="soft">Soft and smooth</option>
+        <option value="vivid">Vivid colours</option>
+        <option value="grayscale">Black and white</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="format">Export format</label>
+      <select id="format">
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+    </div>
+    <div>
+      <label for="quality">Export quality</label>
+      <select id="quality">
+        <option value="1">High</option>
+        <option value="0.85">Medium</option>
+        <option value="0.65">Standard</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="brightness">Brightness: <span id="brightnessValue">100%</span></label>
+  <input type="range" id="brightness" min="50" max="150" value="100">
+
+  <label for="contrast">Contrast: <span id="contrastValue">100%</span></label>
+  <input type="range" id="contrast" min="50" max="150" value="100">
+
+  <label for="saturation">Colour saturation: <span id="saturationValue">100%</span></label>
+  <input type="range" id="saturation" min="0" max="200" value="100">
+</section>
+
+<section class="panel">
+  <h2>3. Image comparison</h2>
+
+  <div class="preview-grid">
+    <div class="preview">
+      <h3>Original image</h3>
+      <div class="placeholder" id="originalPlaceholder">Upload an image to begin</div>
+      <img id="originalPreview" alt="Original image" hidden>
+    </div>
+
+    <div class="preview">
+      <h3>Enhanced preview</h3>
+      <div class="placeholder" id="resultPlaceholder">Your preview will appear here</div>
+      <img id="resultPreview" alt="Enhanced image preview" hidden>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button onclick="updatePreview()">Update preview</button>
+    <button class="secondary" onclick="resetSettings()">Reset settings</button>
+    <button onclick="downloadImage()">Export enhanced image</button>
+  </div>
+
+  <p class="status" id="status">No image selected.</p>
+</section>
+
+<section class="panel">
+  <h2>4. Image enhancement capabilities</h2>
+  <ul style="color:var(--muted);line-height:1.9">
+    <li>Image enlargement and resizing</li>
+    <li>Brightness and contrast adjustments</li>
+    <li>Colour enhancement</li>
+    <li>Sharpening and noise reduction</li>
+    <li>Portrait and product photo enhancement</li>
+    <li>AI-assisted restoration of old photographs</li>
+    <li>High-resolution image preparation</li>
+  </ul>
+</section>
+
+<div class="notice">
+  <strong>Current limitation:</strong> This frontend provides browser-based
+  resizing and basic visual adjustments. It does not yet use AI to recover
+  missing details, remove noise intelligently or restore damaged photographs.
+  Upscaling a file does not automatically create genuine new image detail.
+</div>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="photo-editor.html">AI Photo Editor</a>
+    <a href="image-generator.html">Image Generator</a>
+    <a href="background-studio.html">Background Studio</a>
+    <a href="visual-library.html">Visual Library</a>
+    <a href="my-media.html">My Media</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Improve your visuals.
+</footer>
+
+<script>
+let sourceImage=null;
+let sourceURL=null;
+let sourceFile=null;
+
+const upload=document.getElementById("imageUpload");
+const originalPreview=document.getElementById("originalPreview");
+const resultPreview=document.getElementById("resultPreview");
+
+upload.addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select a supported image.");
+    this.value="";
+    return;
+  }
+
+  if(sourceURL)URL.revokeObjectURL(sourceURL);
+
+  sourceURL=URL.createObjectURL(file);
+  sourceFile=file;
+  sourceImage=new Image();
+
+  sourceImage.onload=function(){
+    originalPreview.src=sourceURL;
+    originalPreview.hidden=false;
+    document.getElementById("originalPlaceholder").hidden=true;
+
+    document.getElementById("originalDimensions").textContent=
+      sourceImage.naturalWidth+" × "+sourceImage.naturalHeight;
+
+    document.getElementById("originalSize").textContent=
+      (file.size/1024).toFixed(1)+" KB";
+
+    updateTargetDimensions();
+    updatePreview();
+  };
+
+  sourceImage.onerror=function(){
+    alert("Could not load this image.");
+  };
+
+  sourceImage.src=sourceURL;
+});
+
+const controls=["scale","preset","brightness","contrast","saturation"];
+
+controls.forEach(id=>{
+  document.getElementById(id).addEventListener("input",()=>{
+    updateLabels();
+    updateTargetDimensions();
+    updatePreview();
+  });
+});
+
+function updateLabels(){
+  ["brightness","contrast","saturation"].forEach(id=>{
+    document.getElementById(id+"Value").textContent=
+      document.getElementById(id).value+"%";
+  });
+}
+
+function updateTargetDimensions(){
+  if(!sourceImage)return;
+
+  const factor=Number(document.getElementById("scale").value);
+  const width=sourceImage.naturalWidth*factor;
+  const height=sourceImage.naturalHeight*factor;
+
+  document.getElementById("estimatedDimensions").textContent=
+    width+" × "+height;
+}
+
+function getFilter(){
+  const brightness=document.getElementById("brightness").value;
+  const contrast=document.getElementById("contrast").value;
+  const saturation=document.getElementById("saturation").value;
+  const preset=document.getElementById("preset").value;
+
+  let extra="";
+
+  if(preset==="soft")extra=" blur(0.5px)";
+  if(preset==="vivid")extra=" saturate(135%)";
+  if(preset==="grayscale")extra=" grayscale(100%)";
+
+  return `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)${extra}`;
+}
+
+function renderCanvas(){
+  if(!sourceImage)return null;
+
+  const factor=Number(document.getElementById("scale").value);
+  const canvas=document.createElement("canvas");
+
+  canvas.width=sourceImage.naturalWidth*factor;
+  canvas.height=sourceImage.naturalHeight*factor;
+
+  const ctx=canvas.getContext("2d");
+  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingQuality="high";
+  ctx.filter=getFilter();
+  ctx.drawImage(sourceImage,0,0,canvas.width,canvas.height);
+  ctx.filter="none";
+
+  if(document.getElementById("preset").value==="sharp"){
+    const copy=document.createElement("canvas");
+    copy.width=canvas.width;
+    copy.height=canvas.height;
+    const copyCtx=copy.getContext("2d");
+    copyCtx.drawImage(canvas,0,0);
+
+    ctx.globalAlpha=.22;
+    ctx.globalCompositeOperation="overlay";
+    ctx.drawImage(copy,0,0);
+    ctx.globalCompositeOperation="source-over";
+    ctx.globalAlpha=1;
+  }
+
+  return canvas;
+}
+
+function updatePreview(){
+  if(!sourceImage){
+    document.getElementById("status").textContent="Upload an image first.";
+    return;
+  }
+
+  const canvas=renderCanvas();
+  resultPreview.src=canvas.toDataURL("image/png");
+  resultPreview.hidden=false;
+  document.getElementById("resultPlaceholder").hidden=true;
+
+  document.getElementById("status").textContent=
+    "Preview updated. This uses browser-based image processing.";
+}
+
+function downloadImage(){
+  if(!sourceImage){
+    alert("Upload an image first.");
+    return;
+  }
+
+  const canvas=renderCanvas();
+  const format=document.getElementById("format").value;
+  const quality=Number(document.getElementById("quality").value);
+
+  canvas.toBlob(blob=>{
+    if(!blob){
+      alert("Image export failed.");
+      return;
+    }
+
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+
+    const extension=format==="image/jpeg"?"jpg":
+      format==="image/webp"?"webp":"png";
+
+    link.href=url;
+    link.download="motioncraft-enhanced-image."+extension;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    document.getElementById("status").textContent="Image exported successfully.";
+  },format,quality);
+}
+
+function resetSettings(){
+  document.getElementById("scale").value="1";
+  document.getElementById("preset").value="natural";
+  document.getElementById("brightness").value="100";
+  document.getElementById("contrast").value="100";
+  document.getElementById("saturation").value="100";
+
+  updateLabels();
+  updateTargetDimensions();
+  updatePreview();
+}
+
+updateLabels();
+</script>
+
+</body>
+    </html>
+                                                                              
