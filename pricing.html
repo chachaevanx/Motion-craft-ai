@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d24">
+<title>Pricing and Credits | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d24;
+    --panel:#111a38;
+    --blue:#3978ff;
+    --violet:#9257ff;
+    --text:#f4f6ff;
+    --muted:#aab4d0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+header{
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    border-bottom:1px solid #26345e;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#927cff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{
+    color:#cbd7ff;
+    text-decoration:none;
+    font-size:14px;
+}
+nav a:hover{color:white}
+.hero{
+    text-align:center;
+    padding:65px 20px;
+    background:radial-gradient(circle at top,#263c80,#080d24 72%);
+}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 10px}
+.hero h1 span{color:#9b7cff}
+.hero p{max-width:700px;margin:auto;color:#d0d8f4}
+.container{width:min(1100px,92%);margin:auto;padding:35px 0}
+.section{margin-bottom:35px}
+.section h2{color:#a99aff;margin-bottom:8px}
+.section-intro{color:var(--muted);margin-top:0}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:17px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid #2a3967;
+    border-radius:15px;
+    padding:22px;
+}
+.card h3{margin-top:0;color:#d9d4ff}
+.price{
+    font-size:30px;
+    font-weight:bold;
+    color:#8faaff;
+}
+.price small{font-size:13px;color:var(--muted)}
+ul{padding-left:20px;color:var(--muted)}
+li{margin-bottom:7px}
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--panel);
+    border-radius:12px;
+    overflow:hidden;
+}
+th,td{
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid #29365c;
+}
+th{background:#1b2a54;color:#dcd8ff}
+td{color:#c5cee8}
+.note{
+    padding:18px;
+    background:#172449;
+    border-left:4px solid var(--blue);
+    border-radius:8px;
+    color:#d4defb;
+    margin-top:15px;
+}
+.button{
+    display:inline-block;
+    background:linear-gradient(110deg,var(--blue),var(--violet));
+    color:white;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:9px;
+    font-weight:bold;
+    margin-top:12px;
+}
+.center{text-align:center}
+footer{
+    text-align:center;
+    padding:25px;
+    border-top:1px solid #26345e;
+    color:#8795b9;
+    font-size:13px;
+}
+footer a{color:#a9baff;text-decoration:none}
+@media(max-width:600px){
+    header{align-items:flex-start}
+    nav{gap:10px}
+    th,td{padding:10px 7px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="my-projects.html">My Projects</a>
+        <a href="help-centre.html">Help</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Simple, Clear <span>Pricing</span></h1>
+    <p>
+        Understand the credit cost before creating.
+        Choose your creative tool, duration and quality.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="section">
+        <h2>How Credits Work</h2>
+        <div class="card">
+            <div class="price">1 Credit = KSh1</div>
+            <p class="section-intro">
+                Credits are MotionCraft AI's internal platform
+                units used to pay for supported creative services.
+            </p>
+            <ul>
+                <li>Purchase credits through the platform's M-Pesa payment process.</li>
+                <li>Credits are added after payment is verified.</li>
+                <li>Credits do not expire under the approved policy.</li>
+                <li>Credits cannot be transferred or withdrawn as cash.</li>
+                <li>Failed generation jobs receive applicable credit refunds.</li>
+            </ul>
+            <a class="button" href="wallet.html">Visit Credit Wallet</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Standard AI Video</h2>
+        <p class="section-intro">Base prices before quality upgrades.</p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>15 Seconds</h3>
+                <div class="price">50 <small>credits</small></div>
+            </div>
+            <div class="card">
+                <h3>25 Seconds</h3>
+                <div class="price">70 <small>credits</small></div>
+            </div>
+            <div class="card">
+                <h3>30 Seconds</h3>
+                <div class="price">100 <small>credits</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Multi-Character Videos</h2>
+        <p class="section-intro">
+            The first two characters are included. Additional
+            characters increase the base video price.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>15 Seconds</h3>
+                <div class="price">70 <small>credits</small></div>
+            </div>
+            <div class="card">
+                <h3>25 Seconds</h3>
+                <div class="price">100 <small>credits</small></div>
+            </div>
+            <div class="card">
+                <h3>30 Seconds</h3>
+                <div class="price">120 <small>credits</small></div>
+            </div>
+        </div>
+
+        <div class="note">
+            Each additional character beyond the first two adds
+            9.5% of the base video price. The quality surcharge
+            is calculated separately. The final price is rounded
+            to the nearest 10 credits, with halfway values rounded up.
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Story Animation</h2>
+        <div class="card">
+            <div class="price">60 <small>credits per scene</small></div>
+            <p>Each scene can be up to 20 seconds.</p>
+            <table>
+                <tr><th>Scenes</th><th>Base price</th></tr>
+                <tr><td>1 scene</td><td>60 credits</td></tr>
+                <tr><td>2 scenes</td><td>120 credits</td></tr>
+                <tr><td>3 scenes</td><td>180 credits</td></tr>
+                <tr><td>5 scenes</td><td>300 credits</td></tr>
+                <tr><td>10 scenes</td><td>600 credits</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Video Quality Upgrades</h2>
+        <p class="section-intro">
+            These surcharges apply to standard videos,
+            multi-character videos and story animation.
+        </p>
+
+        <table>
+            <tr>
+                <th>Quality</th>
+                <th>Additional cost</th>
+            </tr>
+            <tr>
+                <td>480p</td>
+                <td>No extra charge</td>
+            </tr>
+            <tr>
+                <td>720p</td>
+                <td>20% of base price</td>
+            </tr>
+            <tr>
+                <td>1080p</td>
+                <td>40% of base price</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            Example: A standard 15-second video costs 50 credits
+            at 480p, 60 credits at 720p and 70 credits at 1080p.
+            Actual availability depends on the connected generation provider.
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Other Creative Services</h2>
+
+        <table>
+            <tr><th>Service</th><th>Price</th></tr>
+            <tr><td>AI Photo Editing</td><td>15 credits/image</td></tr>
+            <tr><td>AI Image Generation</td><td>20 credits/image</td></tr>
+            <tr><td>Background Removal</td><td>10 credits/image</td></tr>
+            <tr><td>Photo to Cartoon</td><td>20 credits/image</td></tr>
+            <tr><td>AI Talking Photos</td><td>40 credits/30 seconds</td></tr>
+            <tr><td>AI Voice Narration</td><td>20 credits/minute</td></tr>
+            <tr><td>Storyboard Creation</td><td>30 credits/project</td></tr>
+            <tr><td>Video Subtitles</td><td>15 credits/minute</td></tr>
+            <tr><td>Poster Design</td><td>25 credits/poster</td></tr>
+        </table>
+    </section>
+
+    <section class="section">
+        <h2>Regeneration Pricing</h2>
+        <div class="card">
+            <div class="price">50% <small>of original price</small></div>
+            <p>
+                Regenerating a previously generated creation costs
+                50% of its original applicable generation price.
+                The original quality and character surcharges are
+                included in the calculation.
+            </p>
+            <p>
+                Story animation scene regeneration costs 30 credits
+                per scene.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Credit Purchase Bonuses</h2>
+        <p class="section-intro">
+            Purchases of KSh200 or more receive a 10% bonus.
+        </p>
+
+        <table>
+            <tr>
+                <th>Payment</th>
+                <th>Bonus</th>
+                <th>Total credits</th>
+            </tr>
+            <tr><td>KSh50</td><td>0</td><td>50</td></tr>
+            <tr><td>KSh100</td><td>0</td><td>100</td></tr>
+            <tr><td>KSh150</td><td>0</td><td>150</td></tr>
+            <tr><td>KSh200</td><td>20</td><td>220</td></tr>
+            <tr><td>KSh500</td><td>50</td><td>550</td></tr>
+            <tr><td>KSh1,000</td><td>100</td><td>1,100</td></tr>
+            <tr><td>KSh2,000</td><td>200</td><td>2,200</td></tr>
+        </table>
+    </section>
+
+    <section class="section">
+        <h2>Free Account Credits</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Signup Reward</h3>
+                <div class="price">10 credits</div>
+                <p>One-time reward for a new eligible registered user.</p>
+            </div>
+            <div class="card">
+                <h3>Referral Reward</h3>
+                <div class="price">10 credits</div>
+                <p>Earned by the referrer after a successful eligible referral.</p>
+            </div>
+            <div class="card">
+                <h3>New User Referral</h3>
+                <div class="price">5 credits</div>
+                <p>Additional referral reward for an eligible new user, on top of signup credits.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Important Payment and Refund Information</h2>
+        <ul>
+            <li>Payment must be verified before purchased credits are added.</li>
+            <li>Credits are deducted when a generation job successfully starts.</li>
+            <li>Failed generation jobs receive an applicable credit refund.</li>
+            <li>Cancellation before generation starts qualifies for a full credit refund.</li>
+            <li>Bonus credits are spent before purchased credits.</li>
+            <li>All deductions and refunds should appear in transaction history.</li>
+        </ul>
+        <p>
+            See the full <a href="legal.html" style="color:#a99aff">Terms and Privacy Policy</a>
+            for the applicable rules.
+        </p>
+    </section>
+
+    <section class="section center">
+        <h2>Ready to Create?</h2>
+        <p>
+            Visit your wallet to check your balance and explore
+            available credit packages.
+        </p>
+        <a class="button" href="wallet.html">Open My Wallet</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 MotionCraft AI. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="wallet.html">Wallet</a> |
+        <a href="legal.html">Terms and Privacy</a> |
+        <a href="help-centre.html">Help Centre</a>
+    </p>
+    <p>Displayed prices are the approved planned rates. Actual services depend on successful backend and provider integration.</p>
+</footer>
+
+</body>
+              </html>
+          
