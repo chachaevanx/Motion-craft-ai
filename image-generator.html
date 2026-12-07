@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>AI Image Generator | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.brand{font-size:19px;font-weight:800}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1100px;margin:auto;padding:30px 20px}
+h1{font-size:30px;margin-bottom:9px}
+.subtitle{font-size:13px;color:#9ba9c4;line-height:1.7;margin-bottom:26px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:15px;padding:22px}
+h2{font-size:16px;margin-bottom:18px}
+.field{margin-bottom:19px}
+label{display:block;font-size:12px;color:#c6d2e9;margin-bottom:8px}
+textarea,select,input{
+ width:100%;padding:13px;background:#091225;
+ border:1px solid #30405e;border-radius:9px;
+ color:white;font:13px Arial;outline:none
+}
+textarea{min-height:130px;resize:vertical}
+select{height:44px}
+textarea:focus,select:focus,input:focus{border-color:#3985ff}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.style{
+ background:#0b1427;border:1px solid #30405e;
+ color:#dce6ff;padding:13px 5px;border-radius:9px;
+ font-size:11px;cursor:pointer
+}
+.style.active{border-color:#6d9cff;background:#182b4d}
+button{cursor:pointer}
+.generate{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:linear-gradient(120deg,#3985ff,#9465ff);
+ color:white;font-weight:bold;font-size:13px
+}
+.secondary{background:#202c43;color:white;border:0;border-radius:9px;padding:12px 15px;font-size:12px}
+.preview{
+ min-height:350px;border:1px dashed #405174;
+ background:#0b1427;border-radius:12px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;overflow:hidden
+}
+.preview img{max-width:100%;max-height:450px;object-fit:contain;display:none}
+.placeholder .icon{font-size:48px;margin-bottom:14px}
+.placeholder p{font-size:12px;color:#9ba9c4;line-height:1.7}
+.result-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.status{font-size:11px;color:#9ba9c4;line-height:1.7;margin-top:15px}
+footer{text-align:center;color:#687895;font-size:11px;padding:35px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}h1{font-size:25px}.styles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+ <h1>AI Image Generator</h1>
+ <p class="subtitle">Bring your imagination to life. Describe the image you want to create and choose your preferred artistic style.</p>
+
+ <div class="layout">
+  <section class="panel">
+   <h2>01. Describe your image</h2>
+
+   <div class="field">
+    <label>Image description</label>
+    <textarea id="prompt" placeholder="Example: A beautiful futuristic African city at sunset, modern skyscrapers, glowing lights, cinematic photography, highly detailed..."></textarea>
+   </div>
+
+   <div class="field">
+    <label>Artistic style</label>
+    <div class="styles" id="styles">
+     <button class="style active" data-style="Photorealistic">📸 Realistic</button>
+     <button class="style" data-style="3D render">🎭 3D Render</button>
+     <button class="style" data-style="Anime">✨ Anime</button>
+     <button class="style" data-style="Digital art">🎨 Digital Art</button>
+     <button class="style" data-style="Cinematic">🎬 Cinematic</button>
+     <button class="style" data-style="Watercolor painting">🖌️ Watercolor</button>
+     <button class="style" data-style="Cartoon">🧸 Cartoon</button>
+     <button class="style" data-style="Fantasy art">🪄 Fantasy</button>
+     <button class="style" data-style="Minimalist">◻️ Minimalist</button>
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Image dimensions</label>
+    <select id="ratio">
+     <option value="1:1">Square (1:1)</option>
+     <option value="9:16">Portrait (9:16) — TikTok / Stories</option>
+     <option value="16:9">Landscape (16:9) — YouTube</option>
+     <option value="4:5">Portrait (4:5) — Instagram</option>
+     <option value="3:2">Landscape (3:2)</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Number of images</label>
+    <select id="count">
+     <option value="1">1 image</option>
+     <option value="2">2 images</option>
+     <option value="3">3 images</option>
+     <option value="4">4 images</option>
+    </select>
+   </div>
+
+   <button class="generate" onclick="prepareGeneration()">✦ Generate Image</button>
+   <p class="status" id="status">Your image generation request will be prepared here. The AI generation service will be connected later.</p>
+  </section>
+
+  <section class="panel">
+   <h2>02. Image preview</h2>
+   <div class="preview">
+    <div class="placeholder" id="placeholder">
+     <div class="icon">🎨</div>
+     <strong>Your creation starts here</strong>
+     <p style="margin-top:10px">Your generated images will appear in this area once an AI provider is connected.</p>
+    </div>
+    <img id="previewImage" alt="Generated image preview">
+   </div>
+
+   <div class="result-actions">
+    <button class="secondary" onclick="clearPreview()">Clear Preview</button>
+    <button class="secondary" onclick="copyPrompt()">Copy Prompt</button>
+   </div>
+   <p class="status">Generated images will later be saved to your private MotionCraft AI library and made available for download.</p>
+  </section>
+ </div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Your imagination. Your creation.</footer>
+
+<script>
+let selectedStyle="Photorealistic";
+
+document.querySelectorAll(".style").forEach(button=>{
+ button.addEventListener("click",function(){
+  document.querySelectorAll(".style").forEach(item=>item.classList.remove("active"));
+  this.classList.add("active");
+  selectedStyle=this.dataset.style;
+ });
+});
+
+function prepareGeneration(){
+ const prompt=document.getElementById("prompt").value.trim();
+
+ if(!prompt){
+  alert("Please describe the image you want to generate.");
+  return;
+ }
+
+ const ratio=document.getElementById("ratio").value;
+ const count=document.getElementById("count").value;
+
+ document.getElementById("status").textContent=
+  "Request prepared: "+selectedStyle+" style, "+ratio+" dimensions, "+count+" image(s). Actual AI generation will be connected after provider integration.";
+
+ alert("Your image request is ready. Actual AI image generation is not connected yet.");
+}
+
+function clearPreview(){
+ document.getElementById("previewImage").src="";
+ document.getElementById("previewImage").style.display="none";
+ document.getElementById("placeholder").style.display="block";
+}
+
+function copyPrompt(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){
+  alert("Enter an image description first.");
+  return;
+ }
+
+ const fullPrompt=prompt+". Style: "+selectedStyle+
+  ". Dimensions: "+document.getElementById("ratio").value;
+
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(fullPrompt)
+   .then(()=>alert("Prompt copied."))
+   .catch(()=>alert("Unable to copy. Please select and copy the description manually."));
+ }else{
+  alert("Clipboard access is unavailable. Please copy the description manually.");
+ }
+}
+</script>
+</body>
+     </html>
+     
