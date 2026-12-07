@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Templates | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:16px 22px;background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+  padding:28px;border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.7}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:18px;margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+input,select,textarea{
+  width:100%;padding:11px;border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;color:white;font:inherit;
+}
+label{display:block;color:#c6d5ed;font-size:13px;margin:12px 0 7px}
+button{
+  padding:10px 14px;border:0;border-radius:8px;
+  background:var(--blue);color:white;cursor:pointer;
+}
+button.secondary{background:var(--panel2);border:1px solid var(--border)}
+button.danger{background:#8f303d}
+.filters{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.template{
+  background:#0b172a;border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.art{
+  min-height:125px;padding:20px;
+  display:flex;align-items:flex-end;
+  font-size:19px;font-weight:bold;
+  background:linear-gradient(135deg,#174b91,#673ab7);
+}
+.art.pink{background:linear-gradient(135deg,#9f3974,#482c85)}
+.art.green{background:linear-gradient(135deg,#126b5b,#263f80)}
+.art.orange{background:linear-gradient(135deg,#a44b25,#713b80)}
+.art.gold{background:linear-gradient(135deg,#85611f,#483b75)}
+.art.blue{background:linear-gradient(135deg,#145c9b,#14284d)}
+.template-body{padding:15px;flex:1;display:flex;flex-direction:column}
+.template-body p{color:var(--muted);font-size:13px;line-height:1.6;flex:1}
+.tag{
+  display:inline-block;padding:5px 9px;
+  border-radius:20px;background:#243d63;
+  color:#c8ddff;font-size:11px;margin:3px 3px 3px 0;
+}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.toolbar button{flex:1}
+.status{color:var(--muted);font-size:13px;line-height:1.6}
+.empty{
+  padding:22px;border:1px dashed var(--border);
+  border-radius:10px;text-align:center;color:var(--muted);
+}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000b;z-index:5;padding:18px;
+  align-items:center;justify-content:center;
+}
+.modal-content{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:20px;
+  width:100%;max-width:550px;max-height:90vh;overflow:auto;
+}
+.notice{
+  background:#302a18;border:1px solid #806b35;
+  color:#ffe6a6;padding:13px;border-radius:9px;
+  font-size:13px;line-height:1.6;
+}
+footer{
+  padding:24px;text-align:center;color:var(--muted);
+  border-top:1px solid var(--border);font-size:12px;
+}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+  .container{padding:13px}
+  .grid,.filters{grid-template-columns:1fr}
+  header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Creative Templates Library</h1>
+  <p>Start your next video, animation, advertisement or story using a structured creative template.</p>
+</section>
+
+<section class="panel">
+  <h2>Find a template</h2>
+  <div class="filters">
+    <input id="search" placeholder="Search templates..." oninput="renderTemplates()">
+    <select id="category" onchange="renderTemplates()">
+      <option value="all">All categories</option>
+      <option value="Video">Video</option>
+      <option value="Animation">Animation</option>
+      <option value="Social Media">Social Media</option>
+      <option value="Business">Business</option>
+      <option value="Education">Education</option>
+      <option value="Storytelling">Storytelling</option>
+    </select>
+    <select id="sort" onchange="renderTemplates()">
+      <option value="name">Name</option>
+      <option value="category">Category</option>
+    </select>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Available templates</h2>
+  <div id="templateGrid" class="grid"></div>
+  <p id="resultCount" class="status"></p>
+</section>
+
+<section class="panel">
+  <h2>My saved templates</h2>
+  <div id="savedList">
+    <div class="empty">No saved templates yet.</div>
+  </div>
+</section>
+
+<div class="notice">
+  These are starter templates with editable instructions, not finished
+  AI-generated videos. Applying a template currently prepares a project
+  brief for you to continue editing in the relevant studio.
+</div>
+
+<section class="panel">
+  <h2>Related creative studios</h2>
+  <div class="toolbar">
+    <a href="script-writer.html">Script Writer</a>
+    <a href="story-creator.html">Story Creator</a>
+    <a href="storyboard.html">Storyboard Studio</a>
+    <a href="video-generator.html">Video Generator</a>
+    <a href="poster-designer.html">Poster Designer</a>
+  </div>
+</section>
+
+</main>
+
+<div class="modal" id="templateModal">
+  <div class="modal-content">
+    <h2 id="modalTitle">Template details</h2>
+    <p id="modalCategory" class="status"></p>
+    <p id="modalDescription"></p>
+
+    <label for="projectTitle">Your project title</label>
+    <input id="projectTitle" placeholder="Enter project title">
+
+    <label for="projectInstructions">Custom instructions</label>
+    <textarea id="projectInstructions" rows="5"></textarea>
+
+    <div class="toolbar">
+      <button onclick="useTemplate()">Prepare project brief</button>
+      <button class="secondary" onclick="closeModal()">Close</button>
+    </div>
+    <p id="modalStatus" class="status"></p>
+  </div>
+</div>
+
+<footer>
+  MotionCraft AI · Start with an idea. Build something remarkable.
+</footer>
+
+<script>
+const templates=[
+  {
+    id:1,name:"Cinematic Short Film",category:"Video",
+    style:"blue",
+    description:"A structured short film with an opening, conflict, climax and resolution.",
+    instructions:"Create a cinematic short film. Include an engaging opening, clear characters, a central conflict, visual storytelling, camera directions and a satisfying ending.",
+    destination:"video-generator.html"
+  },
+  {
+    id:2,name:"3D Cartoon Adventure",category:"Animation",
+    style:"pink",
+    description:"An animated adventure with expressive characters and colourful environments.",
+    instructions:"Create a 3D cartoon adventure. Define consistent character appearances, locations, dialogue, scene actions and transitions.",
+    destination:"story-creator.html"
+  },
+  {
+    id:3,name:"Product Advertisement",category:"Business",
+    style:"orange",
+    description:"Promote a product with a hook, product demonstration and call to action.",
+    instructions:"Create a professional product advertisement. Include a strong opening hook, product features, benefits, demonstration and a clear call to action.",
+    destination:"script-writer.html"
+  },
+  {
+    id:4,name:"Educational Explainer",category:"Education",
+    style:"green",
+    description:"Explain a difficult topic using simple language and organised scenes.",
+    instructions:"Create an educational explainer. Introduce the topic, explain key concepts step by step, provide examples and end with a concise summary.",
+    destination:"script-writer.html"
+  },
+  {
+    id:5,name:"Social Media Reel",category:"Social Media",
+    style:"pink",
+    description:"A short vertical video designed for quick audience engagement.",
+    instructions:"Create a vertical social media video with an immediate hook, short engaging scenes, captions, suitable audio and a memorable ending.",
+    destination:"video-generator.html"
+  },
+  {
+    id:6,name:"Two-Character Conversation",category:"Video",
+    style:"gold",
+    description:"Two characters discuss an issue with different perspectives.",
+    instructions:"Create a conversation video with two distinct characters, individual personalities, different viewpoints, natural dialogue and a clear conclusion.",
+    destination:"conversation-generator.html"
+  },
+  {
+    id:7,name:"Inspirational Story",category:"Storytelling",
+    style:"green",
+    description:"A motivational story about overcoming challenges and achieving a goal.",
+    instructions:"Write an inspirational story featuring a relatable character, a meaningful challenge, perseverance, personal growth and a positive message.",
+    destination:"story-creator.html"
+  },
+  {
+    id:8,name:"Business Presentation",category:"Business",
+    style:"blue",
+    description:"A professional presentation introducing a business, service or idea.",
+    instructions:"Create a professional business presentation with an introduction, problem, proposed solution, key benefits, evidence and conclusion.",
+    destination:"script-writer.html"
+  },
+  {
+    id:9,name:"Talking Photo Presenter",category:"Video",
+    style:"orange",
+    description:"Plan a presenter video using a photograph and a prepared script.",
+    instructions:"Create a presenter script with a clear introduction, organised talking points, natural speech and a closing statement.",
+    destination:"talking-photos.html"
+  },
+  {
+    id:10,name:"Animated Storyboard",category:"Animation",
+    style:"gold",
+    description:"Plan an animation scene by scene before production.",
+    instructions:"Create a storyboard with scene descriptions, locations, characters, dialogue, camera directions, sound and transitions.",
+    destination:"storyboard.html"
+  },
+  {
+    id:11,name:"Music Video Concept",category:"Video",
+    style:"pink",
+    description:"Plan a visual music video with scenes, moods and transitions.",
+    instructions:"Develop a music video concept with visual themes, scene changes, performance moments, camera movements and audio synchronisation.",
+    destination:"music-studio.html"
+  },
+  {
+    id:12,name:"YouTube Thumbnail Concept",category:"Social Media",
+    style:"blue",
+    description:"Prepare a compelling thumbnail concept for a YouTube video.",
+    instructions:"Create a thumbnail concept with a clear focal image, readable headline, strong contrast and consistent brand colours.",
+    destination:"thumbnail-designer.html"
+  }
+];
+
+let selectedTemplate=null;
+let savedTemplates=[];
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function renderTemplates(){
+  const search=document.getElementById("search").value.toLowerCase().trim();
+  const category=document.getElementById("category").value;
+  const sort=document.getElementById("sort").value;
+
+  let filtered=templates.filter(item=>{
+    const matchesSearch=(item.name+" "+item.description+" "+item.category)
+      .toLowerCase().includes(search);
+    const matchesCategory=category==="all"||item.category===category;
+    return matchesSearch&&matchesCategory;
+  });
+
+  filtered.sort((a,b)=>
+    sort==="category"
+      ?a.category.localeCompare(b.category)
+      :a.name.localeCompare(b.name)
+  );
+
+  const grid=document.getElementById("templateGrid");
+
+  if(!filtered.length){
+    grid.innerHTML='<div class="empty">No matching templates found.</div>';
+  }else{
+    grid.innerHTML=filtered.map(item=>`
+      <article class="template">
+        <div class="art ${item.style}">${escapeHTML(item.name)}</div>
+        <div class="template-body">
+          <span class="tag">${escapeHTML(item.category)}</span>
+          <p>${escapeHTML(item.description)}</p>
+          <div class="toolbar">
+            <button onclick="openTemplate(${item.id})">View template</button>
+            <button class="secondary" onclick="saveTemplate(${item.id})">Save</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  document.getElementById("resultCount").textContent=
+    filtered.length+" template(s) found.";
+}
+
+function openTemplate(id){
+  selectedTemplate=templates.find(item=>item.id===id);
+  if(!selectedTemplate)return;
+
+  document.getElementById("modalTitle").textContent=selectedTemplate.name;
+  document.getElementById("modalCategory").textContent=selectedTemplate.category;
+  document.getElementById("modalDescription").textContent=selectedTemplate.description;
+  document.getElementById("projectTitle").value=selectedTemplate.name;
+  document.getElementById("projectInstructions").value=selectedTemplate.instructions;
+  document.getElementById("modalStatus").textContent="";
+  document.getElementById("templateModal").style.display="flex";
+}
+
+function closeModal(){
+  document.getElementById("templateModal").style.display="none";
+}
+
+function saveTemplate(id){
+  if(savedTemplates.includes(id)){
+    alert("This template is already saved.");
+    return;
+  }
+
+  savedTemplates.push(id);
+  renderSaved();
+}
+
+function renderSaved(){
+  const container=document.getElementById("savedList");
+
+  if(!savedTemplates.length){
+    container.innerHTML='<div class="empty">No saved templates yet.</div>';
+    return;
+  }
+
+  container.innerHTML=savedTemplates.map(id=>{
+    const item=templates.find(template=>template.id===id);
+    if(!item)return "";
+
+    return `
+      <div class="template" style="margin-bottom:10px;padding:14px">
+        <strong>${escapeHTML(item.name)}</strong>
+        <p class="status">${escapeHTML(item.category)}</p>
+        <div class="toolbar">
+          <button onclick="openTemplate(${item.id})">Open</button>
+          <button class="danger" onclick="removeSaved(${item.id})">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function removeSaved(id){
+  savedTemplates=savedTemplates.filter(item=>item!==id);
+  renderSaved();
+}
+
+function useTemplate(){
+  if(!selectedTemplate)return;
+
+  const title=document.getElementById("projectTitle").value.trim();
+  const instructions=document.getElementById("projectInstructions").value.trim();
+
+  if(!title){
+    alert("Enter a project title.");
+    return;
+  }
+
+  const brief={
+    title:title,
+    template:selectedTemplate.name,
+    category:selectedTemplate.category,
+    instructions:instructions,
+    destination:selectedTemplate.destination,
+    createdAt:new Date().toISOString()
+  };
+
+  const blob=new Blob([JSON.stringify(brief,null,2)],{
+    type:"application/json"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="motioncraft-project-brief.json";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  document.getElementById("modalStatus").textContent=
+    "Project brief exported. Continue in the relevant creative studio.";
+
+  const destination=selectedTemplate.destination;
+  const linkElement=document.createElement("a");
+  linkElement.href=destination;
+  linkElement.textContent="Open "+destination;
+  linkElement.style.display="block";
+  linkElement.style.marginTop="12px";
+
+  const status=document.getElementById("modalStatus");
+  status.appendChild(document.createElement("br"));
+  status.appendChild(linkElement);
+}
+
+document.getElementById("templateModal").addEventListener("click",event=>{
+  if(event.target.id==="templateModal")closeModal();
+});
+
+renderTemplates();
+renderSaved();
+</script>
+
+</body>
+</html>
