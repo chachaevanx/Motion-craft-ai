@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>AI Video Generator | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.brand{font-size:19px;font-weight:800}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1100px;margin:auto;padding:30px 20px}
+h1{font-size:30px;margin-bottom:9px}
+.subtitle{font-size:13px;color:#9ba9c4;line-height:1.7;margin-bottom:26px}
+.layout{display:grid;grid-template-columns:1fr .9fr;gap:20px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:15px;padding:22px}
+h2{font-size:16px;margin-bottom:18px}
+.field{margin-bottom:19px}
+label{display:block;font-size:12px;color:#c6d2e9;margin-bottom:8px}
+textarea,select,input{
+ width:100%;padding:13px;background:#091225;
+ border:1px solid #30405e;border-radius:9px;
+ color:white;font:13px Arial;outline:none
+}
+textarea{min-height:125px;resize:vertical}
+select{height:44px}
+textarea:focus,select:focus{border-color:#3985ff}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button{cursor:pointer}
+.generate{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:linear-gradient(120deg,#3985ff,#9465ff);
+ color:white;font-weight:bold;font-size:13px
+}
+.secondary{background:#202c43;color:white;border:0;border-radius:9px;padding:12px 15px;font-size:12px}
+.price-box{
+ border:1px solid rgba(105,145,255,.35);
+ background:linear-gradient(135deg,rgba(57,133,255,.13),rgba(148,101,255,.12));
+ padding:20px;border-radius:13px;margin:18px 0
+}
+.price-label{font-size:11px;color:#aab9d5}
+.price{font-size:34px;font-weight:800;margin:8px 0}
+.price small{font-size:12px;color:#aab9d5;font-weight:normal}
+.price-note{font-size:11px;color:#aab9d5;line-height:1.7}
+.preview{
+ min-height:340px;border:1px dashed #405174;
+ background:#0b1427;border-radius:12px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px
+}
+.preview-icon{font-size:48px;margin-bottom:14px}
+.preview p{font-size:12px;color:#9ba9c4;line-height:1.7}
+.status{font-size:11px;color:#9ba9c4;line-height:1.7;margin-top:15px}
+.info{padding:14px;background:#0b1427;border-radius:10px;margin-top:15px}
+.info p{font-size:11px;color:#9ba9c4;line-height:1.8}
+footer{text-align:center;color:#687895;font-size:11px;padding:35px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+ <h1>AI Video Generator</h1>
+ <p class="subtitle">Transform your ideas and scripts into engaging videos. Choose your settings and review the price before generation.</p>
+
+ <div class="layout">
+  <section class="panel">
+   <h2>01. Create your video</h2>
+
+   <div class="field">
+    <label>Video description or script</label>
+    <textarea id="prompt" placeholder="Describe what should happen in your video. Example: A young Kenyan entrepreneur walking through a modern city, speaking confidently about innovation..."></textarea>
+   </div>
+
+   <div class="options">
+    <div class="field">
+     <label>Video duration</label>
+     <select id="duration">
+      <option value="15">15 seconds</option>
+      <option value="25">25 seconds</option>
+      <option value="30">30 seconds</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Video quality</label>
+     <select id="quality">
+      <option value="480">480p</option>
+      <option value="720">720p (+20%)</option>
+      <option value="1080">1080p (+40%)</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Video format</label>
+    <select id="ratio">
+     <option value="9:16">Portrait 9:16 — TikTok, Reels, Shorts</option>
+     <option value="16:9">Landscape 16:9 — YouTube</option>
+     <option value="1:1">Square 1:1 — Social media</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Sound preference</label>
+    <select id="sound">
+     <option value="AI voice and background audio">AI voice and background audio</option>
+     <option value="Background music">Background music</option>
+     <option value="No audio">No audio</option>
+     <option value="I will upload my own audio">My own uploaded audio</option>
+    </select>
+   </div>
+
+   <div class="price-box">
+    <div class="price-label">ESTIMATED GENERATION COST</div>
+    <div class="price"><span id="price">50</span> <small>credits</small></div>
+    <p class="price-note" id="breakdown">15 seconds · 480p · Standard AI video</p>
+   </div>
+
+   <button class="generate" onclick="prepareVideo()">✦ Continue to Generate</button>
+   <p class="status" id="status">Your price updates automatically when you change the video settings.</p>
+  </section>
+
+  <section class="panel">
+   <h2>02. Video preview</h2>
+   <div class="preview">
+    <div>
+     <div class="preview-icon">🎬</div>
+     <strong>Your video will appear here</strong>
+     <p style="margin-top:10px">Preview and playback will become available after the AI video service is connected.</p>
+    </div>
+   </div>
+
+   <div class="info">
+    <p><strong>Before you generate</strong></p>
+    <p>• Review the credit cost before confirming.</p>
+    <p>• Credits will only be deducted when a generation job successfully starts.</p>
+    <p>• Failed generations will receive an automatic credit refund.</p>
+    <p>• A small MotionCraft AI watermark will appear on exported videos.</p>
+   </div>
+
+   <p class="status">Regeneration is charged at 50% of the original applicable price, subject to the final pricing rules.</p>
+  </section>
+ </div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Your imagination. Your creation.</footer>
+
+<script>
+const basePrices={
+ 15:50,
+ 25:70,
+ 30:100
+};
+
+function calculatePrice(){
+ const duration=Number(document.getElementById("duration").value);
+ const quality=Number(document.getElementById("quality").value);
+
+ const base=basePrices[duration];
+ const multiplier=quality===480?1:quality===720?1.2:1.4;
+ const total=Math.round(base*multiplier);
+
+ document.getElementById("price").textContent=total;
+
+ document.getElementById("breakdown").textContent=
+  duration+" seconds · "+quality+"p · Standard AI video · "+
+  (quality===480?"No quality surcharge":
+   quality===720?"20% quality surcharge":"40% quality surcharge");
+
+ return total;
+}
+
+document.getElementById("duration").addEventListener("change",calculatePrice);
+document.getElementById("quality").addEventListener("change",calculatePrice);
+
+function prepareVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+
+ if(!prompt){
+  alert("Please describe your video first.");
+  return;
+ }
+
+ const duration=document.getElementById("duration").value;
+ const quality=document.getElementById("quality").value;
+ const ratio=document.getElementById("ratio").value;
+ const sound=document.getElementById("sound").value;
+ const price=calculatePrice();
+
+ document.getElementById("status").textContent=
+  "Request prepared: "+duration+" seconds, "+quality+"p, "+
+  ratio+" format. Sound: "+sound+". Estimated cost: "+
+  price+" credits.";
+
+ alert("Your video request is prepared. Actual AI generation and credit payment will be connected in a later stage.");
+}
+
+calculatePrice();
+</script>
+
+</body>
+  </html>
+  
