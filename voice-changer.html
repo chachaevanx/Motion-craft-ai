@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Changer | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#192a43;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:17px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1050px;margin:auto;padding:22px}
+.hero{
+  padding:26px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:20px;
+}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:20px;
+}
+h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0b172a;
+  color:white;
+  font:inherit;
+}
+button{
+  padding:11px 15px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.voice-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.voice-card{
+  background:#0b172a;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  cursor:pointer;
+}
+.voice-card.selected{
+  border-color:var(--blue);
+  background:#142b50;
+}
+.voice-card strong{display:block;margin-bottom:6px}
+.voice-card span{color:var(--muted);font-size:12px}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:15px;
+}
+.toolbar button{flex:1}
+.status{
+  color:#b6c9e8;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:12px;
+}
+audio{width:100%;margin-top:12px}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:700px){
+  .container{padding:13px}
+  .voice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:1fr}
+  header{padding:14px}
+}
+@media(max-width:420px){
+  .voice-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>AI Voice Changer & Audio Effects</h1>
+  <p>
+    Upload your own recording, explore voice styles, adjust audio
+    characteristics and prepare recordings for your creative projects.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>1. Upload your recording</h2>
+
+  <label for="audioUpload">Choose audio file</label>
+  <input type="file" id="audioUpload" accept="audio/*">
+
+  <audio id="audioPlayer" controls hidden></audio>
+
+  <p class="status" id="fileStatus">No audio selected.</p>
+</section>
+
+<section class="panel">
+  <h2>2. Choose a voice effect</h2>
+
+  <div class="voice-grid" id="voiceGrid">
+    <div class="voice-card selected" data-effect="normal">
+      <strong>Original</strong>
+      <span>Keep your natural recording</span>
+    </div>
+    <div class="voice-card" data-effect="deep">
+      <strong>Deep Voice</strong>
+      <span>Lower-pitched sound</span>
+    </div>
+    <div class="voice-card" data-effect="high">
+      <strong>High Pitch</strong>
+      <span>Higher-pitched sound</span>
+    </div>
+    <div class="voice-card" data-effect="robot">
+      <strong>Robot</strong>
+      <span>Electronic-style effect</span>
+    </div>
+    <div class="voice-card" data-effect="echo">
+      <strong>Echo</strong>
+      <span>Repeating sound effect</span>
+    </div>
+    <div class="voice-card" data-effect="telephone">
+      <strong>Telephone</strong>
+      <span>Narrow-band sound</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="pitch">Pitch: <span id="pitchValue">100%</span></label>
+      <input type="range" id="pitch" min="50" max="150" value="100">
+    </div>
+    <div>
+      <label for="speed">Playback speed: <span id="speedValue">1.0×</span></label>
+      <input type="range" id="speed" min="50" max="150" value="100">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="volume">Volume: <span id="volumeValue">100%</span></label>
+      <input type="range" id="volume" min="0" max="150" value="100">
+    </div>
+    <div>
+      <label for="echoAmount">Echo strength: <span id="echoValue">25%</span></label>
+      <input type="range" id="echoAmount" min="0" max="80" value="25">
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button onclick="applyPreview()">Apply preview effects</button>
+    <button class="secondary" onclick="resetEffects()">Reset effects</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>3. Audio preview</h2>
+  <p class="status">
+    Use this player to preview supported browser audio effects.
+    Pitch and playback-speed controls are separate settings.
+  </p>
+
+  <audio id="previewPlayer" controls hidden></audio>
+
+  <div class="toolbar">
+    <button onclick="playPreview()">Play processed preview</button>
+    <button class="secondary" onclick="stopPreview()">Stop preview</button>
+    <button onclick="exportAudio()">Export audio</button>
+  </div>
+
+  <p class="status" id="processingStatus">
+    Upload audio to begin.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>4. Intended voice tools</h2>
+  <ul style="color:var(--muted);line-height:1.9">
+    <li>Natural voice transformation</li>
+    <li>Character and animation voices</li>
+    <li>Voice cloning with verified consent</li>
+    <li>Language and accent conversion</li>
+    <li>Background noise reduction</li>
+    <li>Voice-over preparation</li>
+    <li>Audio synchronisation with animated characters</li>
+  </ul>
+</section>
+
+<div class="notice">
+  <strong>Current limitation:</strong> This frontend demonstrates browser
+  audio processing and exports a WAV recording. It does not provide
+  professional AI voice conversion, voice cloning or accent translation.
+  Only upload recordings you own or have permission to process. Voice
+  cloning of another person requires their explicit consent.
+</div>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="audio-studio.html">Audio Studio</a>
+    <a href="talking-photos.html">Talking Photos</a>
+    <a href="conversation-generator.html">Conversation Videos</a>
+    <a href="video-editor.html">Video Editor</a>
+    <a href="my-media.html">My Media</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Give every character a voice.
+</footer>
+
+<script>
+let audioContext=null;
+let sourceNode=null;
+let gainNode=null;
+let filterNode=null;
+let delayNode=null;
+let feedbackGain=null;
+let wetGain=null;
+let dryGain=null;
+let currentBuffer=null;
+let sourceURL=null;
+let selectedEffect="normal";
+
+const upload=document.getElementById("audioUpload");
+const audioPlayer=document.getElementById("audioPlayer");
+const previewPlayer=document.getElementById("previewPlayer");
+
+upload.addEventListener("change",async function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("audio/")){
+    alert("Please select an audio file.");
+    this.value="";
+    return;
+  }
+
+  if(sourceURL)URL.revokeObjectURL(sourceURL);
+  sourceURL=URL.createObjectURL(file);
+
+  audioPlayer.src=sourceURL;
+  audioPlayer.hidden=false;
+
+  document.getElementById("fileStatus").textContent=
+    file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";
+
+  try{
+    audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+    const data=await file.arrayBuffer();
+    currentBuffer=await audioContext.decodeAudioData(data.slice(0));
+
+    document.getElementById("processingStatus").textContent=
+      "Audio loaded successfully. Duration: "+
+      currentBuffer.duration.toFixed(1)+" seconds.";
+  }catch(error){
+    currentBuffer=null;
+    document.getElementById("processingStatus").textContent=
+      "This audio format could not be decoded by this browser.";
+  }
+});
+
+document.querySelectorAll(".voice-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    document.querySelectorAll(".voice-card").forEach(item=>
+      item.classList.remove("selected")
+    );
+    card.classList.add("selected");
+    selectedEffect=card.dataset.effect;
+  });
+});
+
+function updateLabels(){
+  document.getElementById("pitchValue").textContent=
+    document.getElementById("pitch").value+"%";
+
+  document.getElementById("speedValue").textContent=
+    (Number(document.getElementById("speed").value)/100).toFixed(2)+"×";
+
+  document.getElementById("volumeValue").textContent=
+    document.getElementById("volume").value+"%";
+
+  document.getElementById("echoValue").textContent=
+    document.getElementById("echoAmount").value+"%";
+}
+
+["pitch","speed","volume","echoAmount"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",updateLabels);
+});
+
+function buildProcessedBuffer(){
+  if(!currentBuffer||!audioContext)return null;
+
+  const channels=currentBuffer.numberOfChannels;
+  const length=currentBuffer.length;
+  const sampleRate=currentBuffer.sampleRate;
+
+  const output=audioContext.createBuffer(channels,length,sampleRate);
+
+  const pitch=Number(document.getElementById("pitch").value)/100;
+  const volume=Number(document.getElementById("volume").value)/100;
+  const echo=Number(document.getElementById("echoAmount").value)/100;
+
+  const frequency={
+    normal:1,
+    deep:0.85,
+    high:1.15,
+    robot:1,
+    echo:1,
+    telephone:1
+  }[selectedEffect]||1;
+
+  const speed=Number(document.getElementById("speed").value)/100;
+
+  for(let channel=0;channel<channels;channel++){
+    const input=currentBuffer.getChannelData(channel);
+    const result=output.getChannelData(channel);
+
+    const shift=Math.max(0.5,Math.min(1.5,pitch*frequency));
+    const rate=speed*shift;
+
+    for(let i=0;i<length;i++){
+      const sourceIndex=Math.min(length-1,Math.floor(i*rate));
+      let sample=input[sourceIndex]||0;
+
+      if(selectedEffect==="telephone"){
+        sample=Math.round(sample*20)/20;
+      }
+
+      if(selectedEffect==="robot"){
+        sample*=Math.sin(i/sampleRate*2*Math.PI*35);
+      }
+
+      if(selectedEffect==="echo"){
+        const delay=Math.floor(sampleRate*.2);
+        if(i>delay)sample+=result[i-delay]*echo*.55;
+      }
+
+      result[i]=Math.max(-1,Math.min(1,sample*volume));
+    }
+  }
+
+  return output;
+}
+
+function bufferToWav(buffer){
+  const channels=buffer.numberOfChannels;
+  const sampleRate=buffer.sampleRate;
+  const samples=buffer.length;
+  const bytesPerSample=2;
+  const blockAlign=channels*bytesPerSample;
+
+  const arrayBuffer=new ArrayBuffer(44+samples*blockAlign);
+  const view=new DataView(arrayBuffer);
+
+  function writeString(offset,string){
+    for(let i=0;i<string.length;i++){
+      view.setUint8(offset+i,string.charCodeAt(i));
+    }
+  }
+
+  writeString(0,"RIFF");
+  view.setUint32(4,36+samples*blockAlign,true);
+  writeString(8,"WAVE");
+  writeString(12,"fmt ");
+  view.setUint32(16,16,true);
+  view.setUint16(20,1,true);
+  view.setUint16(22,channels,true);
+  view.setUint32(24,sampleRate,true);
+  view.setUint32(28,sampleRate*blockAlign,true);
+  view.setUint16(32,blockAlign,true);
+  view.setUint16(34,16,true);
+  writeString(36,"data");
+  view.setUint32(40,samples*blockAlign,true);
+
+  let offset=44;
+
+  for(let i=0;i<samples;i++){
+    for(let channel=0;channel<channels;channel++){
+      const sample=Math.max(-1,Math.min(1,buffer.getChannelData(channel)[i]));
+      view.setInt16(offset,sample<0?sample*32768:sample*32767,true);
+      offset+=2;
+    }
+  }
+
+  return new Blob([arrayBuffer],{type:"audio/wav"});
+}
+
+function applyPreview(){
+  if(!currentBuffer){
+    alert("Upload a supported audio recording first.");
+    return;
+  }
+
+  const buffer=buildProcessedBuffer();
+  const blob=bufferToWav(buffer);
+  const url=URL.createObjectURL(blob);
+
+  if(previewPlayer.dataset.url){
+    URL.revokeObjectURL(previewPlayer.dataset.url);
+  }
+
+  previewPlayer.src=url;
+  previewPlayer.dataset.url=url;
+  previewPlayer.hidden=false;
+
+  document.getElementById("processingStatus").textContent=
+    "Browser-based preview prepared. Listen below.";
+}
+
+function playPreview(){
+  if(!previewPlayer.src){
+    applyPreview();
+  }
+  previewPlayer.play().catch(()=>{
+    document.getElementById("processingStatus").textContent=
+      "Press the preview player's play control to start audio.";
+  });
+}
+
+function stopPreview(){
+  previewPlayer.pause();
+  previewPlayer.currentTime=0;
+  audioPlayer.pause();
+}
+
+function exportAudio(){
+  if(!currentBuffer){
+    alert("Upload a supported audio recording first.");
+    return;
+  }
+
+  const processed=buildProcessedBuffer();
+  const blob=bufferToWav(processed);
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="motioncraft-voice-effect.wav";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  document.getElementById("processingStatus").textContent=
+    "Processed WAV file exported.";
+}
+
+function resetEffects(){
+  document.getElementById("pitch").value=100;
+  document.getElementById("speed").value=100;
+  document.getElementById("volume").value=100;
+  document.getElementById("echoAmount").value=25;
+
+  selectedEffect="normal";
+
+  document.querySelectorAll(".voice-card").forEach(card=>{
+    card.classList.toggle("selected",card.dataset.effect==="normal");
+  });
+
+  updateLabels();
+
+  if(currentBuffer){
+    applyPreview();
+  }
+}
+
+updateLabels();
+</script>
+
+</body>
+  </html>
+  
