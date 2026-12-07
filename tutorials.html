@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Tutorials & Learning Centre | MotionCraft AI</title>
+
+<style>
+:root{
+    --bg:#080d20;
+    --panel:#111a32;
+    --panel2:#192543;
+    --blue:#3984ff;
+    --purple:#9b6cff;
+    --text:#f4f6ff;
+    --muted:#9ba9c8;
+    --border:#293656;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 5%;
+    background:#0c142b;
+    border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--blue)}
+header a{color:#dce5ff;text-decoration:none;font-size:14px}
+main{max-width:1150px;margin:auto;padding:30px 17px 60px}
+.hero{
+    padding:35px 25px;
+    border-radius:16px;
+    background:linear-gradient(120deg,#142b55,#38235e);
+}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero p{color:#d1d9f1;line-height:1.6}
+.search{
+    width:100%;
+    max-width:600px;
+    padding:14px;
+    margin-top:15px;
+    background:#0b142a;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:15px;
+}
+.filters{
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    margin:23px 0;
+}
+.filters button{
+    padding:10px 15px;
+    white-space:nowrap;
+    border-radius:20px;
+    background:var(--panel);
+    color:#dce5ff;
+    border:1px solid var(--border);
+    cursor:pointer;
+}
+.filters button.active{
+    background:#24477f;
+    border-color:var(--blue);
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+}
+.thumbnail{
+    height:155px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    background:linear-gradient(135deg,#172d51,#34245c);
+}
+.card-content{padding:16px}
+.card h3{margin:0 0 9px;font-size:16px}
+.card p{font-size:13px;line-height:1.5;color:var(--muted)}
+.meta{
+    color:#aab9dc;
+    font-size:11px;
+    margin:12px 0;
+}
+.btn{
+    padding:11px 16px;
+    background:linear-gradient(120deg,var(--blue),var(--purple));
+    color:white;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.card .btn{width:100%}
+.section{
+    margin-top:40px;
+}
+.lesson{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin:12px 0;
+}
+.lesson h3{margin-top:0}
+.lesson ol{padding-left:22px;color:#c8d4ed;line-height:1.9}
+.lesson a{color:#83b4ff;text-decoration:none}
+.notice{
+    background:#151b36;
+    border-left:3px solid var(--purple);
+    border-radius:5px;
+    padding:13px;
+    color:#d2dcf5;
+    font-size:13px;
+    line-height:1.6;
+    margin:20px 0;
+}
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:#000c;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+.modal-content{
+    width:100%;
+    max-width:650px;
+    max-height:85vh;
+    overflow:auto;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+}
+.close{
+    float:right;
+    background:transparent;
+    color:white;
+    border:0;
+    font-size:24px;
+    cursor:pointer;
+}
+.modal-content ol{
+    color:#d1d9f1;
+    line-height:1.9;
+    padding-left:22px;
+}
+footer{
+    text-align:center;
+    padding:25px;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    font-size:12px;
+}
+@media(max-width:850px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+    header{padding:15px}
+    .grid{grid-template-columns:1fr}
+    .hero h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MotionCraft <span>AI</span></div>
+    <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>Learn. Create. Master MotionCraft AI.</h1>
+        <p>
+            Discover practical guides to help you turn your ideas,
+            photographs, characters and stories into creative projects.
+        </p>
+
+        <input class="search" id="tutorialSearch"
+        type="search"
+        placeholder="Search tutorials..."
+        oninput="renderTutorials()">
+    </section>
+
+    <div class="notice">
+        Tutorials on this page are written learning guides.
+        Video demonstrations and interactive lessons can be added later.
+        Some features described require backend and AI provider integration.
+    </div>
+
+    <h2>Explore Tutorials</h2>
+
+    <div class="filters">
+        <button class="active" onclick="setFilter('all',this)">All</button>
+        <button onclick="setFilter('photo',this)">Photo Editing</button>
+        <button onclick="setFilter('image',this)">Image Generation</button>
+        <button onclick="setFilter('video',this)">Video Creation</button>
+        <button onclick="setFilter('story',this)">Story Animation</button>
+        <button onclick="setFilter('audio',this)">Audio & Voice</button>
+        <button onclick="setFilter('editing',this)">Video Editing</button>
+    </div>
+
+    <div class="grid" id="tutorialGrid"></div>
+
+    <section class="section">
+        <h2>Quick Start: Your First Creative Project</h2>
+
+        <div class="lesson">
+            <h3>Step 1: Prepare Your Idea</h3>
+            <ol>
+                <li>Decide what you want to create.</li>
+                <li>Write a clear description of your desired result.</li>
+                <li>Choose your preferred visual style.</li>
+                <li>Prepare photographs, scripts or audio if needed.</li>
+            </ol>
+        </div>
+
+        <div class="lesson">
+            <h3>Step 2: Choose Your Creative Tool</h3>
+            <ol>
+                <li>Use Photo Editor for editing existing photographs.</li>
+                <li>Use Image Generator for creating new images.</li>
+                <li>Use Video Generator for text-to-video creation.</li>
+                <li>Use Story Creator for scene-based storytelling.</li>
+                <li>Use Talking Photos for virtual presenters.</li>
+            </ol>
+        </div>
+
+        <div class="lesson">
+            <h3>Step 3: Review Your Settings and Cost</h3>
+            <ol>
+                <li>Choose the duration or image quantity.</li>
+                <li>Select the output quality and aspect ratio.</li>
+                <li>Review the estimated credit requirement.</li>
+                <li>Confirm the generation request only after checking the cost.</li>
+            </ol>
+        </div>
+
+        <div class="lesson">
+            <h3>Step 4: Edit and Export</h3>
+            <ol>
+                <li>Review your generated content.</li>
+                <li>Make any required changes in the editor.</li>
+                <li>Add titles, subtitles, audio and transitions.</li>
+                <li>Choose the appropriate export format.</li>
+                <li>Save your completed project to your library.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Helpful Studio Links</h2>
+
+        <div class="grid">
+            <article class="card">
+                <div class="card-content">
+                    <h3>🎨 Photo Editor</h3>
+                    <p>Edit and transform your photographs.</p>
+                    <a href="photo-editor.html" class="btn">Open Tool</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-content">
+                    <h3>🎬 Video Generator</h3>
+                    <p>Prepare your video creation request.</p>
+                    <a href="video-generator.html" class="btn">Open Tool</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-content">
+                    <h3>📖 Story Creator</h3>
+                    <p>Plan stories and creative scenes.</p>
+                    <a href="story-creator.html" class="btn">Open Tool</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+</main>
+
+<!-- TUTORIAL DETAILS -->
+<div class="modal" id="tutorialModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeTutorial()">×</button>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div id="modalSteps"></div>
+    </div>
+</div>
+
+<footer>
+    MotionCraft AI Learning Centre · Learn Something New Every Day
+</footer>
+
+<script>
+
+const tutorials = [
+    {
+        id:1,
+        title:"How to Edit a Photograph with AI",
+        category:"photo",
+        icon:"📸",
+        description:"Learn how to prepare a photo and describe the changes you want.",
+        steps:[
+            "Open the AI Photo Editor.",
+            "Upload a photograph you own or have permission to edit.",
+            "Describe the changes you want using clear instructions.",
+            "Choose the desired editing style.",
+            "Review the estimated cost and output settings.",
+            "Submit the request once AI editing is connected.",
+            "Review and save your completed image."
+        ]
+    },
+    {
+        id:2,
+        title:"How to Generate AI Images",
+        category:"image",
+        icon:"🎨",
+        description:"Learn how to write prompts and choose an image style.",
+        steps:[
+            "Open the Image Generator.",
+            "Describe the subject, setting and visual details.",
+            "Choose a style such as realistic, cartoon or cinematic.",
+            "Choose your image dimensions.",
+            "Select the number of images.",
+            "Review the estimated credit cost.",
+            "Submit your request after the generation service is connected."
+        ]
+    },
+    {
+        id:3,
+        title:"How to Create an AI Video",
+        category:"video",
+        icon:"🎬",
+        description:"Learn the basics of text-to-video creation.",
+        steps:[
+            "Open the Video Generator.",
+            "Write a detailed description of the video.",
+            "Describe the subject, actions and environment.",
+            "Choose the video duration.",
+            "Select the quality and aspect ratio.",
+            "Review the credit cost before confirming.",
+            "Submit your request and review the completed video when available."
+        ]
+    },
+    {
+        id:4,
+        title:"Creating Multi-Character Videos",
+        category:"video",
+        icon:"🎭",
+        description:"Create conversations involving multiple characters.",
+        steps:[
+            "Open Conversation Video Generator.",
+            "Describe the topic or situation.",
+            "Add the characters you need.",
+            "Give each character a name and appearance.",
+            "Describe their personality and point of view.",
+            "Write distinct dialogue for each character.",
+            "Choose voice preferences and review the estimated price."
+        ]
+    },
+    {
+        id:5,
+        title:"Creating Animated Stories",
+        category:"story",
+        icon:"📖",
+        description:"Plan a story using scenes, characters and dialogue.",
+        steps:[
+            "Open Story Creator.",
+            "Give your story a title.",
+            "Write the main story idea or script.",
+            "Add scenes to divide the story into sections.",
+            "Describe each scene's location and action.",
+            "Assign characters and dialogue.",
+            "Add camera directions and soundtrack ideas.",
+            "Review your scene plan before generation."
+        ]
+    },
+    {
+        id:6,
+        title:"Creating Talking Photos",
+        category:"audio",
+        icon:"🗣️",
+        description:"Prepare a photograph and script for a virtual presenter.",
+        steps:[
+            "Open Talking Photos.",
+            "Upload a photograph you own or have permission to use.",
+            "Enter a script or prepare recorded audio.",
+            "Choose the preferred language and voice.",
+            "Select the accent and output format.",
+            "Review the generation settings and estimated price.",
+            "Submit after the talking-photo generation service is connected."
+        ]
+    },
+    {
+        id:7,
+        title:"Working with Audio and Voice",
+        category:"audio",
+        icon:"🎧",
+        description:"Prepare narration, voice and audio materials.",
+        steps:[
+            "Open Audio Studio.",
+            "Upload your permitted audio files.",
+            "Choose narration or audio project settings.",
+            "Select a voice and language where supported.",
+            "Organise your audio materials.",
+            "Review the estimated cost before requesting generation."
+        ]
+    },
+    {
+        id:8,
+        title:"Editing and Exporting Videos",
+        category:"editing",
+        icon:"✂️",
+        description:"Learn about timelines, audio, text and export settings.",
+        steps:[
+            "Open Video Editor.",
+            "Upload video clips, photographs or audio.",
+            "Arrange your clips in the timeline.",
+            "Trim, split and rearrange clips.",
+            "Add titles, captions and transitions.",
+            "Adjust playback speed and audio volume.",
+            "Choose the export aspect ratio and quality.",
+            "Preview your work before exporting."
+        ]
+    },
+    {
+        id:9,
+        title:"Creating a Professional Poster",
+        category:"image",
+        icon:"🖼️",
+        description:"Design a poster using your own images and text.",
+        steps:[
+            "Open Poster Designer.",
+            "Choose the desired poster format.",
+            "Upload a photograph if needed.",
+            "Enter your title and supporting text.",
+            "Adjust the colours and layout.",
+            "Preview the design.",
+            "Export the poster preview."
+        ]
+    },
+    {
+        id:10,
+        title:"Managing Projects and Cloud Storage",
+        category:"editing",
+        icon:"☁️",
+        description:"Understand project organisation and cloud storage.",
+        steps:[
+            "Open My Projects.",
+            "Organise your creative projects.",
+            "Use clear project titles.",
+            "Review your available storage allowance.",
+            "Open My Media to manage uploaded files.",
+            "Open My Videos to review completed creations.",
+            "Cloud saving requires the backend storage service."
+        ]
+    }
+];
+
+let activeFilter = "all";
+
+function setFilter(category,button){
+    activeFilter = category;
+
+    document.querySelectorAll(".filters button").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderTutorials();
+}
+
+function renderTutorials(){
+    const query = document.getElementById("tutorialSearch")
+        .value.toLowerCase().trim();
+
+    const grid = document.getElementById("tutorialGrid");
+    grid.innerHTML = "";
+
+    const filtered = tutorials.filter(item=>{
+        const matchesCategory =
+            activeFilter === "all" ||
+            item.category === activeFilter;
+
+        const matchesSearch =
+            item.title.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    if(filtered.length === 0){
+        grid.innerHTML =
+            '<div style="grid-column:1/-1;padding:30px;text-align:center;color:#9ba9c8">No tutorials found.</div>';
+        return;
+    }
+
+    filtered.forEach(item=>{
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const thumbnail = document.createElement("div");
+        thumbnail.className = "thumbnail";
+        thumbnail.textContent = item.icon;
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = item.steps.length + " learning steps";
+
+        const button = document.createElement("button");
+        button.className = "btn";
+        button.textContent = "Read Tutorial";
+        button.onclick = ()=>openTutorial(item.id);
+
+        content.append(title,description,meta,button);
+        card.append(thumbnail,content);
+        grid.appendChild(card);
+    });
+}
+
+function openTutorial(id){
+    const item = tutorials.find(tutorial=>tutorial.id===id);
+
+    if(!item)return;
+
+    document.getElementById("modalTitle").textContent = item.title;
+    document.getElementById("modalDescription").textContent = item.description;
+
+    const stepsContainer = document.getElementById("modalSteps");
+    stepsContainer.innerHTML = "";
+
+    const list = document.createElement("ol");
+
+    item.steps.forEach(step=>{
+        const li = document.createElement("li");
+        li.textContent = step;
+        list.appendChild(li);
+    });
+
+    stepsContainer.appendChild(list);
+
+    document.getElementById("tutorialModal").style.display = "flex";
+}
+
+function closeTutorial(){
+    document.getElementById("tutorialModal").style.display = "none";
+}
+
+renderTutorials();
+
+</script>
+
+</body>
+</html>
