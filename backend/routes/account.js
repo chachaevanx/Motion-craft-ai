@@ -9,20 +9,14 @@ router.use(requireAuth);
 
 // ======================================
 // GET ACCOUNT DETAILS
-// GET /api/account
 // ======================================
 
 router.get("/", async (req, res) => {
     try {
         const result = await pool.query(
             `SELECT
-                id,
-                full_name,
-                email,
-                email_verified,
-                account_status,
-                created_at,
-                last_login_at
+                id, full_name, email, email_verified,
+                account_status, created_at, last_login_at
              FROM users
              WHERE id = $1`,
             [req.user.id]
@@ -39,10 +33,8 @@ router.get("/", async (req, res) => {
             success: true,
             account: result.rows[0]
         });
-
     } catch (error) {
         console.error("Account retrieval error:", error.message);
-
         return res.status(500).json({
             success: false,
             message: "Unable to retrieve account information."
@@ -52,7 +44,6 @@ router.get("/", async (req, res) => {
 
 // ======================================
 // UPDATE ACCOUNT NAME
-// PATCH /api/account/profile
 // ======================================
 
 router.patch("/profile", async (req, res) => {
@@ -72,10 +63,8 @@ router.patch("/profile", async (req, res) => {
     try {
         const result = await pool.query(
             `UPDATE users
-             SET full_name = $1,
-                 updated_at = NOW()
-             WHERE id = $2
-               AND account_status = 'active'
+             SET full_name = $1, updated_at = NOW()
+             WHERE id = $2 AND account_status = 'active'
              RETURNING id, full_name, email`,
             [full_name.trim(), req.user.id]
         );
@@ -92,10 +81,8 @@ router.patch("/profile", async (req, res) => {
             message: "Profile updated successfully.",
             account: result.rows[0]
         });
-
     } catch (error) {
         console.error("Profile update error:", error.message);
-
         return res.status(500).json({
             success: false,
             message: "Unable to update profile."
@@ -105,14 +92,10 @@ router.patch("/profile", async (req, res) => {
 
 // ======================================
 // CHANGE PASSWORD
-// PATCH /api/account/password
 // ======================================
 
 router.patch("/password", async (req, res) => {
-    const {
-        current_password,
-        new_password
-    } = req.body;
+    const { current_password, new_password } = req.body;
 
     if (
         typeof current_password !== "string" ||
@@ -130,8 +113,7 @@ router.patch("/password", async (req, res) => {
         const result = await pool.query(
             `SELECT password_hash
              FROM users
-             WHERE id = $1
-               AND account_status = 'active'`,
+             WHERE id = $1 AND account_status = 'active'`,
             [req.user.id]
         );
 
@@ -142,12 +124,12 @@ router.patch("/password", async (req, res) => {
             });
         }
 
-        const validPassword = await bcrypt.compare(
+        const valid = await bcrypt.compare(
             current_password,
             result.rows[0].password_hash
         );
 
-        if (!validPassword) {
+        if (!valid) {
             return res.status(401).json({
                 success: false,
                 message: "Your current password is incorrect."
@@ -158,9 +140,8 @@ router.patch("/password", async (req, res) => {
 
         await pool.query(
             `UPDATE users
-             SET password_hash = $1,
-                 updated_at = NOW()
-             WHERE id = $2`,
+             SET password_hash = $1, updated_at = NOW()
+             WHERE id = $2 AND account_status = 'active'`,
             [passwordHash, req.user.id]
         );
 
@@ -168,10 +149,8 @@ router.patch("/password", async (req, res) => {
             success: true,
             message: "Password changed successfully."
         });
-
     } catch (error) {
         console.error("Password update error:", error.message);
-
         return res.status(500).json({
             success: false,
             message: "Unable to change password."
@@ -180,8 +159,7 @@ router.patch("/password", async (req, res) => {
 });
 
 // ======================================
-// DELETE ACCOUNT
-// DELETE /api/account
+// ANONYMIZE AND DISABLE ACCOUNT
 // ======================================
 
 router.delete("/", async (req, res) => {
@@ -201,59 +179,84 @@ router.delete("/", async (req, res) => {
         });
     }
 
+    const client = await pool.connect();
+
     try {
-        const result = await pool.query(
-            `SELECT password_hash
+        await client.query("BEGIN");
+
+        const result = await client.query(
+            `SELECT id, password_hash, account_status
              FROM users
              WHERE id = $1
-               AND account_status = 'active'`,
+             FOR UPDATE`,
             [req.user.id]
         );
 
-        if (!result.rows.length || !result.rows[0].password_hash) {
+        if (!result.rows.length || result.rows[0].account_status !== "active") {
+            await client.query("ROLLBACK");
+
+            return res.status(404).json({
+                success: false,
+                message: "Active account not found."
+            });
+        }
+
+        if (!result.rows[0].password_hash) {
+            await client.query("ROLLBACK");
+
             return res.status(400).json({
                 success: false,
                 message: "Account deletion requires password authentication."
             });
         }
 
-        const validPassword = await bcrypt.compare(
+        const valid = await bcrypt.compare(
             password,
             result.rows[0].password_hash
         );
 
-        if (!validPassword) {
+        if (!valid) {
+            await client.query("ROLLBACK");
+
             return res.status(401).json({
                 success: false,
                 message: "Password confirmation failed."
             });
         }
 
-        await pool.query(
+        await client.query(
             `UPDATE users
              SET account_status = 'deleted',
-                 email = CONCAT('deleted_', id, '@invalid.motioncraft'),
                  full_name = 'Deleted User',
+                 email = CONCAT('deleted_', id, '@deleted.motioncraft.invalid'),
                  password_hash = NULL,
+                 email_verified = FALSE,
                  updated_at = NOW()
              WHERE id = $1`,
             [req.user.id]
         );
 
+        await client.query("COMMIT");
+
         return res.json({
             success: true,
-            message: "Account deletion has been processed. Please sign out."
+            message: "Your account has been disabled and its profile information anonymized. Please sign out."
         });
 
     } catch (error) {
+        await client.query("ROLLBACK");
+
         console.error("Account deletion error:", error.message);
 
         return res.status(500).json({
             success: false,
             message: "Unable to process account deletion."
         });
+
+    } finally {
+        client.release();
     }
 });
 
 module.exports = router;
-              
+            
