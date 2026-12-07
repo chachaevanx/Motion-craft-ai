@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subtitles & Translation | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#172741;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+  --green:#21c997;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+  padding:27px;
+  border-radius:17px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:22px;
+}
+.hero h1{margin-top:0}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  margin-bottom:20px;
+}
+.panel h2{font-size:19px;margin-top:0}
+label{
+  display:block;
+  color:#c6d5ed;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  background:#0b172a;
+  border:1px solid var(--border);
+  color:white;
+  font:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button.danger{background:#8d3044}
+.row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0;
+}
+.toolbar button{flex:1}
+.subtitle-list{display:grid;gap:13px}
+.subtitle-item{
+  background:#0c192d;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+}
+.subtitle-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.subtitle-head strong{font-size:14px}
+.time-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.preview{
+  background:#030914;
+  border:1px solid var(--border);
+  border-radius:12px;
+  min-height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  text-align:center;
+  margin-top:14px;
+}
+.preview span{
+  background:rgba(0,0,0,.75);
+  color:white;
+  padding:9px 14px;
+  border-radius:6px;
+  max-width:95%;
+}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+}
+.empty{
+  text-align:center;
+  padding:28px;
+  color:var(--muted);
+  border:1px dashed #435574;
+  border-radius:12px;
+}
+.summary{
+  background:#14243c;
+  padding:15px;
+  border-radius:11px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+footer{
+  padding:25px;
+  text-align:center;
+  color:#8292aa;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:650px){
+  .container{padding:13px}
+  .hero{padding:20px}
+  .row{grid-template-columns:1fr}
+  header{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>AI Subtitles & Translation Studio</h1>
+  <p>
+    Prepare subtitles, edit dialogue, organize timestamps and plan
+    translations for your videos.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Choose your video</h2>
+
+  <label for="videoUpload">Upload a video for subtitle preparation</label>
+  <input type="file" id="videoUpload" accept="video/*">
+
+  <div class="notice" style="margin-top:13px">
+    Video transcription and automatic speech recognition are not
+    connected yet. Uploading a video here only creates a local preview.
+  </div>
+
+  <div class="preview" id="videoPreview">
+    <span>Video preview will appear here</span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Subtitle language settings</h2>
+
+  <div class="row">
+    <div>
+      <label for="sourceLanguage">Original language</label>
+      <select id="sourceLanguage">
+        <option>English</option>
+        <option>Kiswahili</option>
+        <option>French</option>
+        <option>Arabic</option>
+        <option>Spanish</option>
+        <option>German</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="targetLanguage">Translation language</label>
+      <select id="targetLanguage">
+        <option value="none">No translation</option>
+        <option>English</option>
+        <option>Kiswahili</option>
+        <option>French</option>
+        <option>Arabic</option>
+        <option>Spanish</option>
+        <option>German</option>
+        <option>Portuguese</option>
+        <option>Chinese</option>
+        <option>Other supported language</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="subtitleStyle">Subtitle appearance</label>
+      <select id="subtitleStyle">
+        <option value="classic">Classic white</option>
+        <option value="bold">Bold white</option>
+        <option value="yellow">Yellow highlight</option>
+        <option value="minimal">Minimal</option>
+      </select>
+    </div>
+    <div>
+      <label for="subtitlePosition">Subtitle position</label>
+      <select id="subtitlePosition">
+        <option>Bottom</option>
+        <option>Top</option>
+        <option>Centre</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="fontSize">Subtitle font size</label>
+  <select id="fontSize">
+    <option value="14">Small</option>
+    <option value="18" selected>Medium</option>
+    <option value="24">Large</option>
+    <option value="30">Extra large</option>
+  </select>
+</section>
+
+<section class="panel">
+  <h2>Subtitle editor</h2>
+
+  <p style="color:var(--muted);font-size:13px">
+    Add each subtitle line and set its start and end times.
+    Use the preview to check the text appearance.
+  </p>
+
+  <div class="toolbar">
+    <button onclick="addSubtitle()">＋ Add subtitle line</button>
+    <button class="secondary" onclick="addExample()">Add example line</button>
+  </div>
+
+  <div class="subtitle-list" id="subtitleList">
+    <div class="empty">No subtitle lines added yet.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Live subtitle preview</h2>
+  <div class="preview" id="subtitlePreview">
+    <span id="previewText">Your subtitle will appear here.</span>
+  </div>
+  <div class="toolbar">
+    <button onclick="updatePreview()">Refresh preview</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Subtitle summary</h2>
+  <div class="summary" id="summary">
+    No subtitle lines have been added.
+  </div>
+
+  <div class="toolbar">
+    <button onclick="updateSummary()">Update summary</button>
+    <button class="secondary" onclick="exportSRT()">Export SRT</button>
+    <button class="secondary" onclick="exportVTT()">Export VTT</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Translation and accessibility</h2>
+  <p style="color:var(--muted);line-height:1.7">
+    The connected production system should support subtitle translation,
+    speech-to-text, punctuation correction, speaker identification,
+    synchronization, and readable captions. Users should be able to
+    review machine translations before publishing.
+  </p>
+  <div class="notice">
+    Exporting subtitles from this editor creates a file from the text
+    you entered. It does not perform AI transcription or translation.
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="toolbar">
+    <a href="video-editor.html">Video Editor</a>
+    <a href="audio-studio.html">Audio Studio</a>
+    <a href="storyboard.html">Storyboard Studio</a>
+    <a href="my-videos.html">My Videos</a>
+    <a href="downloads.html">Download Centre</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Make every word count.
+</footer>
+
+<script>
+let subtitles=[];
+let nextId=1;
+let videoObjectURL=null;
+
+const videoUpload=document.getElementById("videoUpload");
+
+videoUpload.addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(videoObjectURL){
+    URL.revokeObjectURL(videoObjectURL);
+  }
+
+  videoObjectURL=URL.createObjectURL(file);
+
+  const preview=document.getElementById("videoPreview");
+  preview.innerHTML="";
+
+  const video=document.createElement("video");
+  video.src=videoObjectURL;
+  video.controls=true;
+  video.style.width="100%";
+  video.style.maxHeight="320px";
+  preview.appendChild(video);
+});
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function addSubtitle(){
+  subtitles.push({
+    id:nextId++,
+    start:"00:00:00,000",
+    end:"00:00:03,000",
+    text:""
+  });
+  renderSubtitles();
+  updateSummary();
+}
+
+function addExample(){
+  subtitles.push({
+    id:nextId++,
+    start:"00:00:00,000",
+    end:"00:00:03,000",
+    text:"Welcome to MotionCraft AI."
+  });
+  renderSubtitles();
+  updateSummary();
+  updatePreview();
+}
+
+function renderSubtitles(){
+  const list=document.getElementById("subtitleList");
+
+  if(subtitles.length===0){
+    list.innerHTML='<div class="empty">No subtitle lines added yet.</div>';
+    return;
+  }
+
+  list.innerHTML=subtitles.map((item,index)=>`
+    <article class="subtitle-item">
+      <div class="subtitle-head">
+        <strong>Subtitle line ${index+1}</strong>
+        <button class="danger" onclick="removeSubtitle(${item.id})">Remove</button>
+      </div>
+
+      <div class="time-grid">
+        <div>
+          <label>Start time</label>
+          <input value="${escapeHTML(item.start)}"
+            placeholder="00:00:00,000"
+            onchange="updateSubtitle(${item.id},'start',this.value)">
+        </div>
+        <div>
+          <label>End time</label>
+          <input value="${escapeHTML(item.end)}"
+            placeholder="00:00:03,000"
+            onchange="updateSubtitle(${item.id},'end',this.value)">
+        </div>
+      </div>
+
+      <label>Subtitle text</label>
+      <textarea placeholder="Enter spoken words..."
+        onchange="updateSubtitle(${item.id},'text',this.value)">${escapeHTML(item.text)}</textarea>
+    </article>
+  `).join("");
+}
+
+function updateSubtitle(id,key,value){
+  const item=subtitles.find(x=>x.id===id);
+  if(!item)return;
+  item[key]=value;
+  updateSummary();
+  updatePreview();
+}
+
+function removeSubtitle(id){
+  subtitles=subtitles.filter(x=>x.id!==id);
+  renderSubtitles();
+  updateSummary();
+  updatePreview();
+}
+
+function updatePreview(){
+  const text=document.getElementById("previewText");
+  const last=subtitles.filter(x=>x.text.trim()).slice(-1)[0];
+
+  text.textContent=last?last.text:"Your subtitle will appear here.";
+
+  const style=document.getElementById("subtitleStyle").value;
+  const size=document.getElementById("fontSize").value;
+  const position=document.getElementById("subtitlePosition").value;
+
+  text.style.fontSize=size+"px";
+  text.style.fontWeight=style==="bold"?"bold":"normal";
+  text.style.color=style==="yellow"?"#ffe36e":"white";
+
+  const preview=document.getElementById("subtitlePreview");
+  preview.style.alignItems=
+    position==="Top"?"flex-start":
+    position==="Centre"?"center":"flex-end";
+}
+
+function updateSummary(){
+  const valid=subtitles.filter(x=>x.text.trim()).length;
+
+  document.getElementById("summary").innerHTML=`
+    <strong>Total lines:</strong> ${subtitles.length}<br>
+    <strong>Completed text lines:</strong> ${valid}<br>
+    <strong>Original language:</strong> ${escapeHTML(document.getElementById("sourceLanguage").value)}<br>
+    <strong>Translation:</strong> ${escapeHTML(document.getElementById("targetLanguage").value)}<br>
+    <strong>Export formats:</strong> SRT and VTT
+  `;
+}
+
+function parseTime(value){
+  const normalized=value.trim().replace(",",".");
+  const match=normalized.match(/^(\d{2}):(\d{2}):(\d{2})\.(\d{3})$/);
+  if(!match)return null;
+
+  const hours=Number(match[1]);
+  const minutes=Number(match[2]);
+  const seconds=Number(match[3]);
+  const milliseconds=Number(match[4]);
+
+  if(minutes>59||seconds>59)return null;
+
+  return {
+    total:hours*3600000+minutes*60000+seconds*1000+milliseconds,
+    hours,minutes,seconds,milliseconds
+  };
+}
+
+function validSubtitles(){
+  if(subtitles.length===0){
+    alert("Add at least one subtitle line.");
+    return false;
+  }
+
+  for(const item of subtitles){
+    const start=parseTime(item.start);
+    const end=parseTime(item.end);
+
+    if(!item.text.trim()||!start||!end||end.total<=start.total){
+      alert("Check each line. Enter valid timestamps and subtitle text. End time must be later than start time.");
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function srtTime(value){
+  return value.trim().replace(".",",");
+}
+
+function vttTime(value){
+  return value.trim().replace(",",".");
+}
+
+function downloadFile(content,filename,type){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function exportSRT(){
+  if(!validSubtitles())return;
+
+  const content=subtitles.map((item,index)=>
+    `${index+1}\n${srtTime(item.start)} --> ${srtTime(item.end)}\n${item.text.trim()}`
+  ).join("\n\n");
+
+  downloadFile(content,"motioncraft-subtitles.srt","text/plain");
+}
+
+function exportVTT(){
+  if(!validSubtitles())return;
+
+  const content="WEBVTT\n\n"+subtitles.map(item=>
+    `${vttTime(item.start)} --> ${vttTime(item.end)}\n${item.text.trim()}`
+  ).join("\n\n");
+
+  downloadFile(content,"motioncraft-subtitles.vtt","text/vtt");
+}
+
+document.getElementById("subtitleStyle").addEventListener("change",updatePreview);
+document.getElementById("fontSize").addEventListener("change",updatePreview);
+document.getElementById("subtitlePosition").addEventListener("change",updatePreview);
+document.getElementById("sourceLanguage").addEventListener("change",updateSummary);
+document.getElementById("targetLanguage").addEventListener("change",updateSummary);
+
+updateSummary();
+updatePreview();
+</script>
+
+</body>
+</html>
