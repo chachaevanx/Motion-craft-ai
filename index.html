@@ -1,541 +1,722 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1c">
+<meta name="theme-color" content="#080d20">
 <title>MotionCraft AI | Create Without Limits</title>
-<meta name="description" content="Create AI images, animated stories, talking photos and professional videos with MotionCraft AI.">
 
 <style>
 :root {
-  --bg:#080d1c;
-  --panel:#10182b;
-  --panel2:#151f36;
-  --blue:#3985ff;
-  --violet:#9465ff;
-  --text:#f4f6ff;
-  --muted:#9ba9c4;
-  --border:rgba(255,255,255,.09);
+    --bg: #080d20;
+    --panel: #111a35;
+    --blue: #397bff;
+    --purple: #9b5cff;
+    --cyan: #35d8f2;
+    --white: #ffffff;
+    --muted: #aab5d0;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.app{display:flex;min-height:100vh}
-.sidebar{
-  width:250px;
-  background:#0b1223;
-  border-right:1px solid var(--border);
-  padding:24px 16px;
-  position:fixed;
-  top:0;bottom:0;left:0;
-  overflow-y:auto;
-  z-index:20;
+
+html {
+    scroll-behavior: smooth;
 }
-.brand{
-  display:flex;align-items:center;gap:11px;
-  font-size:19px;font-weight:800;
-  margin:4px 8px 34px;
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
 }
-.logo{
-  width:38px;height:38px;border-radius:12px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--blue),var(--violet));
-  font-size:21px;
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
-.nav-label{
-  color:#687895;font-size:10px;font-weight:bold;
-  letter-spacing:1.5px;margin:22px 10px 10px;
+
+button {
+    font: inherit;
+    cursor: pointer;
 }
-.nav-item{
-  width:100%;display:flex;align-items:center;gap:12px;
-  padding:12px 13px;border-radius:10px;
-  color:var(--muted);border:0;background:transparent;
-  text-align:left;margin:3px 0;font-size:13px;
+
+header {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    position: relative;
+    z-index: 5;
+    background: rgba(8,13,32,.92);
 }
-.nav-item:hover,.nav-item.active{
-  background:linear-gradient(90deg,rgba(57,133,255,.19),rgba(148,101,255,.10));
-  color:white;
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -.8px;
 }
-.nav-icon{font-size:17px;width:20px;text-align:center}
-.sidebar-bottom{
-  margin-top:30px;padding:15px;
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;
+
+.logo span {
+    color: var(--cyan);
 }
-.sidebar-bottom p{font-size:12px;color:var(--muted);line-height:1.6}
-.sidebar-bottom button{margin-top:12px;width:100%}
-.main{margin-left:250px;width:calc(100% - 250px)}
-.topbar{
-  height:75px;padding:0 34px;
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(8,13,28,.92);
-  position:sticky;top:0;z-index:10;
+
+.header-actions {
+    display: flex;
+    gap: 10px;
 }
-.menu-btn{display:none}
-.top-actions{display:flex;align-items:center;gap:12px}
-.credits{
-  border:1px solid var(--border);background:var(--panel);
-  padding:10px 13px;border-radius:10px;font-size:12px;
-  color:#d8e4ff;
+
+.btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: .25s;
 }
-.btn{
-  border:0;border-radius:10px;padding:11px 17px;
-  background:linear-gradient(120deg,var(--blue),var(--violet));
-  color:white;font-weight:bold;font-size:12px;
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
 }
-.btn:hover{filter:brightness(1.12)}
-.btn-outline{
-  border:1px solid var(--border);background:var(--panel);
-  color:white;border-radius:10px;padding:10px 15px;font-size:12px;
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid #52648e;
 }
-.content{padding:32px;max-width:1450px;margin:auto}
-.welcome{
-  border:1px solid rgba(119,135,255,.2);
-  background:
-    radial-gradient(circle at 85% 20%,rgba(148,101,255,.23),transparent 35%),
-    radial-gradient(circle at 60% 100%,rgba(57,133,255,.16),transparent 40%),
-    #101a31;
-  border-radius:20px;padding:42px 38px;
-  position:relative;overflow:hidden;
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(110deg,var(--blue),var(--purple));
 }
-.eyebrow{
-  color:#9abaff;font-size:11px;font-weight:bold;
-  letter-spacing:2px;text-transform:uppercase;
+
+.hero {
+    min-height: 660px;
+    padding: 75px 7% 55px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 45px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
-.welcome h1{
-  font-size:clamp(30px,5vw,48px);
-  line-height:1.13;margin:17px 0 13px;
-  max-width:650px;
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: #263cbd;
+    filter: blur(150px);
+    opacity: .22;
+    top: 20px;
+    right: -100px;
 }
-.gradient-text{
-  background:linear-gradient(90deg,#67a8ff,#b58aff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
-.welcome p{
-  color:#b5c2dc;font-size:14px;line-height:1.8;
-  max-width:570px;
+
+.tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid rgba(53,216,242,.4);
+    border-radius: 30px;
+    color: var(--cyan);
+    background: rgba(53,216,242,.08);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 23px;
 }
-.welcome-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.section{margin-top:36px}
-.section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin-bottom:17px;
+
+h1 {
+    font-size: clamp(40px,6vw,70px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 23px;
 }
-.section-head h2{font-size:19px}
-.section-head p{font-size:12px;color:var(--muted);margin-top:6px}
-.tools-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
+
+.gradient-text {
+    background: linear-gradient(90deg,#49d8ff,#9b72ff,#ed79df);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
-.tool-card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:20px;min-height:170px;
-  transition:.2s;cursor:pointer;
+
+.intro {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 17px;
+    max-width: 570px;
+    margin-bottom: 30px;
 }
-.tool-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(105,145,255,.55);
-  background:var(--panel2);
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
 }
-.tool-icon{
-  width:43px;height:43px;border-radius:12px;
-  display:grid;place-items:center;font-size:21px;
-  background:linear-gradient(135deg,rgba(57,133,255,.22),rgba(148,101,255,.22));
-  margin-bottom:17px;
+
+.hero-buttons .btn {
+    padding: 15px 24px;
 }
-.tool-card h3{font-size:14px;margin-bottom:8px}
-.tool-card p{font-size:12px;line-height:1.6;color:var(--muted)}
-.tool-arrow{color:#83aaff;float:right}
-.feature-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+
+.note {
+    color: #8290b2;
+    font-size: 12px;
+    margin-top: 20px;
+    line-height: 1.6;
 }
-.feature{
-  padding:19px;background:#0e172a;
-  border:1px solid var(--border);border-radius:13px;
+
+.showcase {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
 }
-.feature strong{font-size:13px}
-.feature p{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}
-.page{display:none}
-.page.active{display:block}
-.page-title{font-size:25px;margin-bottom:8px}
-.page-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px}
-.empty-state{
-  text-align:center;padding:55px 20px;
-  border:1px dashed #35425e;border-radius:16px;
-  background:rgba(16,24,43,.55);
+
+.showcase-card {
+    position: absolute;
+    width: 230px;
+    height: 310px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 25px 70px rgba(0,0,0,.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    animation: float 5s ease-in-out infinite;
 }
-.empty-state .big-icon{font-size:38px;margin-bottom:15px}
-.empty-state h3{font-size:17px;margin-bottom:9px}
-.empty-state p{color:var(--muted);font-size:12px;line-height:1.7}
-.gallery-lock{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:35px 20px;text-align:center;
+
+.showcase-card h3 {
+    font-size: 21px;
+    margin-bottom: 7px;
+    text-shadow: 0 2px 8px #000;
 }
-.gallery-lock .lock{font-size:35px;margin-bottom:15px}
-.gallery-lock p{font-size:13px;color:var(--muted);line-height:1.7;margin:10px auto 18px;max-width:420px}
-.modal{
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);
-  z-index:50;align-items:center;justify-content:center;padding:18px;
+
+.showcase-card p {
+    font-size: 12px;
+    color: #eee;
+    text-shadow: 0 2px 8px #000;
 }
-.modal.show{display:flex}
-.modal-box{
-  width:100%;max-width:410px;background:#111a2d;
-  border:1px solid var(--border);border-radius:18px;
-  padding:27px;position:relative;
+
+.card-one {
+    background:
+    linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),
+    radial-gradient(circle at 60% 25%,#ffcf85 0 7%,transparent 8%),
+    linear-gradient(145deg,#ee7c54,#7b367d,#142b66);
+    transform: translateX(-105px) rotate(-12deg);
 }
-.close{
-  position:absolute;right:18px;top:15px;
-  background:none;border:0;color:white;font-size:24px;
+
+.card-two {
+    z-index: 2;
+    background:
+    linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),
+    radial-gradient(circle at 50% 30%,#f9c5a5 0 12%,transparent 13%),
+    linear-gradient(145deg,#4c9dff,#6739b7,#111c43);
+    animation-delay: -1.5s;
 }
-.modal-box h2{font-size:22px;margin-bottom:8px}
-.modal-box>p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:20px}
-.field{margin:13px 0}
-.field label{display:block;font-size:12px;margin-bottom:7px;color:#c5d1e8}
-.field input{
-  width:100%;padding:13px;border-radius:9px;
-  border:1px solid var(--border);background:#091225;
-  color:white;outline:none;
+
+.card-three {
+    background:
+    linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),
+    radial-gradient(circle at 50% 28%,#e8b9ff 0 10%,transparent 11%),
+    linear-gradient(145deg,#20a6a6,#224c8e,#17153f);
+    transform: translateX(105px) rotate(12deg);
+    animation-delay: -3s;
 }
-.field input:focus{border-color:var(--blue)}
-.modal-box .btn{width:100%;margin-top:12px}
-.switch-auth{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
-.switch-auth span{color:#8eb5ff;cursor:pointer}
-.notice{font-size:10px;color:#7585a2;line-height:1.6;margin-top:14px}
-.mobile-overlay{display:none}
-footer{
-  padding:35px 0 15px;text-align:center;
-  color:#667692;font-size:11px;
+
+@keyframes float {
+    0%,100% { margin-top: 0; }
+    50% { margin-top: -18px; }
 }
-@media(max-width:1000px){
-  .tools-grid{grid-template-columns:repeat(2,1fr)}
-  .feature-grid{grid-template-columns:repeat(2,1fr)}
+
+.section {
+    padding: 75px 7%;
+    text-align: center;
 }
-@media(max-width:700px){
-  .sidebar{transform:translateX(-100%);transition:.25s}
-  .sidebar.open{transform:translateX(0)}
-  .mobile-overlay.show{
-    display:block;position:fixed;inset:0;
-    background:rgba(0,0,0,.6);z-index:15;
-  }
-  .main{margin-left:0;width:100%}
-  .topbar{height:65px;padding:0 15px}
-  .menu-btn{
-    display:block;background:none;border:0;
-    color:white;font-size:23px;margin-right:12px;
-  }
-  .topbar-left{display:flex;align-items:center}
-  .topbar-title{font-size:14px;font-weight:bold}
-  .credits{display:none}
-  .top-actions{gap:7px}
-  .top-actions .btn,.top-actions .btn-outline{padding:9px 10px;font-size:11px}
-  .content{padding:17px}
-  .welcome{padding:29px 21px}
-  .welcome h1{font-size:32px}
-  .welcome p{font-size:13px}
-  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .tool-card{padding:15px;min-height:165px}
-  .tool-card h3{font-size:13px}
-  .tool-card p{font-size:11px}
-  .feature-grid{grid-template-columns:1fr}
-  .section-head h2{font-size:17px}
+
+.section h2 {
+    font-size: clamp(28px,4vw,42px);
+    margin-bottom: 15px;
 }
-@media(max-width:360px){
-  .tools-grid{grid-template-columns:1fr}
+
+.section-description {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 35px;
+    line-height: 1.7;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    text-align: left;
+}
+
+.feature {
+    background: linear-gradient(145deg,#151f40,#0e1730);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 155px;
+}
+
+.feature-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+
+.feature p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.join-section {
+    margin: 25px 7% 75px;
+    padding: 55px 25px;
+    border-radius: 22px;
+    text-align: center;
+    background: linear-gradient(120deg,#163d8e,#4b2789);
+}
+
+.join-section p {
+    color: #e0e6ff;
+    margin: 15px auto 25px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+footer {
+    padding: 35px 7%;
+    border-top: 1px solid rgba(255,255,255,.09);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer a {
+    color: var(--cyan);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0,0,0,.8);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 420px;
+    background: #111a35;
+    border: 1px solid #35466f;
+    border-radius: 18px;
+    padding: 28px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-box h2 {
+    margin-bottom: 10px;
+}
+
+.modal-box > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 13px;
+    border: 1px solid #394a70;
+    border-radius: 9px;
+    background: #091127;
+    color: white;
+    outline: none;
+}
+
+.modal-box input:focus {
+    border-color: var(--cyan);
+}
+
+.modal-box .btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.switch {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.switch a {
+    color: var(--cyan);
+    cursor: pointer;
+}
+
+.form-message {
+    color: #ffd28a;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 14px;
+}
+
+@media(max-width:800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    .intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .showcase {
+        min-height: 370px;
+        margin-top: 15px;
+    }
+
+    .showcase-card {
+        width: 175px;
+        height: 260px;
+    }
+
+    .card-one { transform: translateX(-75px) rotate(-12deg); }
+    .card-three { transform: translateX(75px) rotate(12deg); }
+
+    .feature-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px) {
+    header {
+        padding: 14px 4%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .header-actions .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-card {
+        width: 145px;
+        height: 225px;
+        padding: 13px;
+    }
+
+    .card-one { transform: translateX(-62px) rotate(-12deg); }
+    .card-three { transform: translateX(62px) rotate(12deg); }
+
+    .showcase-card h3 {
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
-<aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="logo">✦</div>
-    <span>MotionCraft <span class="gradient-text">AI</span></span>
-  </div>
+<header>
+    <a class="logo" href="index.html">MOTION<span>CRAFT</span> AI</a>
 
-  <div class="nav-label">MAIN MENU</div>
-  <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span> Home</button>
-  <button class="nav-item" data-page="create"><span class="nav-icon">✧</span> Create</button>
-  <button class="nav-item" data-page="projects"><span class="nav-icon">▣</span> My Projects</button>
-  <button class="nav-item" data-page="characters"><span class="nav-icon">♙</span> My Characters</button>
-
-  <div class="nav-label">MY LIBRARY</div>
-  <button class="nav-item" data-page="media"><span class="nav-icon">▧</span> Photos & Audio</button>
-  <button class="nav-item" data-page="videos"><span class="nav-icon">▶</span> My Videos</button>
-  <button class="nav-item" data-page="downloads"><span class="nav-icon">↓</span> Downloads</button>
-
-  <div class="nav-label">COMMUNITY</div>
-  <button class="nav-item" data-page="gallery"><span class="nav-icon">◈</span> Public Gallery</button>
-
-  <div class="nav-label">ACCOUNT</div>
-  <button class="nav-item" data-page="credits"><span class="nav-icon">◉</span> Buy Credits</button>
-  <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
-
-  <div class="sidebar-bottom">
-    <strong style="font-size:13px">Your creative space</strong>
-    <p>Sign in to save projects, manage credits and share your creations.</p>
-    <button class="btn" onclick="openAuth('signup')">Create Account</button>
-  </div>
-</aside>
-
-<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
-
-<main class="main">
-<header class="topbar">
-  <div class="topbar-left">
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-    <span class="topbar-title">MotionCraft AI Studio</span>
-  </div>
-  <div class="top-actions">
-    <div class="credits">✦ Credits: <strong>Sign in</strong></div>
-    <button class="btn-outline" onclick="openAuth('login')">Log in</button>
-    <button class="btn" onclick="openAuth('signup')">Sign up</button>
-  </div>
+    <div class="header-actions">
+        <button class="btn btn-outline" onclick="openModal('signin')">Sign In</button>
+        <button class="btn btn-primary" onclick="openModal('signup')">Sign Up</button>
+    </div>
 </header>
 
-<div class="content">
+<main>
 
-<!-- HOME -->
-<section class="page active" id="home">
-  <div class="welcome">
-    <div class="eyebrow">YOUR AI CREATIVE STUDIO</div>
-    <h1>Your imagination.<br><span class="gradient-text">Your creation.</span></h1>
-    <p>Create stunning AI images, animate photographs, build stories, produce talking characters and edit professional videos — all in one creative workspace.</p>
-    <div class="welcome-actions">
-      <button class="btn" onclick="showPage('create')">✦ Start Creating</button>
-      <button class="btn-outline" onclick="openAuth('signup')">Create Free Account</button>
+<section class="hero">
+    <div class="hero-content">
+        <div class="tag">YOUR CREATIVE WORLD STARTS HERE</div>
+
+        <h1>
+            Turn Your Ideas Into
+            <span class="gradient-text">Amazing Creations.</span>
+        </h1>
+
+        <p class="intro">
+            Welcome to MotionCraft AI — your creative space for transforming
+            photos, stories, scripts and imagination into exciting visual
+            experiences. Create characters, animate scenes, produce videos
+            and bring your ideas to life in one creative studio.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="openModal('signup')">
+                Create Free Account
+            </button>
+
+            <button class="btn btn-outline" onclick="openModal('signin')">
+                Sign In
+            </button>
+        </div>
+
+        <p class="note">
+            Join MotionCraft AI and explore a new world of digital creativity.
+        </p>
     </div>
-  </div>
 
-  <div class="section">
-    <div class="section-head">
-      <div><h2>Creative tools</h2><p>Choose what you want to create today.</p></div>
+    <div class="showcase">
+        <div class="showcase-card card-one">
+            <h3>Creative Stories</h3>
+            <p>Imagine it. Build it. Animate it.</p>
+        </div>
+
+        <div class="showcase-card card-two">
+            <h3>AI Characters</h3>
+            <p>Bring your characters to life.</p>
+        </div>
+
+        <div class="showcase-card card-three">
+            <h3>Video Creation</h3>
+            <p>Turn your imagination into motion.</p>
+        </div>
     </div>
-    <div class="tools-grid" id="homeTools"></div>
-  </div>
+</section>
 
-  <div class="section">
-    <div class="section-head"><div><h2>Made for creators</h2><p>Everything you need in one workspace.</p></div></div>
+<section class="section">
+    <h2>One Studio. Endless Possibilities.</h2>
+
+    <p class="section-description">
+        Explore creative tools designed to help you develop ideas,
+        design visuals, create stories and plan professional media projects.
+    </p>
+
     <div class="feature-grid">
-      <div class="feature"><strong>☁️ Automatic cloud saving</strong><p>Continue unfinished projects when you return to your account.</p></div>
-      <div class="feature"><strong>🎭 Character library</strong><p>Save and reuse your characters across different scenes.</p></div>
-      <div class="feature"><strong>🎬 Professional editing</strong><p>Arrange scenes, audio, transitions, captions and effects.</p></div>
-      <div class="feature"><strong>📱 Social media exports</strong><p>Prepare content for TikTok, YouTube, Instagram and WhatsApp.</p></div>
-      <div class="feature"><strong>💳 M-Pesa credits</strong><p>Purchase credits and see the cost before starting generation.</p></div>
-      <div class="feature"><strong>🌍 Creator community</strong><p>Publish selected creations and interact with other creators.</p></div>
+
+        <div class="feature">
+            <div class="feature-icon">🎨</div>
+            <h3>AI Photo & Image Creation</h3>
+            <p>Edit photographs, design images and explore different visual styles.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎬</div>
+            <h3>Video Creation</h3>
+            <p>Develop video concepts, scenes and creative visual projects.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🧑‍🎤</div>
+            <h3>Talking Photos</h3>
+            <p>Explore virtual presenters and character-based video concepts.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📖</div>
+            <h3>Story Animation</h3>
+            <p>Build characters, scenes, dialogue and imaginative stories.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎧</div>
+            <h3>Audio & Voice Studio</h3>
+            <p>Plan narration, dialogue and sound for creative projects.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">✂️</div>
+            <h3>Creative Editing</h3>
+            <p>Organise media, edit projects and prepare content for sharing.</p>
+        </div>
+
     </div>
-  </div>
 </section>
 
-<!-- CREATE -->
-<section class="page" id="create">
-  <h1 class="page-title">Create something amazing</h1>
-  <p class="page-desc">Choose a creative tool to begin. Actual generation will be connected after the frontend is ready.</p>
-  <div class="tools-grid" id="allTools"></div>
+<section class="join-section">
+    <h2>Your Imagination. Your Characters. Your Scenes.</h2>
+
+    <p>
+        Start your creative journey with MotionCraft AI.
+        Create an account to access your personal creative workspace.
+    </p>
+
+    <button class="btn btn-primary" onclick="openModal('signup')">
+        Join MotionCraft AI
+    </button>
 </section>
 
-<!-- PROJECTS -->
-<section class="page" id="projects">
-  <h1 class="page-title">My Projects</h1>
-  <p class="page-desc">Your saved and unfinished creative work.</p>
-  <div class="empty-state">
-    <div class="big-icon">▣</div>
-    <h3>Your projects will appear here</h3>
-    <p>Sign in to save projects and continue working on them later.</p>
-    <br><button class="btn" onclick="openAuth('signup')">Create Account</button>
-  </div>
-</section>
-
-<section class="page" id="characters">
-  <h1 class="page-title">My Characters</h1>
-  <p class="page-desc">Keep your favourite characters and reuse their appearance and voices.</p>
-  <div class="empty-state"><div class="big-icon">♙</div><h3>Your character library</h3><p>Saved characters will appear here after you sign in.</p></div>
-</section>
-
-<section class="page" id="media">
-  <h1 class="page-title">Photos & Audio</h1>
-  <p class="page-desc">Organize your uploaded photographs, soundtracks, narration and audio files.</p>
-  <div class="empty-state"><div class="big-icon">▧</div><h3>Your media library</h3><p>Your private uploaded media will be available here.</p></div>
-</section>
-
-<section class="page" id="videos">
-  <h1 class="page-title">My Videos</h1>
-  <p class="page-desc">Replay and manage your completed videos.</p>
-  <div class="empty-state"><div class="big-icon">▶</div><h3>No videos yet</h3><p>Completed videos will be saved in your private cloud library.</p></div>
-</section>
-
-<section class="page" id="downloads">
-  <h1 class="page-title">Downloads</h1>
-  <p class="page-desc">Access your completed videos, images, posters and other exported files.</p>
-  <div class="empty-state"><div class="big-icon">↓</div><h3>Your downloads will appear here</h3><p>Sign in to access your download history.</p></div>
-</section>
-
-<!-- GALLERY -->
-<section class="page" id="gallery">
-  <h1 class="page-title">Creator Gallery</h1>
-  <p class="page-desc">Discover videos and creative work shared by MotionCraft AI members.</p>
-  <div class="gallery-lock">
-    <div class="lock">🔐</div>
-    <h2>Members-only community</h2>
-    <p>You must have a MotionCraft AI account and be logged in to watch public videos, like, comment and interact with creators.</p>
-    <button class="btn" onclick="openAuth('login')">Log in to Continue</button>
-    <button class="btn-outline" onclick="openAuth('signup')" style="margin-left:7px">Join MotionCraft AI</button>
-  </div>
-</section>
-
-<section class="page" id="credits">
-  <h1 class="page-title">Credits & Payments</h1>
-  <p class="page-desc">Purchase MotionCraft AI credits using M-Pesa. Your balance and transactions will appear here after account integration.</p>
-  <div class="empty-state"><div class="big-icon">◉</div><h3>Manage your credits</h3><p>Sign in to view your balance and purchase credits.</p><br><button class="btn" onclick="openAuth('login')">Log in</button></div>
-</section>
-
-<section class="page" id="settings">
-  <h1 class="page-title">Account Settings</h1>
-  <p class="page-desc">Manage your account, privacy and preferences.</p>
-  <div class="empty-state"><div class="big-icon">⚙</div><h3>Your account settings</h3><p>Sign in to manage your profile and account preferences.</p><br><button class="btn" onclick="openAuth('login')">Log in</button></div>
-</section>
-
-<footer>© 2026 MotionCraft AI · Your imagination. Your creation.</footer>
-</div>
 </main>
-</div>
 
-<!-- AUTH MODAL -->
-<div class="modal" id="authModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeAuth()">×</button>
-    <div class="brand" style="margin:0 0 24px">
-      <div class="logo">✦</div>
-      <span>MotionCraft <span class="gradient-text">AI</span></span>
+<footer>
+    <p><strong>MotionCraft AI</strong></p>
+    <p>Your imagination. Your characters. Your scenes. Your creation.</p>
+    <p>
+        Email:
+        <a href="mailto:chachaevanx@gmail.com">chachaevanx@gmail.com</a>
+    </p>
+    <p>
+        Phone / WhatsApp:
+        <a href="https://wa.me/254799446312" target="_blank" rel="noopener">
+            0799446312
+        </a>
+    </p>
+    <p>© 2026 MotionCraft AI. All rights reserved.</p>
+</footer>
+
+<!-- SIGN UP AND SIGN IN MODAL -->
+
+<div class="modal" id="authModal" onclick="outsideClose(event)">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
+
+        <div id="signupForm">
+            <h2>Create Your Account</h2>
+            <p>Join MotionCraft AI and prepare to explore your creative studio.</p>
+
+            <form onsubmit="showNotice(event)">
+                <input type="text" placeholder="Full name" required>
+                <input type="email" placeholder="Email address" required>
+                <input type="password" placeholder="Create password" minlength="8" required>
+                <input type="password" placeholder="Confirm password" minlength="8" required>
+
+                <button class="btn btn-primary" type="submit">Create Account</button>
+            </form>
+
+            <div class="switch">
+                Already registered?
+                <a onclick="openModal('signin')">Sign In</a>
+            </div>
+        </div>
+
+        <div id="signinForm" style="display:none">
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your MotionCraft AI creative workspace.</p>
+
+            <form onsubmit="showNotice(event)">
+                <input type="email" placeholder="Email address" required>
+                <input type="password" placeholder="Password" required>
+
+                <button class="btn btn-primary" type="submit">Sign In</button>
+            </form>
+
+            <div class="switch">
+                New to MotionCraft AI?
+                <a onclick="openModal('signup')">Create Account</a>
+            </div>
+        </div>
+
+        <div class="form-message" id="formMessage">
+            Account registration and login will be activated when the secure
+            backend is connected. No password is stored by this preview.
+        </div>
     </div>
-    <h2 id="authTitle">Create your account</h2>
-    <p id="authDesc">Join MotionCraft AI and start building your creative projects.</p>
-
-    <form id="authForm" onsubmit="event.preventDefault(); alert('Account services will be connected in the backend stage.');">
-      <div class="field" id="nameField">
-        <label>Full name</label>
-        <input type="text" placeholder="Enter your name">
-      </div>
-      <div class="field">
-        <label>Email address</label>
-        <input type="email" placeholder="you@example.com" required>
-      </div>
-      <div class="field">
-        <label>Password</label>
-        <input type="password" placeholder="Enter password" required minlength="8">
-      </div>
-      <button class="btn" type="submit" id="authSubmit">Create Account</button>
-    </form>
-    <div class="switch-auth" id="authSwitch">Already registered? <span onclick="openAuth('login')">Log in</span></div>
-    <p class="notice">Authentication is a frontend preview at this stage. Secure registration, Google sign-in and password recovery will be connected to the backend before launch.</p>
-  </div>
 </div>
 
 <script>
-const tools = [
-  {icon:"🖼️",name:"AI Photo Editor",desc:"Edit photos, change backgrounds, remove objects and create professional portraits."},
-  {icon:"🎨",name:"AI Image Generator",desc:"Turn written descriptions into original AI images."},
-  {icon:"🎬",name:"AI Video Generator",desc:"Create videos from scripts, ideas and visual prompts."},
-  {icon:"🧑‍🤝‍🧑",name:"Conversation Videos",desc:"Create multi-character videos with distinct dialogue and voices."},
-  {icon:"📖",name:"Story Animation",desc:"Transform written stories into animated scenes."},
-  {icon:"🎙️",name:"AI Talking Photos",desc:"Make photographs speak using scripts or uploaded audio."},
-  {icon:"🎭",name:"Virtual Presenters",desc:"Create presenter videos with voice and synchronized lip movement."},
-  {icon:"🎧",name:"Audio & Voice Studio",desc:"Work with narration, uploaded audio, music and sound effects."},
-  {icon:"🎞️",name:"Scene Creator",desc:"Build scenes with characters, locations, dialogue and camera angles."},
-  {icon:"✂️",name:"Professional Video Editor",desc:"Edit timelines, sound, captions, transitions and visual effects."},
-  {icon:"📋",name:"Storyboard Creator",desc:"Plan your video scene by scene before generating it."},
-  {icon:"🪄",name:"Poster & Thumbnail Designer",desc:"Create attractive posters and video thumbnails."},
-  {icon:"🌄",name:"Background Remover",desc:"Remove or replace image backgrounds."},
-  {icon:"💬",name:"Subtitles & Translation",desc:"Add subtitles and translate supported languages."}
-];
+const modal = document.getElementById("authModal");
 
-function makeToolCards(target){
-  const el=document.getElementById(target);
-  el.innerHTML=tools.map((t,i)=>`
-    <div class="tool-card" onclick="openTool(${i})">
-      <span class="tool-arrow">↗</span>
-      <div class="tool-icon">${t.icon}</div>
-      <h3>${t.name}</h3>
-      <p>${t.desc}</p>
-    </div>
-  `).join("");
+function openModal(type) {
+    modal.classList.add("active");
+
+    document.getElementById("signupForm").style.display =
+        type === "signup" ? "block" : "none";
+
+    document.getElementById("signinForm").style.display =
+        type === "signin" ? "block" : "none";
+
+    document.getElementById("formMessage").textContent =
+        "Registration and login will be activated when secure backend authentication is connected. This preview does not store passwords.";
 }
 
-function showPage(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
-  const section=document.getElementById(page);
-  if(section) section.classList.add("active");
-  const nav=document.querySelector(`[data-page="${page}"]`);
-  if(nav) nav.classList.add("active");
-  document.getElementById("sidebar").classList.remove("open");
-  document.getElementById("overlay").classList.remove("show");
-  window.scrollTo({top:0,behavior:"smooth"});
+function closeModal() {
+    modal.classList.remove("active");
 }
 
-document.querySelectorAll(".nav-item").forEach(btn=>{
-  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+function outsideClose(event) {
+    if (event.target === modal) {
+        closeModal();
+    }
+}
+
+function showNotice(event) {
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+        "This is currently a frontend preview. Your account has NOT been created or signed in. Secure backend authentication will be connected next.";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
 });
-
-
-function openTool(index){
-  const tool = tools[index];
-  alert(tool.name + " interface will be built in the next frontend stage.");
-}
-
-function toggleMenu(){
-  document.getElementById("sidebar").classList.toggle("open");
-  document.getElementById("overlay").classList.toggle("show");
-}
-
-function openAuth(type){
-  const signup = type === "signup";
-
-  document.getElementById("authTitle").textContent =
-    signup ? "Create your account" : "Welcome back";
-
-  document.getElementById("authDesc").textContent =
-    signup
-      ? "Join MotionCraft AI and start building your creative projects."
-      : "Log in to continue to your creative workspace.";
-
-  document.getElementById("authSubmit").textContent =
-    signup ? "Create Account" : "Log In";
-
-  document.getElementById("nameField").style.display =
-    signup ? "block" : "none";
-
-  document.getElementById("authSwitch").innerHTML = signup
-    ? 'Already registered? <span onclick="openAuth(\'login\')">Log in</span>'
-    : 'New to MotionCraft AI? <span onclick="openAuth(\'signup\')">Create an account</span>';
-
-  document.getElementById("authModal").classList.add("show");
-}
-
-function closeAuth(){
-  document.getElementById("authModal").classList.remove("show");
-}
-
-document.getElementById("authModal").addEventListener("click", function(event){
-  if(event.target.id === "authModal"){
-    closeAuth();
-  }
-});
-
-makeToolCards("homeTools");
-makeToolCards("allTools");
-
 </script>
+
 </body>
-</html>
+          </html>
+          
