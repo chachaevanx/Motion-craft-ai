@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>AI Talking Photos | MotionCraft AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1c;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.brand{font-size:19px;font-weight:bold}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#3985ff,#9465ff);width:36px;height:36px;border-radius:11px;margin-right:9px}
+a{color:#91baff;text-decoration:none;font-size:13px}
+main{max-width:1050px;margin:auto;padding:30px 20px}
+h1{font-size:28px;margin-bottom:9px}
+.subtitle{color:#9ba9c4;font-size:13px;line-height:1.7;margin-bottom:24px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#10182b;border:1px solid #263149;border-radius:15px;padding:21px}
+h2{font-size:16px;margin-bottom:17px}
+.field{margin-bottom:17px}
+label{display:block;font-size:12px;color:#c6d2e9;margin-bottom:8px}
+input,textarea,select{width:100%;padding:12px;background:#091225;color:white;border:1px solid #30405e;border-radius:9px;font:13px Arial}
+textarea{min-height:120px;resize:vertical}
+button{cursor:pointer}
+.upload{border:1px dashed #5574a8;background:#0b1427;border-radius:12px;padding:25px 15px;text-align:center}
+.upload input{margin-top:13px;border:0;background:transparent}
+.preview{width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin-top:15px;display:none}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.price-box{background:linear-gradient(135deg,rgba(57,133,255,.14),rgba(148,101,255,.12));border:1px solid #34466c;padding:19px;border-radius:12px;margin:16px 0}
+.price{font-size:32px;font-weight:bold;margin:8px 0}
+.price small{font-size:12px;color:#aab9d5;font-weight:normal}
+.note{font-size:11px;color:#9ba9c4;line-height:1.8}
+.primary{width:100%;padding:14px;border:0;border-radius:9px;background:linear-gradient(120deg,#3985ff,#9465ff);color:white;font-weight:bold}
+.secondary{background:#202c43;color:white;border:0;padding:11px 14px;border-radius:8px;font-size:12px}
+.preview-box{background:#0b1427;border:1px dashed #405174;border-radius:12px;padding:20px;min-height:220px;text-align:center}
+.avatar{width:90px;height:90px;border-radius:50%;background:#182b4d;display:grid;place-items:center;font-size:35px;margin:10px auto 16px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.status{font-size:11px;color:#9ba9c4;line-height:1.8;margin-top:13px}
+footer{text-align:center;color:#687895;font-size:11px;padding:35px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}}
+@media(max-width:420px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand"><span class="logo">✦</span>MotionCraft AI</div>
+ <a href="index.html">← Back to Studio</a>
+</header>
+
+<main>
+<h1>AI Talking Photos & Virtual Presenters</h1>
+<p class="subtitle">Bring a photograph to life. Add your own words or audio and prepare a virtual presenter with synchronized speaking animation.</p>
+
+<div class="layout">
+
+<section class="panel">
+ <h2>01. Choose your photograph</h2>
+
+ <div class="upload">
+  <div style="font-size:35px">📷</div>
+  <strong style="font-size:13px">Upload a clear face photograph</strong>
+  <p class="note">Use a photograph you own or have permission to animate.</p>
+  <input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
+  <img id="photoPreview" class="preview" alt="Uploaded photo preview">
+ </div>
+
+ <h2 style="margin-top:25px">02. Add your speech</h2>
+
+ <div class="field">
+  <label>Choose input method</label>
+  <select id="inputMode">
+   <option value="text">Type a script</option>
+   <option value="audio">Upload recorded audio</option>
+  </select>
+ </div>
+
+ <div class="field" id="scriptArea">
+  <label>Your speaking script</label>
+  <textarea id="script" placeholder="Write what your virtual presenter should say..."></textarea>
+ </div>
+
+ <div class="field" id="audioArea" style="display:none">
+  <label>Upload your recorded audio</label>
+  <input type="file" id="audio" accept="audio/*">
+  <p class="note">Use audio you own or have permission to use.</p>
+ </div>
+
+ <h2 style="margin-top:22px">03. Presenter voice</h2>
+
+ <div class="options">
+  <div class="field">
+   <label>Language</label>
+   <select id="language">
+    <option>English</option>
+    <option>Kiswahili</option>
+    <option>Sheng</option>
+    <option>French</option>
+    <option>Arabic</option>
+    <option>Other supported language</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Voice preference</label>
+   <select id="voice">
+    <option>Female voice</option>
+    <option>Male voice</option>
+    <option>Natural voice</option>
+    <option>My uploaded audio</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Accent</label>
+   <select id="accent">
+    <option>Neutral</option>
+    <option>Kenyan English</option>
+    <option>British English</option>
+    <option>American English</option>
+    <option>East African Swahili</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Video format</label>
+   <select id="format">
+    <option value="9:16">Portrait 9:16</option>
+    <option value="16:9">Landscape 16:9</option>
+    <option value="1:1">Square 1:1</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="field">
+  <label>Presenter background</label>
+  <select id="background">
+   <option>Keep original background</option>
+   <option>Professional office</option>
+   <option>Modern studio</option>
+   <option>Outdoor environment</option>
+   <option>Plain background</option>
+   <option>AI-generated background</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Video quality</label>
+  <select id="quality">
+   <option value="480">480p</option>
+   <option value="720">720p</option>
+   <option value="1080">1080p</option>
+  </select>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>04. Presenter preview</h2>
+
+ <div class="preview-box">
+  <div class="avatar" id="avatar">👤</div>
+  <strong id="previewName">Your virtual presenter</strong>
+  <p class="note" style="margin-top:8px">Your uploaded photograph will appear here.</p>
+ </div>
+
+ <div class="price-box">
+  <div class="note">ESTIMATED GENERATION PRICE</div>
+  <div class="price"><span id="price">40</span> <small>credits</small></div>
+  <p class="note">Base rate: 40 credits per 30 seconds. Longer videos are priced according to duration and generation requirements.</p>
+ </div>
+
+ <button class="primary" onclick="prepareVideo()">✦ Prepare Talking Photo</button>
+ <p class="status" id="status">Complete the form to prepare your presenter request.</p>
+
+ <div style="margin-top:25px">
+  <h2>What this tool will support</h2>
+  <p class="note">• Natural-looking speaking animation.</p>
+  <p class="note">• Lip synchronization with speech.</p>
+  <p class="note">• Typed scripts or uploaded recordings.</p>
+  <p class="note">• Different voices, languages and accents where supported.</p>
+  <p class="note">• Professional presenter backgrounds.</p>
+  <p class="note">• Social-media video formats.</p>
+ </div>
+
+ <p class="status">This is currently a frontend interface. AI speech generation, lip synchronization, payment and video export will be connected during backend integration.</p>
+</section>
+</div>
+</main>
+
+<footer>© 2026 MotionCraft AI · Create beyond imagination.</footer>
+
+<script>
+const photo=document.getElementById("photo");
+const photoPreview=document.getElementById("photoPreview");
+const avatar=document.getElementById("avatar");
+const inputMode=document.getElementById("inputMode");
+
+photo.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(file.size>10*1024*1024){
+  alert("Please select an image smaller than 10 MB.");
+  this.value="";
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ photoPreview.src=url;
+ photoPreview.style.display="block";
+ avatar.innerHTML="";
+ const image=document.createElement("img");
+ image.src=url;
+ image.alt="Presenter";
+ avatar.appendChild(image);
+});
+
+inputMode.addEventListener("change",function(){
+ const audioMode=this.value==="audio";
+ document.getElementById("scriptArea").style.display=audioMode?"none":"block";
+ document.getElementById("audioArea").style.display=audioMode?"block":"none";
+});
+
+function prepareVideo(){
+ const image=photo.files[0];
+ const audioMode=inputMode.value==="audio";
+ const script=document.getElementById("script").value.trim();
+ const audio=document.getElementById("audio").files[0];
+
+ if(!image){
+  alert("Please upload a photograph first.");
+  return;
+ }
+
+ if(audioMode&&!audio){
+  alert("Please upload your recorded audio.");
+  return;
+ }
+
+ if(!audioMode&&!script){
+  alert("Please enter a speaking script.");
+  return;
+ }
+
+ if(audio&&audio.size>20*1024*1024){
+  alert("Please select audio smaller than 20 MB.");
+  return;
+ }
+
+ const message="Your talking photo request is prepared. Actual AI animation, lip synchronization and video generation will be connected later.";
+ document.getElementById("status").textContent=message;
+ alert(message);
+}
+</script>
+</body>
+</html>
