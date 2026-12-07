@@ -1,9 +1,14 @@
-const express = require("express");
-const { requireAuth } = require("../middleware/auth");
-const { pool } = require("../config/database");
+'use strict';
+
+const express = require('express');
+const crypto = require('crypto');
+
+const { requireAuth } = require('../middleware/auth');
+const { pool } = require('../config/database');
 
 const router = express.Router();
 
+// All administrator routes require authentication.
 router.use(requireAuth);
 
 // ======================================
@@ -24,23 +29,23 @@ async function requireAdmin(req, res, next) {
 
         if (
             !user ||
-            user.account_status !== "active" ||
-            user.role !== "admin"
+            user.account_status !== 'active' ||
+            user.role !== 'admin'
         ) {
             return res.status(403).json({
                 success: false,
-                message: "Administrator permission is required."
+                message: 'Administrator permission is required.'
             });
         }
 
         next();
 
     } catch (error) {
-        console.error("Admin permission error:", error.message);
+        console.error('Admin permission error:', error.message);
 
         return res.status(500).json({
             success: false,
-            message: "Unable to verify administrator permissions."
+            message: 'Unable to verify administrator permissions.'
         });
     }
 }
@@ -52,28 +57,33 @@ router.use(requireAdmin);
 // GET /api/admin/statistics
 // ======================================
 
-router.get("/statistics", async (req, res) => {
+router.get('/statistics', async (req, res) => {
     try {
         const result = await pool.query(`
             SELECT
-                (SELECT COUNT(*) FROM users
+                (SELECT COUNT(*)
+                 FROM users
                  WHERE account_status = 'active') AS active_users,
 
-                (SELECT COUNT(*) FROM users) AS total_users,
+                (SELECT COUNT(*)
+                 FROM users) AS total_users,
 
-                (SELECT COUNT(*) FROM projects) AS total_projects,
+                (SELECT COUNT(*)
+                 FROM projects) AS total_projects,
 
-                (SELECT COUNT(*) FROM generation_jobs)
-                    AS total_generation_jobs,
+                (SELECT COUNT(*)
+                 FROM generation_jobs) AS total_generation_jobs,
 
-                (SELECT COUNT(*) FROM payments
-                 WHERE status = 'successful') AS successful_payments,
+                (SELECT COUNT(*)
+                 FROM payments
+                 WHERE status = 'completed') AS successful_payments,
 
                 (SELECT COALESCE(SUM(amount), 0)
                  FROM payments
-                 WHERE status = 'successful') AS total_revenue,
+                 WHERE status = 'completed') AS total_revenue,
 
-                (SELECT COUNT(*) FROM payments
+                (SELECT COUNT(*)
+                 FROM payments
                  WHERE status = 'pending') AS pending_payments
         `);
 
@@ -83,11 +93,11 @@ router.get("/statistics", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Admin statistics error:", error.message);
+        console.error('Admin statistics error:', error.message);
 
         return res.status(500).json({
             success: false,
-            message: "Unable to retrieve dashboard statistics."
+            message: 'Unable to retrieve dashboard statistics.'
         });
     }
 });
@@ -97,7 +107,7 @@ router.get("/statistics", async (req, res) => {
 // GET /api/admin/users
 // ======================================
 
-router.get("/users", async (req, res) => {
+router.get('/users', async (req, res) => {
     const limit = Math.min(
         Math.max(parseInt(req.query.limit, 10) || 20, 1),
         100
@@ -118,8 +128,8 @@ router.get("/users", async (req, res) => {
                 u.account_status,
                 u.email_verified,
                 u.created_at,
-                c.purchased_credits,
-                c.bonus_credits
+                COALESCE(c.purchased_credits, 0) AS purchased_credits,
+                COALESCE(c.bonus_credits, 0) AS bonus_credits
              FROM users u
              LEFT JOIN credit_accounts c
                 ON c.user_id = u.id
@@ -134,11 +144,11 @@ router.get("/users", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Admin users error:", error.message);
+        console.error('Admin users error:', error.message);
 
         return res.status(500).json({
             success: false,
-            message: "Unable to retrieve users."
+            message: 'Unable to retrieve users.'
         });
     }
 });
@@ -148,20 +158,21 @@ router.get("/users", async (req, res) => {
 // PATCH /api/admin/users/:id/status
 // ======================================
 
-router.patch("/users/:id/status", async (req, res) => {
+router.patch('/users/:id/status', async (req, res) => {
     const status = req.body.status;
+    const targetUserId = req.params.id;
 
-    if (!["active", "suspended"].includes(status)) {
+    if (!['active', 'suspended'].includes(status)) {
         return res.status(400).json({
             success: false,
-            message: "Status must be active or suspended."
+            message: 'Status must be active or suspended.'
         });
     }
 
-    if (req.params.id === req.user.id) {
+    if (String(targetUserId) === String(req.user.id)) {
         return res.status(400).json({
             success: false,
-            message: "You cannot change your own account status."
+            message: 'You cannot change your own account status.'
         });
     }
 
@@ -172,28 +183,28 @@ router.patch("/users/:id/status", async (req, res) => {
                  updated_at = NOW()
              WHERE id = $2
              RETURNING id, full_name, email, account_status`,
-            [status, req.params.id]
+            [status, targetUserId]
         );
 
         if (!result.rows.length) {
             return res.status(404).json({
                 success: false,
-                message: "User not found."
+                message: 'User not found.'
             });
         }
 
         return res.json({
             success: true,
-            message: "User account status updated.",
+            message: 'User account status updated.',
             user: result.rows[0]
         });
 
     } catch (error) {
-        console.error("Admin status update error:", error.message);
+        console.error('Admin status update error:', error.message);
 
         return res.status(500).json({
             success: false,
-            message: "Unable to update account status."
+            message: 'Unable to update account status.'
         });
     }
 });
@@ -203,7 +214,7 @@ router.patch("/users/:id/status", async (req, res) => {
 // GET /api/admin/payments
 // ======================================
 
-router.get("/payments", async (req, res) => {
+router.get('/payments', async (req, res) => {
     const limit = Math.min(
         Math.max(parseInt(req.query.limit, 10) || 20, 1),
         100
@@ -221,14 +232,16 @@ router.get("/payments", async (req, res) => {
                 p.user_id,
                 u.full_name,
                 u.email,
-                p.phone,
+                p.phone_number AS phone,
                 p.amount,
                 p.credits,
+                p.bonus_credits,
                 p.status,
                 p.mpesa_receipt_number,
                 p.created_at
              FROM payments p
-             JOIN users u ON u.id = p.user_id
+             JOIN users u
+                ON u.id = p.user_id
              ORDER BY p.created_at DESC
              LIMIT $1 OFFSET $2`,
             [limit, offset]
@@ -240,11 +253,11 @@ router.get("/payments", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Admin payments error:", error.message);
+        console.error('Admin payments error:', error.message);
 
         return res.status(500).json({
             success: false,
-            message: "Unable to retrieve payment records."
+            message: 'Unable to retrieve payment records.'
         });
     }
 });
@@ -254,19 +267,19 @@ router.get("/payments", async (req, res) => {
 // POST /api/admin/users/:id/credits
 // ======================================
 
-router.post("/users/:id/credits", async (req, res) => {
+router.post('/users/:id/credits', async (req, res) => {
     const purchasedChange = Number(
-        req.body.purchased_change || 0
+        req.body.purchased_change ?? 0
     );
 
     const bonusChange = Number(
-        req.body.bonus_change || 0
+        req.body.bonus_change ?? 0
     );
 
     const description =
-        typeof req.body.description === "string"
+        typeof req.body.description === 'string'
             ? req.body.description.trim()
-            : "";
+            : '';
 
     const reference = req.body.reference_id || null;
 
@@ -281,21 +294,38 @@ router.post("/users/:id/credits", async (req, res) => {
     ) {
         return res.status(400).json({
             success: false,
-            message: "Enter valid non-zero credit adjustments."
+            message: 'Enter valid non-zero credit adjustments.'
         });
     }
 
     if (!description || description.length > 300) {
         return res.status(400).json({
             success: false,
-            message: "Provide a reason for this adjustment."
+            message: 'Provide a reason for this adjustment.'
         });
     }
 
     const client = await pool.connect();
 
     try {
-        await client.query("BEGIN");
+        await client.query('BEGIN');
+
+        const userResult = await client.query(
+            `SELECT id
+             FROM users
+             WHERE id = $1
+             LIMIT 1`,
+            [req.params.id]
+        );
+
+        if (!userResult.rows.length) {
+            await client.query('ROLLBACK');
+
+            return res.status(404).json({
+                success: false,
+                message: 'User not found.'
+            });
+        }
 
         const accountResult = await client.query(
             `SELECT purchased_credits, bonus_credits
@@ -306,11 +336,11 @@ router.post("/users/:id/credits", async (req, res) => {
         );
 
         if (!accountResult.rows.length) {
-            await client.query("ROLLBACK");
+            await client.query('ROLLBACK');
 
             return res.status(404).json({
                 success: false,
-                message: "User credit account not found."
+                message: 'User credit account not found.'
             });
         }
 
@@ -322,27 +352,39 @@ router.post("/users/:id/credits", async (req, res) => {
         const newBonus =
             Number(account.bonus_credits) + bonusChange;
 
-        if (newPurchased < 0 || newBonus < 0) {
-            await client.query("ROLLBACK");
+        if (
+            newPurchased < 0 ||
+            newBonus < 0 ||
+            !Number.isSafeInteger(newPurchased) ||
+            !Number.isSafeInteger(newBonus)
+        ) {
+            await client.query('ROLLBACK');
 
             return res.status(400).json({
                 success: false,
-                message: "This adjustment would create a negative balance."
+                message: 'This adjustment would create an invalid credit balance.'
             });
         }
 
         await client.query(
             `UPDATE credit_accounts
              SET purchased_credits = $1,
-                 bonus_credits = $2
+                 bonus_credits = $2,
+                 updated_at = NOW()
              WHERE user_id = $3`,
             [newPurchased, newBonus, req.params.id]
         );
 
         await client.query(
-            `INSERT INTO credit_transactions
-                (user_id, transaction_type, purchased_change,
-                 bonus_change, description, reference_id, idempotency_key)
+            `INSERT INTO credit_transactions (
+                user_id,
+                transaction_type,
+                purchased_change,
+                bonus_change,
+                description,
+                reference_id,
+                idempotency_key
+             )
              VALUES ($1, 'admin_adjustment', $2, $3, $4, $5, $6)`,
             [
                 req.params.id,
@@ -350,15 +392,15 @@ router.post("/users/:id/credits", async (req, res) => {
                 bonusChange,
                 description,
                 reference,
-                "admin-" + require("crypto").randomUUID()
+                'admin-' + crypto.randomUUID()
             ]
         );
 
-        await client.query("COMMIT");
+        await client.query('COMMIT');
 
         return res.json({
             success: true,
-            message: "Credit balance adjusted successfully.",
+            message: 'Credit balance adjusted successfully.',
             credits: {
                 purchased: newPurchased,
                 bonus: newBonus,
@@ -367,13 +409,13 @@ router.post("/users/:id/credits", async (req, res) => {
         });
 
     } catch (error) {
-        await client.query("ROLLBACK");
+        await client.query('ROLLBACK');
 
-        console.error("Admin credit adjustment error:", error.message);
+        console.error('Admin credit adjustment error:', error.message);
 
         return res.status(500).json({
             success: false,
-            message: "Unable to adjust user credits."
+            message: 'Unable to adjust user credits.'
         });
 
     } finally {
@@ -382,3 +424,4 @@ router.post("/users/:id/credits", async (req, res) => {
 });
 
 module.exports = router;
+                
