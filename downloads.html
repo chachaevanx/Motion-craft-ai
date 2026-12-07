@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Centre | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#14243c;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+  --green:#21c997;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  padding:20px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  font-size:21px;
+  font-weight:bold;
+}
+.logo span{color:#7c9fff}
+header a,.links a{
+  color:#a9c5ff;
+  text-decoration:none;
+  font-size:14px;
+}
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:22px;
+}
+.hero{
+  padding:28px;
+  border-radius:18px;
+  background:linear-gradient(120deg,#142b50,#27205a);
+  margin-bottom:22px;
+}
+.hero h1{margin-top:0;font-size:28px}
+.hero p{color:#d1dcf2;line-height:1.6}
+.notice{
+  background:#302a18;
+  border:1px solid #806b35;
+  color:#ffe6a6;
+  padding:15px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.6;
+  margin:18px 0;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:13px;
+  margin:22px 0;
+}
+.stat,.panel,.file-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+}
+.stat small{color:var(--muted)}
+.stat h2{margin:9px 0 0;font-size:23px}
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:22px 0;
+}
+.tabs button,.action{
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:white;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+.tabs button.active{
+  background:var(--blue);
+  border-color:var(--blue);
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+input,select{
+  background:#0b172a;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  min-width:180px;
+}
+.file-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+}
+.file-icon{
+  font-size:34px;
+  margin-bottom:12px;
+}
+.file-card h3{margin:5px 0 9px}
+.file-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+.status{
+  display:inline-block;
+  padding:5px 9px;
+  background:#25344b;
+  border-radius:20px;
+  color:#c6d5ed;
+  font-size:11px;
+  margin:7px 0;
+}
+.action{
+  display:block;
+  width:100%;
+  margin-top:12px;
+  cursor:not-allowed;
+  opacity:.65;
+}
+.empty{
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  background:var(--panel);
+  border:1px dashed #435574;
+  border-radius:14px;
+}
+.empty .symbol{font-size:42px}
+.panel{margin-top:22px}
+.panel h2{font-size:19px}
+.panel p,.panel li{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+.links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:16px;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#8292aa;
+  font-size:12px;
+  border-top:1px solid var(--border);
+  margin-top:35px;
+}
+@media(max-width:600px){
+  .container{padding:14px}
+  .hero{padding:20px}
+  .hero h1{font-size:23px}
+  header{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Download Centre</h1>
+  <p>
+    Manage your completed creations and prepare your videos,
+    images, audio, subtitles and posters for download.
+  </p>
+  <p>Only files belonging to your account should appear here.</p>
+</section>
+
+<div class="notice">
+  <strong>Important download information</strong><br>
+  Available resolutions, watermark restrictions, file formats and
+  download permissions must be clearly displayed before you pay
+  for a generation. Actual availability depends on the generation
+  provider and the rights attached to each file.
+</div>
+
+<section class="stats">
+  <div class="stat">
+    <small>Completed videos</small>
+    <h2 id="videoCount">0</h2>
+  </div>
+  <div class="stat">
+    <small>Images and posters</small>
+    <h2 id="imageCount">0</h2>
+  </div>
+  <div class="stat">
+    <small>Audio files</small>
+    <h2 id="audioCount">0</h2>
+  </div>
+  <div class="stat">
+    <small>Download history</small>
+    <h2 id="downloadCount">0</h2>
+  </div>
+</section>
+
+<div class="tabs">
+  <button class="active" onclick="filterFiles('all',this)">All files</button>
+  <button onclick="filterFiles('video',this)">Videos</button>
+  <button onclick="filterFiles('image',this)">Images</button>
+  <button onclick="filterFiles('audio',this)">Audio</button>
+  <button onclick="filterFiles('subtitle',this)">Subtitles</button>
+  <button onclick="filterFiles('poster',this)">Posters</button>
+</div>
+
+<div class="toolbar">
+  <input type="search" id="searchInput"
+    placeholder="Search your files..." oninput="renderFiles()">
+  <select id="sortSelect" onchange="renderFiles()">
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+    <option value="name">Name A–Z</option>
+  </select>
+</div>
+
+<div id="fileList" class="empty">
+  <div class="symbol">📥</div>
+  <h3>No downloadable files yet</h3>
+  <p>
+    Your completed creations will appear here once generation
+    and cloud storage are connected.
+  </p>
+  <a href="my-videos.html">View My Videos</a>
+</div>
+
+<section class="panel">
+  <h2>Available export formats</h2>
+  <ul>
+    <li><strong>Videos:</strong> MP4, with 480p, 720p or 1080p where supported.</li>
+    <li><strong>Images:</strong> JPG and PNG where supported.</li>
+    <li><strong>Audio:</strong> Supported audio formats, subject to usage rights.</li>
+    <li><strong>Subtitles:</strong> SRT and VTT where available.</li>
+    <li><strong>Posters:</strong> JPG or PNG where supported.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>Download permissions and privacy</h2>
+  <p>
+    Private files are accessible only to their owner. Public video
+    creators can choose whether downloads are allowed. A public
+    gallery listing does not automatically grant permission to
+    download or reuse another person's work.
+  </p>
+  <p>
+    Download access must be checked by the backend before a file
+    is delivered. Removing a project or changing its visibility
+    must also update its download permissions.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Related workspace</h2>
+  <div class="links">
+    <a href="my-videos.html">My Videos</a>
+    <a href="my-media.html">My Media</a>
+    <a href="storage.html">Cloud Storage</a>
+    <a href="my-projects.html">My Projects</a>
+    <a href="help-centre.html">Help Centre</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Your imagination. Your creation.
+</footer>
+
+<script>
+const files = [];
+let currentFilter = "all";
+
+function filterFiles(type,button){
+  currentFilter = type;
+  document.querySelectorAll(".tabs button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+  button.classList.add("active");
+  renderFiles();
+}
+
+function renderFiles(){
+  const list = document.getElementById("fileList");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+
+  let filtered = files.filter(file=>{
+    const matchesType = currentFilter === "all" || file.type === currentFilter;
+    const matchesSearch = file.name.toLowerCase().includes(search);
+    return matchesType && matchesSearch;
+  });
+
+  if(sort === "newest"){
+    filtered.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  }else if(sort === "oldest"){
+    filtered.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  }else{
+    filtered.sort((a,b)=>a.name.localeCompare(b.name));
+  }
+
+  if(filtered.length === 0){
+    list.className = "empty";
+    list.innerHTML = `
+      <div class="symbol">📥</div>
+      <h3>No files found</h3>
+      <p>Completed downloadable files will appear here.</p>
+    `;
+    return;
+  }
+
+  list.className = "file-list";
+  list.innerHTML = filtered.map(file=>`
+    <div class="file-card">
+      <div class="file-icon">${file.icon}</div>
+      <h3>${escapeHTML(file.name)}</h3>
+      <p>Format: ${escapeHTML(file.format)}</p>
+      <p>Size: ${escapeHTML(file.size)}</p>
+      <p>Created: ${escapeHTML(file.date)}</p>
+      <span class="status">Download availability pending</span>
+      <button class="action" disabled>Download unavailable</button>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+</script>
+
+</body>
+</html>
