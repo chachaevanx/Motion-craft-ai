@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Library | MotionCraft AI</title>
+<style>
+:root{
+  --bg:#07101f;
+  --panel:#101d32;
+  --panel2:#172741;
+  --blue:#2878ff;
+  --violet:#8b5cf6;
+  --text:#f4f7ff;
+  --muted:#9baac1;
+  --border:#263955;
+  --green:#21c997;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px 22px;
+  background:#0b172a;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#8b9fff}
+a{color:#a9c5ff;text-decoration:none}
+.container{max-width:1200px;margin:auto;padding:22px}
+.hero{
+  padding:27px;
+  border-radius:17px;
+  background:linear-gradient(120deg,#142b50,#30205b);
+  margin-bottom:22px;
+}
+.hero h1{margin-top:0}
+.hero p{color:#d1dcf2;line-height:1.6}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:14px;
+  margin-bottom:20px;
+}
+.panel h2{font-size:19px;margin-top:0}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:17px 0;
+}
+input,select,textarea{
+  background:#0b172a;
+  color:white;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:9px;
+  width:100%;
+}
+.toolbar input{flex:1;min-width:180px}
+.toolbar select{width:auto;min-width:160px}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+.upload{
+  display:block;
+  border:1px dashed #5273a6;
+  border-radius:13px;
+  padding:25px;
+  text-align:center;
+  cursor:pointer;
+  background:#0d1a2e;
+}
+.upload strong{display:block;margin-bottom:7px}
+.upload span{color:var(--muted);font-size:13px}
+.upload input{display:none}
+.filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+.filters button{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+.filters button.active{background:var(--blue)}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:14px;
+}
+.media-card{
+  background:#14243c;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.preview{
+  height:145px;
+  background:#0b172a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#8292aa;
+  font-size:38px;
+  overflow:hidden;
+}
+.preview img,.preview video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.media-info{padding:12px}
+.media-info strong{
+  display:block;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.media-info small{
+  display:block;
+  color:var(--muted);
+  margin:7px 0;
+  font-size:11px;
+}
+.media-info button{width:100%;margin-top:5px;font-size:12px}
+.badge{
+  display:inline-block;
+  font-size:10px;
+  padding:4px 7px;
+  border-radius:20px;
+  background:#293a55;
+  color:#dce7ff;
+  margin-top:5px;
+}
+.scene-list{
+  display:grid;
+  gap:12px;
+}
+.scene{
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#0c192d;
+}
+.scene h3{margin:0 0 8px;font-size:15px}
+.scene p{color:var(--muted);font-size:13px}
+.scene select{margin:8px 0}
+.empty{
+  text-align:center;
+  padding:30px 12px;
+  color:var(--muted);
+  border:1px dashed #435574;
+  border-radius:12px;
+  grid-column:1/-1;
+}
+.notice{
+  color:#ffe6a6;
+  background:#302a18;
+  border:1px solid #806b35;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  padding:25px;
+  text-align:center;
+  color:#8292aa;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:600px){
+  .container{padding:13px}
+  .hero{padding:20px}
+  header{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MotionCraft <span>AI</span></div>
+  <a href="index.html">← Back to Studio</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Visual Library & Scene Media</h1>
+  <p>
+    Organize your photographs, AI-generated visuals and licensed
+    media. Choose the right visual for every scene in your project.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Upload your own visuals</h2>
+  <label class="upload" for="mediaUpload">
+    <strong>＋ Choose photographs or videos</strong>
+    <span>Supported images: JPG, JPEG, PNG, WEBP. Videos: MP4, WEBM where supported.</span>
+    <input type="file" id="mediaUpload" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple>
+  </label>
+  <p style="color:var(--muted);font-size:12px">
+    Uploaded files are only previewed in this browser. Permanent cloud
+    storage will require backend integration.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>My Visual Library</h2>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Search visuals..." oninput="renderMedia()">
+    <select id="sourceFilter" onchange="renderMedia()">
+      <option value="all">All sources</option>
+      <option value="uploaded">My uploads</option>
+      <option value="ai">AI generated</option>
+      <option value="licensed">Licensed media</option>
+    </select>
+    <select id="typeFilter" onchange="renderMedia()">
+      <option value="all">All media types</option>
+      <option value="image">Images</option>
+      <option value="video">Videos</option>
+    </select>
+  </div>
+
+  <div class="notice">
+    Always confirm that you own or have permission to use media.
+    Licensed media must retain its applicable usage restrictions.
+  </div>
+
+  <div class="gallery" id="gallery">
+    <div class="empty">
+      <h3>Your visual library is empty</h3>
+      <p>Upload your first photograph or video to begin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Scene Visual Selection</h2>
+  <p style="color:var(--muted);font-size:13px">
+    Assign a visual from your library to each scene. These selections
+    are temporary until project saving is connected.
+  </p>
+
+  <div class="toolbar">
+    <input id="projectName" placeholder="Project or story name">
+    <button onclick="addScene()">＋ Add scene</button>
+  </div>
+
+  <div class="scene-list" id="sceneList">
+    <div class="empty">
+      No scenes added. Create a scene to begin selecting visuals.
+    </div>
+  </div>
+
+  <div style="margin-top:15px">
+    <button onclick="showSelections()">Review scene selections</button>
+    <button class="secondary" onclick="clearScenes()">Clear scenes</button>
+  </div>
+  <div id="selectionSummary" style="margin-top:15px"></div>
+</section>
+
+<section class="panel">
+  <h2>Visual styles</h2>
+  <div class="filters" id="styleFilters">
+    <button class="active" onclick="setStyle('Realistic',this)">Realistic</button>
+    <button onclick="setStyle('3D Cartoon',this)">3D Cartoon</button>
+    <button onclick="setStyle('Cinematic',this)">Cinematic</button>
+    <button onclick="setStyle('Anime',this)">Anime</button>
+    <button onclick="setStyle('Artistic',this)">Artistic</button>
+  </div>
+  <p id="selectedStyle" style="color:var(--muted)">
+    Selected visual style: Realistic
+  </p>
+  <p style="color:var(--muted);font-size:13px">
+    This selection records your preferred style in the current page.
+    AI style conversion will be connected later.
+  </p>
+</section>
+
+<section class="panel">
+  <h2>Character consistency</h2>
+  <p style="color:var(--muted);line-height:1.7">
+    When the same character appears in several scenes, the production
+    system should reuse the saved character profile, appearance,
+    clothing and other approved reference details. This helps reduce
+    unwanted visual changes between scenes.
+  </p>
+  <a href="my-characters.html">Open My Characters →</a>
+</section>
+
+<section class="panel">
+  <h2>Related tools</h2>
+  <div class="filters">
+    <a href="story-creator.html">Story Creator</a>
+    <a href="video-generator.html">Video Generator</a>
+    <a href="my-media.html">My Media</a>
+    <a href="my-projects.html">My Projects</a>
+    <a href="storage.html">Cloud Storage</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MotionCraft AI · Your imagination. Your characters. Your scenes.
+</footer>
+
+<script>
+let mediaItems = [];
+let scenes = [];
+let nextSceneId = 1;
+let selectedStyle = "Realistic";
+
+const uploadInput = document.getElementById("mediaUpload");
+
+uploadInput.addEventListener("change",function(){
+  const selected = Array.from(this.files);
+
+  selected.forEach(file=>{
+    const isImage = file.type.startsWith("image/");
+    const isVideo = file.type.startsWith("video/");
+
+    if(!isImage && !isVideo)return;
+
+    const url = URL.createObjectURL(file);
+
+    mediaItems.push({
+      id:Date.now()+"-"+Math.random(),
+      name:file.name,
+      type:isImage?"image":"video",
+      source:"uploaded",
+      url:url,
+      size:file.size,
+      mime:file.type
+    });
+  });
+
+  renderMedia();
+  renderScenes();
+  this.value="";
+});
+
+function formatSize(bytes){
+  if(bytes < 1024*1024){
+    return (bytes/1024).toFixed(1)+" KB";
+  }
+  return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function renderMedia(){
+  const gallery = document.getElementById("gallery");
+  const search = document.getElementById("search").value.toLowerCase();
+  const source = document.getElementById("sourceFilter").value;
+  const type = document.getElementById("typeFilter").value;
+
+  const filtered = mediaItems.filter(item=>{
+    return item.name.toLowerCase().includes(search) &&
+      (source==="all" || item.source===source) &&
+      (type==="all" || item.type===type);
+  });
+
+  if(filtered.length===0){
+    gallery.className="gallery";
+    gallery.innerHTML=`
+      <div class="empty">
+        <h3>No matching visuals</h3>
+        <p>Upload media or change your filters.</p>
+      </div>`;
+    return;
+  }
+
+  gallery.className="gallery";
+
+  gallery.innerHTML=filtered.map(item=>`
+    <div class="media-card">
+      <div class="preview">
+        ${item.type==="image"
+          ? `<img src="${item.url}" alt="">`
+          : `<video src="${item.url}" controls></video>`}
+      </div>
+      <div class="media-info">
+        <strong>${escapeHTML(item.name)}</strong>
+        <small>${item.type.toUpperCase()} · ${formatSize(item.size)}</small>
+        <span class="badge">My upload</span>
+        <button onclick="addVisualToScene('${item.id}')">
+          Assign to scene
+        </button>
+        <button class="secondary" onclick="removeMedia('${item.id}')">
+          Remove
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function removeMedia(id){
+  const item = mediaItems.find(x=>x.id===id);
+  if(!item)return;
+
+  URL.revokeObjectURL(item.url);
+  mediaItems = mediaItems.filter(x=>x.id!==id);
+
+  scenes.forEach(scene=>{
+    if(scene.mediaId===id)scene.mediaId="";
+  });
+
+  renderMedia();
+  renderScenes();
+}
+
+function addScene(){
+  scenes.push({
+    id:nextSceneId++,
+    title:"Scene "+scenes.length+1,
+    mediaId:""
+  });
+  renderScenes();
+}
+
+function renderScenes(){
+  const list=document.getElementById("sceneList");
+
+  if(scenes.length===0){
+    list.innerHTML=`
+      <div class="empty">
+        No scenes added. Create a scene to begin selecting visuals.
+      </div>`;
+    return;
+  }
+
+  list.innerHTML=scenes.map(scene=>{
+    const options=mediaItems.map(item=>`
+      <option value="${item.id}" ${scene.mediaId===item.id?"selected":""}>
+        ${escapeHTML(item.name)}
+      </option>
+    `).join("");
+
+    return `
+      <div class="scene">
+        <h3>${escapeHTML(scene.title)}</h3>
+        <input value="${escapeHTML(scene.title)}"
+          aria-label="Scene title"
+          onchange="renameScene(${scene.id},this.value)">
+        <select onchange="assignVisual(${scene.id},this.value)">
+          <option value="">Choose a visual</option>
+          ${options}
+        </select>
+        <p>
+          ${scene.mediaId
+            ? "A visual has been selected."
+            : "No visual selected yet."}
+        </p>
+        <button class="secondary"
+          onclick="removeScene(${scene.id})">Remove scene</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function renameScene(id,name){
+  const scene=scenes.find(x=>x.id===id);
+  if(scene)scene.title=name;
+}
+
+function assignVisual(sceneId,mediaId){
+  const scene=scenes.find(x=>x.id===sceneId);
+  if(scene)scene.mediaId=mediaId;
+  renderScenes();
+}
+
+function addVisualToScene(mediaId){
+  if(scenes.length===0){
+    addScene();
+  }
+  scenes[scenes.length-1].mediaId=mediaId;
+  renderScenes();
+  document.getElementById("sceneList").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function removeScene(id){
+  scenes=scenes.filter(x=>x.id!==id);
+  renderScenes();
+}
+
+function clearScenes(){
+  if(!confirm("Clear all scenes and their visual selections?"))return;
+  scenes=[];
+  renderScenes();
+  document.getElementById("selectionSummary").innerHTML="";
+}
+
+function showSelections(){
+  const output=document.getElementById("selectionSummary");
+
+  if(scenes.length===0){
+    output.textContent="Add at least one scene first.";
+    return;
+  }
+
+  output.innerHTML="<h3>Scene selection summary</h3>"+scenes.map(scene=>{
+    const media=mediaItems.find(x=>x.id===scene.mediaId);
+    return `<p style="color:var(--muted);font-size:13px">
+      <strong>${escapeHTML(scene.title)}</strong>:
+      ${media?escapeHTML(media.name):"No visual selected"}
+    </p>`;
+  }).join("");
+}
+
+function setStyle(style,button){
+  selectedStyle=style;
+  document.querySelectorAll("#styleFilters button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+  button.classList.add("active");
+  document.getElementById("selectedStyle").textContent=
+    "Selected visual style: "+selectedStyle;
+}
+
+renderMedia();
+renderScenes();
+</script>
+
+</body>
+</html>
