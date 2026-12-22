@@ -5,42 +5,76 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-
 const { pool, testDatabaseConnection } = require('./config/database');
 
 const app = express();
 const PORT = process.env.PORT || 10000;
 
-// ==========================================
-// SECURITY AND MIDDLEWARE
-// ==========================================
+// --------------------------------------------------
+// CORS CONFIGURATION
+// --------------------------------------------------
 
-app.disable('x-powered-by');
-
-app.use(helmet());
-
-const allowedOrigins = [
+const allowedOrigins = new Set([
   'https://chachaevx.github.io',
   'http://localhost:3000',
-  'http://localhost:5500',
-  process.env.FRONTEND_URL
-].filter(Boolean);
+  'http://localhost:5500'
+]);
 
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+// Add FRONTEND_URL from Render environment variables.
+if (process.env.FRONTEND_URL) {
+  try {
+    allowedOrigins.add(
+      new URL(process.env.FRONTEND_URL).origin
+    );
+  } catch (error) {
+    console.error('Invalid FRONTEND_URL:', process.env.FRONTEND_URL);
+  }
+}
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    // Allow requests without an Origin header, such as server-to-server.
+    if (!origin) {
       return callback(null, true);
     }
 
+    let normalizedOrigin;
+
+    try {
+      normalizedOrigin = new URL(origin).origin;
+    } catch (error) {
+      console.error('Invalid request origin:', origin);
+      return callback(new Error('Invalid CORS origin'));
+    }
+
+    if (allowedOrigins.has(normalizedOrigin)) {
+      return callback(null, true);
+    }
+
+    console.error('Blocked by CORS:', origin);
     return callback(new Error('Origin not allowed by CORS'));
   },
+  credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: [
     'Content-Type',
     'Authorization',
-    'X-Report-Access-Token'
+    'Accept',
+    'X-Requested-With'
   ],
-  credentials: true
+  optionsSuccessStatus: 204
+};
+
+// CORS must run before routes.
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+
+// --------------------------------------------------
+// SECURITY AND GENERAL MIDDLEWARE
+// --------------------------------------------------
+
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' }
 }));
 
 app.use(express.json({ limit: '10mb' }));
@@ -49,21 +83,20 @@ app.use(express.urlencoded({
   limit: '10mb'
 }));
 
-// Make the shared Neon database pool available to routes.
+// Attach database pool to requests.
 app.use((req, res, next) => {
   req.db = pool;
   next();
 });
 
-// ==========================================
+// --------------------------------------------------
 // HEALTH CHECKS
-// ==========================================
+// --------------------------------------------------
 
 app.get('/', (req, res) => {
   res.json({
     service: 'MotionCraft AI API',
-    status: 'online',
-    version: '1.0.0'
+    status: 'online'
   });
 });
 
@@ -96,17 +129,42 @@ app.get('/api/health', async (req, res) => {
       database: 'connected'
     });
   } catch (error) {
+    console.error('API health check failed:', error.message);
+
     res.status(503).json({
       service: 'MotionCraft AI API',
-      status: 'degraded',
+      status: 'error',
       database: 'disconnected'
     });
   }
 });
 
-// ==========================================
+app.get('/api/health/database', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+
+    res.json({
+      status: 'connected',
+      database: 'Neon PostgreSQL'
+    });
+  } catch (error) {
+    res.status(503).json({
+      status: 'disconnected',
+      message: 'Database connection failed'
+    });
+  }
+});
+
+app.get('/api/auth/status', (req, res) => {
+  res.json({
+    service: 'MotionCraft AI Authentication',
+    status: 'available'
+  });
+});
+
+// --------------------------------------------------
 // API ROUTES
-// ==========================================
+// --------------------------------------------------
 
 const routes = [
   ['/api/auth', './routes/auth'],
@@ -128,96 +186,92 @@ const routes = [
   ['/api/exports', './routes/exports']
 ];
 
-for (const [path, modulePath] of routes) {
+for (const [path, routeFile] of routes) {
   try {
-    const router = require(modulePath);
-    app.use(path, router);
-    console.log(`Route loaded: ${path}`);
+    app.use(path, require(routeFile));
+    console.log(`Loaded route: ${path}`);
   } catch (error) {
-    console.error(`Failed to load route ${path}:`, error.message);
+    console.error(`Failed to load route ${path}:`, error);
     throw error;
   }
 }
 
-// ==========================================
-// UNKNOWN API ENDPOINT
-// ==========================================
-
-app.use('/api', (req, res) => {
-  res.status(404).json({
-    success: false,
-    message: 'API endpoint not found'
-  });
-});
-
-// ==========================================
-// GENERAL 404
-// ==========================================
+// --------------------------------------------------
+// 404 HANDLER
+// --------------------------------------------------
 
 app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: 'Resource not found'
+    message: 'API endpoint not found',
+    path: req.originalUrl
   });
 });
 
-// ==========================================
-// ERROR HANDLER
-// ==========================================
+// --------------------------------------------------
+// GLOBAL ERROR HANDLER
+// --------------------------------------------------
 
 app.use((error, req, res, next) => {
-  console.error('Server error:', error);
+  console.error('Server error:', error.message);
 
-  if (res.headersSent) {
-    return next(error);
+  if (error.message === 'Origin not allowed by CORS' ||
+      error.message === 'Invalid CORS origin') {
+    return res.status(403).json({
+      success: false,
+      message: error.message
+    });
   }
 
   res.status(error.status || 500).json({
     success: false,
-    message:
-      process.env.NODE_ENV === 'production'
-        ? 'An internal server error occurred'
-        : error.message
+    message: error.status && error.status < 500
+      ? error.message
+      : 'Internal server error'
   });
 });
 
-// ==========================================
+// --------------------------------------------------
 // START SERVER
-// ==========================================
+// --------------------------------------------------
 
 async function startServer() {
   try {
-    await testDatabaseConnection();
+    const databaseConnected = await testDatabaseConnection();
 
-    console.log('Neon database connection successful.');
+    console.log(
+      databaseConnected
+        ? 'Neon database connected.'
+        : 'Database connection test did not succeed.'
+    );
 
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`MotionCraft AI API running on port ${PORT}`);
-      console.log('Server status: online');
+      console.log('Allowed frontend origins:', [...allowedOrigins]);
     });
   } catch (error) {
-    console.error('Unable to start server:', error.message);
+    console.error('Server startup failed:', error);
     process.exit(1);
   }
 }
 
 startServer();
 
-// ==========================================
+// --------------------------------------------------
 // GRACEFUL SHUTDOWN
-// ==========================================
+// --------------------------------------------------
 
-async function shutdown() {
-  console.log('Shutting down MotionCraft AI API...');
+async function shutdown(signal) {
+  console.log(`${signal} received. Shutting down...`);
 
   try {
     await pool.end();
     process.exit(0);
   } catch (error) {
-    console.error('Shutdown error:', error.message);
+    console.error('Shutdown error:', error);
     process.exit(1);
   }
 }
 
-process.on('SIGTERM', shutdown);
-process.on('SIGINT', shutdown);
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
