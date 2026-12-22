@@ -13,8 +13,8 @@ const PORT = process.env.PORT || 10000;
 // --------------------------------------------------
 // CORS CONFIGURATION
 // --------------------------------------------------
-
 const allowedOrigins = new Set([
+  'https://chachaevanx.github.io',
   'https://chachaevx.github.io',
   'http://localhost:3000',
   'http://localhost:5500'
