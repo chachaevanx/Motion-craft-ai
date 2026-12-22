@@ -1,722 +1,1348 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d20">
-<title>MotionCraft AI | Create Without Limits</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b35">
 
-<style>
-:root {
-    --bg: #080d20;
-    --panel: #111a35;
-    --blue: #397bff;
-    --purple: #9b5cff;
-    --cyan: #35d8f2;
-    --white: #ffffff;
-    --muted: #aab5d0;
-}
+  <title>MotionCraft AI | Create Beyond Imagination</title>
+  <meta name="description" content="MotionCraft AI helps you transform photos, create visuals and bring your creative ideas to life.">
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--white);
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-}
-
-header {
-    min-height: 75px;
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    position: relative;
-    z-index: 5;
-    background: rgba(8,13,32,.92);
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: -.8px;
-}
-
-.logo span {
-    color: var(--cyan);
-}
-
-.header-actions {
-    display: flex;
-    gap: 10px;
-}
-
-.btn {
-    border: 0;
-    border-radius: 9px;
-    padding: 12px 20px;
-    font-weight: bold;
-    transition: .25s;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.15);
-}
-
-.btn-outline {
-    background: transparent;
-    color: white;
-    border: 1px solid #52648e;
-}
-
-.btn-primary {
-    color: white;
-    background: linear-gradient(110deg,var(--blue),var(--purple));
-}
-
-.hero {
-    min-height: 660px;
-    padding: 75px 7% 55px;
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    gap: 45px;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: #263cbd;
-    filter: blur(150px);
-    opacity: .22;
-    top: 20px;
-    right: -100px;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
-
-.tag {
-    display: inline-block;
-    padding: 9px 15px;
-    border: 1px solid rgba(53,216,242,.4);
-    border-radius: 30px;
-    color: var(--cyan);
-    background: rgba(53,216,242,.08);
-    font-size: 12px;
-    letter-spacing: 1px;
-    margin-bottom: 23px;
-}
-
-h1 {
-    font-size: clamp(40px,6vw,70px);
-    line-height: 1.08;
-    letter-spacing: -2px;
-    margin-bottom: 23px;
-}
-
-.gradient-text {
-    background: linear-gradient(90deg,#49d8ff,#9b72ff,#ed79df);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.intro {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 17px;
-    max-width: 570px;
-    margin-bottom: 30px;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-}
-
-.hero-buttons .btn {
-    padding: 15px 24px;
-}
-
-.note {
-    color: #8290b2;
-    font-size: 12px;
-    margin-top: 20px;
-    line-height: 1.6;
-}
-
-.showcase {
-    position: relative;
-    min-height: 420px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 1000px;
-}
-
-.showcase-card {
-    position: absolute;
-    width: 230px;
-    height: 310px;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.2);
-    box-shadow: 0 25px 70px rgba(0,0,0,.45);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 20px;
-    animation: float 5s ease-in-out infinite;
-}
-
-.showcase-card h3 {
-    font-size: 21px;
-    margin-bottom: 7px;
-    text-shadow: 0 2px 8px #000;
-}
-
-.showcase-card p {
-    font-size: 12px;
-    color: #eee;
-    text-shadow: 0 2px 8px #000;
-}
-
-.card-one {
-    background:
-    linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),
-    radial-gradient(circle at 60% 25%,#ffcf85 0 7%,transparent 8%),
-    linear-gradient(145deg,#ee7c54,#7b367d,#142b66);
-    transform: translateX(-105px) rotate(-12deg);
-}
-
-.card-two {
-    z-index: 2;
-    background:
-    linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),
-    radial-gradient(circle at 50% 30%,#f9c5a5 0 12%,transparent 13%),
-    linear-gradient(145deg,#4c9dff,#6739b7,#111c43);
-    animation-delay: -1.5s;
-}
-
-.card-three {
-    background:
-    linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),
-    radial-gradient(circle at 50% 28%,#e8b9ff 0 10%,transparent 11%),
-    linear-gradient(145deg,#20a6a6,#224c8e,#17153f);
-    transform: translateX(105px) rotate(12deg);
-    animation-delay: -3s;
-}
-
-@keyframes float {
-    0%,100% { margin-top: 0; }
-    50% { margin-top: -18px; }
-}
-
-.section {
-    padding: 75px 7%;
-    text-align: center;
-}
-
-.section h2 {
-    font-size: clamp(28px,4vw,42px);
-    margin-bottom: 15px;
-}
-
-.section-description {
-    color: var(--muted);
-    max-width: 650px;
-    margin: 0 auto 35px;
-    line-height: 1.7;
-}
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 18px;
-    text-align: left;
-}
-
-.feature {
-    background: linear-gradient(145deg,#151f40,#0e1730);
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 16px;
-    padding: 24px;
-    min-height: 155px;
-}
-
-.feature-icon {
-    font-size: 28px;
-    margin-bottom: 15px;
-}
-
-.feature h3 {
-    margin-bottom: 9px;
-    font-size: 17px;
-}
-
-.feature p {
-    color: var(--muted);
-    line-height: 1.6;
-    font-size: 13px;
-}
-
-.join-section {
-    margin: 25px 7% 75px;
-    padding: 55px 25px;
-    border-radius: 22px;
-    text-align: center;
-    background: linear-gradient(120deg,#163d8e,#4b2789);
-}
-
-.join-section p {
-    color: #e0e6ff;
-    margin: 15px auto 25px;
-    line-height: 1.7;
-    max-width: 600px;
-}
-
-footer {
-    padding: 35px 7%;
-    border-top: 1px solid rgba(255,255,255,.09);
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2;
-}
-
-footer a {
-    color: var(--cyan);
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: rgba(0,0,0,.8);
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-}
-
-.modal.active {
-    display: flex;
-}
-
-.modal-box {
-    width: 100%;
-    max-width: 420px;
-    background: #111a35;
-    border: 1px solid #35466f;
-    border-radius: 18px;
-    padding: 28px;
-    position: relative;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.modal-box h2 {
-    margin-bottom: 10px;
-}
-
-.modal-box > p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 22px;
-    line-height: 1.6;
-}
-
-.close {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 27px;
-}
-
-.modal-box input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 13px;
-    border: 1px solid #394a70;
-    border-radius: 9px;
-    background: #091127;
-    color: white;
-    outline: none;
-}
-
-.modal-box input:focus {
-    border-color: var(--cyan);
-}
-
-.modal-box .btn {
-    width: 100%;
-    margin-top: 5px;
-}
-
-.switch {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 20px;
-}
-
-.switch a {
-    color: var(--cyan);
-    cursor: pointer;
-}
-
-.form-message {
-    color: #ffd28a;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 14px;
-}
-
-@media(max-width:800px) {
-    .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 60px;
+  <style>
+    :root {
+      --bg: #071b35;
+      --bg2: #0b2545;
+      --blue: #1769df;
+      --cyan: #28d9e8;
+      --green: #0b9b72;
+      --white: #ffffff;
+      --muted: #a7b8cc;
+      --card: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.12);
     }
 
-    .intro {
-        margin-left: auto;
-        margin-right: auto;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .hero-buttons {
-        justify-content: center;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .showcase {
-        min-height: 370px;
-        margin-top: 15px;
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(23,105,223,.22), transparent 30%),
+        radial-gradient(circle at 10% 70%, rgba(40,217,232,.10), transparent 30%),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .showcase-card {
-        width: 175px;
-        height: 260px;
+    button, input {
+      font: inherit;
     }
 
-    .card-one { transform: translateX(-75px) rotate(-12deg); }
-    .card-three { transform: translateX(75px) rotate(12deg); }
-
-    .feature-grid {
-        grid-template-columns: repeat(2,1fr);
+    button {
+      cursor: pointer;
     }
-}
 
-@media(max-width:500px) {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
+
+    /* Navigation */
+
     header {
-        padding: 14px 4%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,27,53,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
     }
 
     .logo {
-        font-size: 18px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1px;
     }
 
-    .header-actions {
-        gap: 6px;
+    .logo span {
+      color: var(--cyan);
     }
 
-    .header-actions .btn {
-        padding: 10px 12px;
-        font-size: 12px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 14px;
     }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 12px 20px;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--blue), #398aff);
+      color: white;
+      box-shadow: 0 8px 25px rgba(23,105,223,.25);
+    }
+
+    .btn-outline {
+      color: white;
+      border: 1px solid var(--border);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--card);
+    }
+
+    .mobile-menu {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: white;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    /* Hero */
 
     .hero {
-        padding-left: 5%;
-        padding-right: 5%;
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 55px;
+      padding-top: 65px;
+      padding-bottom: 80px;
     }
 
-    .feature-grid {
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(40,217,232,.25);
+      border-radius: 30px;
+      color: var(--cyan);
+      background: rgba(40,217,232,.07);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.06;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), #5799ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons .btn {
+      padding: 15px 24px;
+    }
+
+    .hero-note {
+      color: #8297b0;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    /* Animated preview */
+
+    .preview-area {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .glow {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(23,105,223,.28);
+      filter: blur(90px);
+    }
+
+    .preview-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 430px);
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(13,39,69,.85);
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .preview-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .live-label {
+      font-size: 10px;
+      color: var(--green);
+      background: rgba(11,155,114,.12);
+      padding: 6px 10px;
+      border-radius: 20px;
+    }
+
+    .artwork {
+      height: 260px;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 70% 30%, rgba(40,217,232,.8), transparent 15%),
+        radial-gradient(circle at 35% 70%, rgba(23,105,223,.9), transparent 30%),
+        linear-gradient(135deg, #153e6d, #10172e 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artwork::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      animation: rotate 12s linear infinite;
+    }
+
+    .artwork::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 1px solid rgba(40,217,232,.65);
+      border-radius: 50%;
+      animation: rotate 8s linear infinite reverse;
+    }
+
+    .artwork-symbol {
+      font-size: 85px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 10px 25px rgba(0,0,0,.4));
+    }
+
+    .preview-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 17px;
+      gap: 10px;
+    }
+
+    .preview-bottom p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mini-button {
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 13px;
+      color: white;
+      background: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 3;
+      padding: 12px 16px;
+      background: #102e50;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .tag-one {
+      top: 40px;
+      left: -5px;
+    }
+
+    .tag-two {
+      right: -10px;
+      bottom: 55px;
+      animation-delay: 1s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-13px); }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Sections */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 16px;
+      transition: .3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-6px);
+      border-color: rgba(40,217,232,.45);
+      background: rgba(255,255,255,.09);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(23,105,223,.18);
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .feature-action {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* How it works */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      padding: 25px;
+      border-left: 2px solid var(--blue);
+      background: rgba(255,255,255,.035);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .step-number {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* CTA */
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(120deg, rgba(23,105,223,.18), rgba(40,217,232,.07));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 60px 25px;
+    }
+
+    .cta h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Authentication modal */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(100%, 430px);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0c2544;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 30px 90px rgba(0,0,0,.5);
+      animation: appear .25s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 17px;
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 25px;
+    }
+
+    .modal-heading {
+      text-align: center;
+      margin-bottom: 23px;
+    }
+
+    .modal-heading h2 {
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .modal-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(255,255,255,.06);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    .auth-tab {
+      padding: 11px;
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      border-radius: 7px;
+      font-weight: 700;
+    }
+
+    .auth-tab.active {
+      color: white;
+      background: var(--blue);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 12px;
+      color: #c7d5e6;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      outline: none;
+      color: white;
+      background: rgba(255,255,255,.06);
+    }
+
+    .form-group input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(40,217,232,.08);
+    }
+
+    .form-group input::placeholder {
+      color: #8194ab;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 14px;
+      margin-top: 7px;
+    }
+
+    .auth-submit:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .form-message.success {
+      display: block;
+      color: #73e4bb;
+      background: rgba(11,155,114,.12);
+      border: 1px solid rgba(11,155,114,.3);
+    }
+
+    .form-message.error {
+      display: block;
+      color: #ffaaaa;
+      background: rgba(255,70,70,.10);
+      border: 1px solid rgba(255,70,70,.25);
+    }
+
+    .switch-auth {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 19px;
+    }
+
+    .switch-auth button {
+      color: var(--cyan);
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+    }
+
+    .account-status {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--green);
+      padding: 10px 13px;
+      border: 1px solid rgba(11,155,114,.3);
+      border-radius: 9px;
+      background: rgba(11,155,114,.08);
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .hero {
         grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 65px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .preview-area {
+        max-width: 500px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    .showcase-card {
-        width: 145px;
-        height: 225px;
-        padding: 13px;
-    }
+    @media (max-width: 560px) {
+      nav {
+        min-height: 68px;
+      }
 
-    .card-one { transform: translateX(-62px) rotate(-12deg); }
-    .card-three { transform: translateX(62px) rotate(12deg); }
+      .logo {
+        font-size: 19px;
+      }
 
-    .showcase-card h3 {
-        font-size: 16px;
-    }
+      .nav-actions .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+      }
 
-    .section {
-        padding: 55px 5%;
+      .hero {
+        padding-top: 45px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .preview-area {
+        min-height: 370px;
+      }
+
+      .artwork {
+        height: 220px;
+      }
+
+      .tag-one {
+        left: 0;
+      }
+
+      .tag-two {
+        right: 0;
+      }
+
+      .features, .steps {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .modal-box {
+        padding: 25px 20px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
     }
-}
-</style>
+  </style>
 </head>
 
 <body>
 
 <header>
-    <a class="logo" href="index.html">MOTION<span>CRAFT</span> AI</a>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">MOTION<span>CRAFT</span> AI</a>
 
-    <div class="header-actions">
-        <button class="btn btn-outline" onclick="openModal('signin')">Sign In</button>
-        <button class="btn btn-primary" onclick="openModal('signup')">Sign Up</button>
-    </div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="loginNav" onclick="openModal('login')">Sign In</button>
+        <button class="btn btn-primary" id="signupNav" onclick="openModal('signup')">Get Started</button>
+        <button class="btn btn-outline" id="logoutNav" onclick="logout()" style="display:none;">Logout</button>
+        <button class="mobile-menu" onclick="openModal('login')" aria-label="Open sign in">☰</button>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<section class="hero">
+  <section class="container hero" id="home">
+
     <div class="hero-content">
-        <div class="tag">YOUR CREATIVE WORLD STARTS HERE</div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        YOUR CREATIVE WORLD, REIMAGINED
+      </div>
 
-        <h1>
-            Turn Your Ideas Into
-            <span class="gradient-text">Amazing Creations.</span>
-        </h1>
+      <h1>
+        Create Beyond
+        <span class="gradient-text">Imagination.</span>
+      </h1>
 
-        <p class="intro">
-            Welcome to MotionCraft AI — your creative space for transforming
-            photos, stories, scripts and imagination into exciting visual
-            experiences. Create characters, animate scenes, produce videos
-            and bring your ideas to life in one creative studio.
+      <p class="hero-description">
+        Transform ordinary photos into extraordinary visuals.
+        Explore creative editing, AI-powered image tools and
+        exciting ways to bring your ideas to life.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openModal('signup')">
+          Start Creating →
+        </button>
+
+        <a href="#features" class="btn btn-outline">
+          Explore Features
+        </a>
+      </div>
+
+      <p class="hero-note">
+        Create an account to access your MotionCraft AI workspace.
+      </p>
+
+      <div class="account-status" id="accountStatus" style="margin-top:20px;">
+        <span>●</span>
+        <span id="accountStatusText">You are signed in.</span>
+      </div>
+    </div>
+
+    <div class="preview-area">
+      <div class="glow"></div>
+
+      <div class="floating-tag tag-one">✨ Creative possibilities</div>
+
+      <div class="preview-card">
+        <div class="preview-top">
+          <span class="preview-title">MotionCraft Studio</span>
+          <span class="live-label">● PREVIEW</span>
+        </div>
+
+        <div class="artwork">
+          <div class="artwork-symbol">✦</div>
+        </div>
+
+        <div class="preview-bottom">
+          <p>Imagine it. Create it. Transform it.</p>
+          <button class="mini-button" onclick="openModal('signup')">Explore Studio</button>
+        </div>
+      </div>
+
+      <div class="floating-tag tag-two">🎨 Your ideas, your creativity</div>
+    </div>
+
+  </section>
+
+  <section id="features">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">CREATIVE TOOLKIT</div>
+        <h2>Everything Starts With <span class="gradient-text">An Idea</span></h2>
+        <p>
+          Discover the creative tools planned for your MotionCraft AI workspace.
+          Sign up to access your account.
         </p>
+      </div>
 
-        <div class="hero-buttons">
-            <button class="btn btn-primary" onclick="openModal('signup')">
-                Create Free Account
-            </button>
+      <div class="features">
 
-            <button class="btn btn-outline" onclick="openModal('signin')">
-                Sign In
-            </button>
+        <div class="feature">
+          <div class="feature-icon">🖼️</div>
+          <h3>AI Photo Editing</h3>
+          <p>Transform and enhance your photos with creative editing tools.</p>
+          <span class="feature-action" onclick="requireAccount()">Explore tool →</span>
         </div>
 
-        <p class="note">
-            Join MotionCraft AI and explore a new world of digital creativity.
-        </p>
+        <div class="feature">
+          <div class="feature-icon">✨</div>
+          <h3>Image Generation</h3>
+          <p>Turn creative ideas and descriptions into visual concepts.</p>
+          <span class="feature-action" onclick="requireAccount()">Explore tool →</span>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🎭</div>
+          <h3>Cartoon Effects</h3>
+          <p>Explore artistic transformations and creative visual styles.</p>
+          <span class="feature-action" onclick="requireAccount()">Explore tool →</span>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">✂️</div>
+          <h3>Background Removal</h3>
+          <p>Prepare images for new creative compositions and designs.</p>
+          <span class="feature-action" onclick="requireAccount()">Explore tool →</span>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🎬</div>
+          <h3>Talking Photos</h3>
+          
+          <p>Bring portraits to life with talking-photo experiences.</p>
+          <span class="feature-action" onclick="requireAccount()">Explore tool →</span>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🎞️</div>
+          <h3>Video Creation</h3>
+          <p>Explore video editing, creative effects and export options.</p>
+          <span class="feature-action" onclick="requireAccount()">Explore tool →</span>
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <div class="showcase">
-        <div class="showcase-card card-one">
-            <h3>Creative Stories</h3>
-            <p>Imagine it. Build it. Animate it.</p>
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">GETTING STARTED</div>
+        <h2>Your Creative Journey</h2>
+        <p>Start with an account and get ready to explore your creative workspace.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">STEP 01</div>
+          <h3>Create Your Account</h3>
+          <p>Register using your name, email address and password.</p>
         </div>
 
-        <div class="showcase-card card-two">
-            <h3>AI Characters</h3>
-            <p>Bring your characters to life.</p>
+        <div class="step">
+          <div class="step-number">STEP 02</div>
+          <h3>Access Your Workspace</h3>
+          <p>Sign in to access the features available in your account.</p>
         </div>
 
-        <div class="showcase-card card-three">
-            <h3>Video Creation</h3>
-            <p>Turn your imagination into motion.</p>
+        <div class="step">
+          <div class="step-number">STEP 03</div>
+          <h3>Start Creating</h3>
+          <p>Explore available creative tools as they become available.</p>
         </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="section">
-    <h2>One Studio. Endless Possibilities.</h2>
-
-    <p class="section-description">
-        Explore creative tools designed to help you develop ideas,
-        design visuals, create stories and plan professional media projects.
-    </p>
-
-    <div class="feature-grid">
-
-        <div class="feature">
-            <div class="feature-icon">🎨</div>
-            <h3>AI Photo & Image Creation</h3>
-            <p>Edit photographs, design images and explore different visual styles.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🎬</div>
-            <h3>Video Creation</h3>
-            <p>Develop video concepts, scenes and creative visual projects.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🧑‍🎤</div>
-            <h3>Talking Photos</h3>
-            <p>Explore virtual presenters and character-based video concepts.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">📖</div>
-            <h3>Story Animation</h3>
-            <p>Build characters, scenes, dialogue and imaginative stories.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🎧</div>
-            <h3>Audio & Voice Studio</h3>
-            <p>Plan narration, dialogue and sound for creative projects.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">✂️</div>
-            <h3>Creative Editing</h3>
-            <p>Organise media, edit projects and prepare content for sharing.</p>
-        </div>
-
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <h2>Ready to Create Something <span class="gradient-text">Amazing?</span></h2>
+        <p>Join MotionCraft AI and prepare to explore a new world of creativity.</p>
+        <button class="btn btn-primary" onclick="openModal('signup')">
+          Create Your Account →
+        </button>
+      </div>
     </div>
-</section>
-
-<section class="join-section">
-    <h2>Your Imagination. Your Characters. Your Scenes.</h2>
-
-    <p>
-        Start your creative journey with MotionCraft AI.
-        Create an account to access your personal creative workspace.
-    </p>
-
-    <button class="btn btn-primary" onclick="openModal('signup')">
-        Join MotionCraft AI
-    </button>
-</section>
+  </section>
 
 </main>
 
 <footer>
-    <p><strong>MotionCraft AI</strong></p>
-    <p>Your imagination. Your characters. Your scenes. Your creation.</p>
-    <p>
-        Email:
-        <a href="mailto:chachaevanx@gmail.com">chachaevanx@gmail.com</a>
-    </p>
-    <p>
-        Phone / WhatsApp:
-        <a href="https://wa.me/254799446312" target="_blank" rel="noopener">
-            0799446312
-        </a>
-    </p>
-    <p>© 2026 MotionCraft AI. All rights reserved.</p>
+  <div class="container footer-content">
+    <div>
+      <a class="logo" href="#">MOTION<span>CRAFT</span> AI</a>
+      <p style="margin-top:10px;">Create beyond imagination.</p>
+    </div>
+
+    <div>
+      <p>Contact: <a href="mailto:chachaevx@gmail.com">chachaevx@gmail.com</a></p>
+      <p style="margin-top:8px;">WhatsApp: <a href="https://wa.me/254799446312">0799446312</a></p>
+    </div>
+
+    <p>© <span id="year"></span> MotionCraft AI. All rights reserved.</p>
+  </div>
 </footer>
 
-<!-- SIGN UP AND SIGN IN MODAL -->
+<!-- AUTHENTICATION MODAL -->
 
 <div class="modal" id="authModal" onclick="outsideClose(event)">
-    <div class="modal-box">
-        <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal()" aria-label="Close">&times;</button>
 
-        <div id="signupForm">
-            <h2>Create Your Account</h2>
-            <p>Join MotionCraft AI and prepare to explore your creative studio.</p>
-
-            <form onsubmit="showNotice(event)">
-                <input type="text" placeholder="Full name" required>
-                <input type="email" placeholder="Email address" required>
-                <input type="password" placeholder="Create password" minlength="8" required>
-                <input type="password" placeholder="Confirm password" minlength="8" required>
-
-                <button class="btn btn-primary" type="submit">Create Account</button>
-            </form>
-
-            <div class="switch">
-                Already registered?
-                <a onclick="openModal('signin')">Sign In</a>
-            </div>
-        </div>
-
-        <div id="signinForm" style="display:none">
-            <h2>Welcome Back</h2>
-            <p>Sign in to access your MotionCraft AI creative workspace.</p>
-
-            <form onsubmit="showNotice(event)">
-                <input type="email" placeholder="Email address" required>
-                <input type="password" placeholder="Password" required>
-
-                <button class="btn btn-primary" type="submit">Sign In</button>
-            </form>
-
-            <div class="switch">
-                New to MotionCraft AI?
-                <a onclick="openModal('signup')">Create Account</a>
-            </div>
-        </div>
-
-        <div class="form-message" id="formMessage">
-            Account registration and login will be activated when the secure
-            backend is connected. No password is stored by this preview.
-        </div>
+    <div class="modal-heading">
+      <div class="logo">MOTION<span>CRAFT</span> AI</div>
+      <h2 id="modalTitle" style="margin-top:15px;">Welcome to MotionCraft</h2>
+      <p id="modalDescription">Create an account to get started.</p>
     </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+      <button class="auth-tab" id="loginTab" onclick="switchTab('login')">Sign In</button>
+    </div>
+
+    <div class="form-message" id="formMessage" role="alert"></div>
+
+    <form class="auth-form active" id="signupForm">
+      <div class="form-group">
+        <label for="signupName">Full name</label>
+        <input type="text" id="signupName" name="full_name"
+          placeholder="Enter your full name" autocomplete="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="signupEmail">Email address</label>
+        <input type="email" id="signupEmail" name="email"
+          placeholder="Enter your email" autocomplete="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="signupPassword">Create password</label>
+        <input type="password" id="signupPassword" name="password"
+          placeholder="Create a password" autocomplete="new-password"
+          minlength="8" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirm_password"
+          placeholder="Confirm your password" autocomplete="new-password"
+          minlength="8" required>
+      </div>
+
+      <button class="btn btn-primary auth-submit" id="signupSubmit" type="submit">
+        Create Account
+      </button>
+
+      <p class="switch-auth">
+        Already have an account?
+        <button type="button" onclick="switchTab('login')">Sign in</button>
+      </p>
+    </form>
+
+    <form class="auth-form" id="signinForm">
+      <div class="form-group">
+        <label for="loginEmail">Email address</label>
+        <input type="email" id="loginEmail" name="email"
+          placeholder="Enter your email" autocomplete="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="password"
+          placeholder="Enter your password" autocomplete="current-password" required>
+      </div>
+
+      <button class="btn btn-primary auth-submit" id="loginSubmit" type="submit">
+        Sign In
+      </button>
+
+      <p class="switch-auth">
+        Don't have an account?
+        <button type="button" onclick="switchTab('signup')">Create account</button>
+      </p>
+    </form>
+  </div>
 </div>
 
 <script>
-const modal = document.getElementById("authModal");
+'use strict';
 
-function openModal(type) {
-    modal.classList.add("active");
+const API_BASE = 'https://motion-craft-ai.onrender.com/api';
+const TOKEN_KEY = 'motioncraft_token';
+const USER_KEY = 'motioncraft_user';
 
-    document.getElementById("signupForm").style.display =
-        type === "signup" ? "block" : "none";
+const authModal = document.getElementById('authModal');
+const signupForm = document.getElementById('signupForm');
+const signinForm = document.getElementById('signinForm');
+const formMessage = document.getElementById('formMessage');
 
-    document.getElementById("signinForm").style.display =
-        type === "signin" ? "block" : "none";
+document.getElementById('year').textContent = new Date().getFullYear();
 
-    document.getElementById("formMessage").textContent =
-        "Registration and login will be activated when secure backend authentication is connected. This preview does not store passwords.";
+function openModal(tab = 'signup') {
+  authModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  switchTab(tab);
 }
 
 function closeModal() {
-    modal.classList.remove("active");
+  authModal.classList.remove('active');
+  document.body.style.overflow = '';
+  clearMessage();
 }
 
 function outsideClose(event) {
-    if (event.target === modal) {
-        closeModal();
-    }
+  if (event.target === authModal) closeModal();
 }
 
-function showNotice(event) {
-    event.preventDefault();
+function switchTab(tab) {
+  clearMessage();
+  const signup = tab === 'signup';
 
-    document.getElementById("formMessage").textContent =
-        "This is currently a frontend preview. Your account has NOT been created or signed in. Secure backend authentication will be connected next.";
+  signupForm.classList.toggle('active', signup);
+  signinForm.classList.toggle('active', !signup);
+  document.getElementById('signupTab').classList.toggle('active', signup);
+  document.getElementById('loginTab').classList.toggle('active', !signup);
+
+  document.getElementById('modalTitle').textContent =
+    signup ? 'Create Your Account' : 'Welcome Back';
+
+  document.getElementById('modalDescription').textContent =
+    signup ? 'Join MotionCraft AI and get started.' : 'Sign in to your account.';
 }
 
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeModal();
+function clearMessage() {
+  formMessage.textContent = '';
+  formMessage.className = 'form-message';
+}
+
+function showMessage(message, type = 'error') {
+  formMessage.textContent = message;
+  formMessage.className = 'form-message ' + type;
+}
+
+function setLoading(button, loading, normalText) {
+  button.disabled = loading;
+  button.textContent = loading ? 'Please wait...' : normalText;
+}
+
+async function apiRequest(endpoint, options = {}) {
+  const response = await fetch(API_BASE + endpoint, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
     }
+  });
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error('The server returned an invalid response.');
+  }
+
+  if (!response.ok) {
+    throw new Error(data.message || data.error || 'Request failed.');
+  }
+
+  return data;
+}
+
+/* Registration */
+
+signupForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+  clearMessage();
+
+  const full_name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  if (password.length < 8) {
+    showMessage('Your password must contain at least 8 characters.');
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage('Your passwords do not match.');
+    return;
+  }
+
+  const button = document.getElementById('signupSubmit');
+  setLoading(button, true, 'Create Account');
+
+  try {
+    const data = await apiRequest('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ full_name, email, password })
+    });
+
+    if (!data.token) {
+      throw new Error('Server did not return an authentication token.');
+    }
+
+    localStorage.setItem(TOKEN_KEY, data.token);
+    localStorage.setItem(USER_KEY, JSON.stringify(data.user || {}));
+
+    signupForm.reset();
+    showMessage('Your account has been created successfully!', 'success');
+    updateAccountUI(data.user || {});
+
+    setTimeout(closeModal, 1300);
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    setLoading(button, false, 'Create Account');
+  }
 });
+
+/* Login */
+
+signinForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+  clearMessage();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  const button = document.getElementById('loginSubmit');
+  setLoading(button, true, 'Sign In');
+
+  try {
+    const data = await apiRequest('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+
+    if (!data.token) {
+      throw new Error('Server did not return an authentication token.');
+    }
+
+    localStorage.setItem(TOKEN_KEY, data.token);
+    localStorage.setItem(USER_KEY, JSON.stringify(data.user || {}));
+
+    signinForm.reset();
+    showMessage('Login successful. Welcome back!', 'success');
+    updateAccountUI(data.user || {});
+
+    setTimeout(closeModal, 1300);
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    setLoading(button, false, 'Sign In');
+  }
+});
+
+/* Account interface */
+
+function updateAccountUI(user) {
+  const loggedIn = Boolean(localStorage.getItem(TOKEN_KEY));
+
+  document.getElementById('loginNav').style.display =
+    loggedIn ? 'none' : 'inline-block';
+
+  document.getElementById('signupNav').style.display =
+    loggedIn ? 'none' : 'inline-block';
+
+  document.getElementById('logoutNav').style.display =
+    loggedIn ? 'inline-block' : 'none';
+
+  document.getElementById('accountStatus').style.display =
+    loggedIn ? 'flex' : 'none';
+
+  const displayName = user.full_name || user.name || user.email || '';
+
+  document.getElementById('accountStatusText').textContent =
+    loggedIn
+      ? (displayName ? 'Signed in as ' + displayName : 'You are signed in.')
+      : '';
+}
+
+/* Check saved login */
+
+async function checkExistingSession() {
+  const token = localStorage.getItem(TOKEN_KEY);
+
+  if (!token) {
+    updateAccountUI({});
+    return;
+  }
+
+  try {
+    const data = await apiRequest('/auth/me', {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + token
+      }
+    });
+
+    const user = data.user || data.profile || data;
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    updateAccountUI(user);
+  } catch (error) {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+    updateAccountUI({});
+  }
+}
+
+/* Logout */
+
+function logout() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+  updateAccountUI({});
+  alert('You have been logged out.');
+}
+
+/* Feature access */
+
+function requireAccount() {
+  if (!localStorage.getItem(TOKEN_KEY)) {
+    openModal('signup');
+    return;
+  }
+
+  alert('You are signed in. This creative tool is not connected to an AI provider yet.');
+}
+
+/* Close modal with Escape */
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') closeModal();
+});
+
+checkExistingSession();
 </script>
 
 </body>
-          </html>
-          
+</html>
